@@ -1,9 +1,9 @@
 === Plugin Name ===
-Contributors: catchthemes, sakinshrestha, pratikshrestha, maheshmaharjan
+Contributors: catchthemes
 Donate link: https://catchthemes.com/donate/
 Tags: custom post types, CPT, CMS, post, types, post type, taxonomy, tax, custom, content types, post types, custom content types, testimonial, portfolio, featured content 
 Requires at least: 4.5
-Tested up to: 4.8
+Tested up to: 4.7.2
 Stable tag: trunk
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -123,17 +123,6 @@ The example will display up to ten testimonials in two columns, in ascending alp
 4. Customizer: Featured Content Archive Options
 
 == Changelog ==
-
-= 1.0.3 & 1.0.4 =
-* Shortcode instruction link added
-
-= 1.0.2 =
-* Checked: Version compatibility WordPress 4.8
-* Renamed Featured Content to ECT: Featured Content
-
-= 1.0.1 =
-* Bug Fixed: Featured Content compatibility with themes with Jetpack: Featured Content Support
-* Bug Fixed: Admin CSS
 
 = 1.0.0 =
 * Initial Release

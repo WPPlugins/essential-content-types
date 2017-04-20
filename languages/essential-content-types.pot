@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Essential Content Types\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/tags/_s\n"
-"POT-Creation-Date: 2017-06-23 14:58+0545\n"
+"POT-Creation-Date: 2017-04-20 09:18+0545\n"
 "PO-Revision-Date: 2016-12-07 23:04-0500\n"
 "Last-Translator: Sakin Shrestha <info@catchthemes.com>\n"
 "Language-Team: Catch Themes <info@catchthemes.com>\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Poedit 2.0.2\n"
+"X-Generator: Poedit 2.0.1\n"
 "X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;esc_attr_e;esc_attr__;_nx;"
 "esc_html__;esc_html_e\n"
 "X-Poedit-Basepath: .\n"
@@ -34,284 +34,301 @@ msgstr ""
 msgid "Connection Error. Please try again."
 msgstr ""
 
-#: ../admin/class-featured-content.php:101
-msgid "Featured Content Items"
-msgstr ""
-
-#: ../admin/class-featured-content.php:103
+#: ../admin/class-featured-content.php:97
+#: ../admin/class-featured-content.php:230
 msgid "Featured Contents"
 msgstr ""
 
-#: ../admin/class-featured-content.php:104
-#: ../admin/class-featured-content.php:105
-#: ../admin/partials/dashboard-display.php:84
+#: ../admin/class-featured-content.php:126 ../admin/class-portfolio.php:126
+#, php-format
+msgid "Your theme supports <strong>%s</strong>"
+msgstr ""
+
+#: ../admin/class-featured-content.php:130
+msgid "Enable Featured Contents for this site."
+msgstr ""
+
+#: ../admin/class-featured-content.php:131 ../admin/class-portfolio.php:131
+#: ../admin/class-testimonial.php:153
+msgid "Learn More"
+msgstr ""
+
+#: ../admin/class-featured-content.php:138
+#, php-format
+msgid "Featured Content pages display at most %1$s projects"
+msgstr ""
+
+#: ../admin/class-featured-content.php:228
+msgid "Featured Content Items"
+msgstr ""
+
+#: ../admin/class-featured-content.php:231
+#: ../admin/class-featured-content.php:232
+#: ../admin/class-featured-content.php:404
+#: ../admin/partials/dashboard-display.php:80
 msgid "Featured Content"
 msgstr ""
 
-#: ../admin/class-featured-content.php:106
+#: ../admin/class-featured-content.php:233
 msgid "All Contents"
 msgstr ""
 
-#: ../admin/class-featured-content.php:107 ../admin/class-portfolio.php:234
+#: ../admin/class-featured-content.php:234 ../admin/class-portfolio.php:234
 #: ../admin/class-testimonial.php:267
 msgid "Add New"
 msgstr ""
 
-#: ../admin/class-featured-content.php:108
+#: ../admin/class-featured-content.php:235
 msgid "Add New Content"
 msgstr ""
 
-#: ../admin/class-featured-content.php:109
+#: ../admin/class-featured-content.php:236
 msgid "Edit Content"
 msgstr ""
 
-#: ../admin/class-featured-content.php:110
+#: ../admin/class-featured-content.php:237
 msgid "New Content"
 msgstr ""
 
-#: ../admin/class-featured-content.php:111
+#: ../admin/class-featured-content.php:238
 msgid "View Content"
 msgstr ""
 
-#: ../admin/class-featured-content.php:112
+#: ../admin/class-featured-content.php:239
 msgid "Search Contents"
 msgstr ""
 
-#: ../admin/class-featured-content.php:113
+#: ../admin/class-featured-content.php:240
 msgid "No Contents found"
 msgstr ""
 
-#: ../admin/class-featured-content.php:114
+#: ../admin/class-featured-content.php:241
 msgid "No Contents found in Trash"
 msgstr ""
 
-#: ../admin/class-featured-content.php:115
-msgid "Filter contents list"
+#: ../admin/class-featured-content.php:242 ../admin/class-portfolio.php:242
+msgid "Filter projects list"
 msgstr ""
 
-#: ../admin/class-featured-content.php:116
+#: ../admin/class-featured-content.php:243
 msgid "Content list navigation"
 msgstr ""
 
-#: ../admin/class-featured-content.php:117
+#: ../admin/class-featured-content.php:244
 msgid "Contents list"
 msgstr ""
 
-#: ../admin/class-featured-content.php:147
-#: ../admin/class-featured-content.php:149
+#: ../admin/class-featured-content.php:274
+#: ../admin/class-featured-content.php:276
 msgid "Content Types"
 msgstr ""
 
-#: ../admin/class-featured-content.php:148
+#: ../admin/class-featured-content.php:275
 msgid "Content Type"
 msgstr ""
 
-#: ../admin/class-featured-content.php:150
+#: ../admin/class-featured-content.php:277
 msgid "All Content Types"
 msgstr ""
 
-#: ../admin/class-featured-content.php:151
+#: ../admin/class-featured-content.php:278
 msgid "Edit Content Type"
 msgstr ""
 
-#: ../admin/class-featured-content.php:152
+#: ../admin/class-featured-content.php:279
 msgid "View Content Type"
 msgstr ""
 
-#: ../admin/class-featured-content.php:153
+#: ../admin/class-featured-content.php:280
 msgid "Update Content Type"
 msgstr ""
 
-#: ../admin/class-featured-content.php:154
+#: ../admin/class-featured-content.php:281
 msgid "Add New Content Type"
 msgstr ""
 
-#: ../admin/class-featured-content.php:155
+#: ../admin/class-featured-content.php:282
 msgid "New Content Type Name"
 msgstr ""
 
-#: ../admin/class-featured-content.php:156
+#: ../admin/class-featured-content.php:283
 msgid "Parent Content Type"
 msgstr ""
 
-#: ../admin/class-featured-content.php:157
+#: ../admin/class-featured-content.php:284
 msgid "Parent Content Type:"
 msgstr ""
 
-#: ../admin/class-featured-content.php:158
+#: ../admin/class-featured-content.php:285
 msgid "Search Content Types"
 msgstr ""
 
-#: ../admin/class-featured-content.php:159
+#: ../admin/class-featured-content.php:286
 msgid "Content type list navigation"
 msgstr ""
 
-#: ../admin/class-featured-content.php:160
+#: ../admin/class-featured-content.php:287
 msgid "Content type list"
 msgstr ""
 
-#: ../admin/class-featured-content.php:174
-#: ../admin/class-featured-content.php:176
+#: ../admin/class-featured-content.php:301
+#: ../admin/class-featured-content.php:303
 msgid "Content Tags"
 msgstr ""
 
-#: ../admin/class-featured-content.php:175
+#: ../admin/class-featured-content.php:302
 msgid "Content Tag"
 msgstr ""
 
-#: ../admin/class-featured-content.php:177
+#: ../admin/class-featured-content.php:304
 msgid "All Content Tags"
 msgstr ""
 
-#: ../admin/class-featured-content.php:178
+#: ../admin/class-featured-content.php:305
 msgid "Edit Content Tag"
 msgstr ""
 
-#: ../admin/class-featured-content.php:179
+#: ../admin/class-featured-content.php:306
 msgid "View Content Tag"
 msgstr ""
 
-#: ../admin/class-featured-content.php:180
+#: ../admin/class-featured-content.php:307
 msgid "Update Content Tag"
 msgstr ""
 
-#: ../admin/class-featured-content.php:181
+#: ../admin/class-featured-content.php:308
 msgid "Add New Content Tag"
 msgstr ""
 
-#: ../admin/class-featured-content.php:182
+#: ../admin/class-featured-content.php:309
 msgid "New Content Tag Name"
 msgstr ""
 
-#: ../admin/class-featured-content.php:183
+#: ../admin/class-featured-content.php:310
 msgid "Search Content Tags"
 msgstr ""
 
-#: ../admin/class-featured-content.php:184
+#: ../admin/class-featured-content.php:311
 msgid "Popular Content Tags"
 msgstr ""
 
-#: ../admin/class-featured-content.php:185 ../admin/class-portfolio.php:313
+#: ../admin/class-featured-content.php:312 ../admin/class-portfolio.php:313
 msgid "Separate tags with commas"
 msgstr ""
 
-#: ../admin/class-featured-content.php:186 ../admin/class-portfolio.php:314
+#: ../admin/class-featured-content.php:313 ../admin/class-portfolio.php:314
 msgid "Add or remove tags"
 msgstr ""
 
-#: ../admin/class-featured-content.php:187 ../admin/class-portfolio.php:315
+#: ../admin/class-featured-content.php:314 ../admin/class-portfolio.php:315
 msgid "Choose from the most used tags"
 msgstr ""
 
-#: ../admin/class-featured-content.php:188 ../admin/class-portfolio.php:316
+#: ../admin/class-featured-content.php:315 ../admin/class-portfolio.php:316
 msgid "No tags found."
 msgstr ""
 
-#: ../admin/class-featured-content.php:189
+#: ../admin/class-featured-content.php:316
 msgid "Content tag list navigation"
 msgstr ""
 
-#: ../admin/class-featured-content.php:190
+#: ../admin/class-featured-content.php:317
 msgid "Content tag list"
 msgstr ""
 
-#: ../admin/class-featured-content.php:210
+#: ../admin/class-featured-content.php:337
 #, php-format
 msgid "Content updated. <a href=\"%s\">View item</a>"
 msgstr ""
 
-#: ../admin/class-featured-content.php:211 ../admin/class-portfolio.php:339
+#: ../admin/class-featured-content.php:338 ../admin/class-portfolio.php:339
 #: ../admin/class-testimonial.php:313
 msgid "Custom field updated."
 msgstr ""
 
-#: ../admin/class-featured-content.php:212 ../admin/class-portfolio.php:340
+#: ../admin/class-featured-content.php:339 ../admin/class-portfolio.php:340
 #: ../admin/class-testimonial.php:314
 msgid "Custom field deleted."
 msgstr ""
 
-#: ../admin/class-featured-content.php:213
+#: ../admin/class-featured-content.php:340
 msgid "Content updated."
 msgstr ""
 
-#: ../admin/class-featured-content.php:215
+#: ../admin/class-featured-content.php:342
 #, php-format
 msgid "Content restored to revision from %s"
 msgstr ""
 
-#: ../admin/class-featured-content.php:216
+#: ../admin/class-featured-content.php:343
 #, php-format
-msgid "Content published. <a href=\"%s\">View content</a>"
+msgid "Content published. <a href=\"%s\">View project</a>"
 msgstr ""
 
-#: ../admin/class-featured-content.php:217
+#: ../admin/class-featured-content.php:344
 msgid "Content saved."
 msgstr ""
 
-#: ../admin/class-featured-content.php:218
+#: ../admin/class-featured-content.php:345
 #, php-format
 msgid ""
-"Content submitted. <a target=\"_blank\" href=\"%s\">Preview content</a>"
+"Content submitted. <a target=\"_blank\" href=\"%s\">Preview project</a>"
 msgstr ""
 
-#: ../admin/class-featured-content.php:219
+#: ../admin/class-featured-content.php:346
 #, php-format
 msgid ""
 "Content scheduled for: <strong>%1$s</strong>. <a target=\"_blank\" href="
-"\"%2$s\">Preview content</a>"
+"\"%2$s\">Preview project</a>"
 msgstr ""
 
-#: ../admin/class-featured-content.php:221 ../admin/class-portfolio.php:349
+#: ../admin/class-featured-content.php:348 ../admin/class-portfolio.php:349
 #: ../admin/class-testimonial.php:323
 msgid "M j, Y @ G:i"
 msgstr ""
 
-#: ../admin/class-featured-content.php:222
+#: ../admin/class-featured-content.php:349
 #, php-format
 msgid ""
 "Content item draft updated. <a target=\"_blank\" href=\"%s\">Preview "
-"content</a>"
+"project</a>"
 msgstr ""
 
-#: ../admin/class-featured-content.php:234
+#: ../admin/class-featured-content.php:361
 msgid "Content"
 msgstr ""
 
-#: ../admin/class-featured-content.php:271
-msgid "ECT: Featured Content"
-msgstr ""
-
-#: ../admin/class-featured-content.php:276
+#: ../admin/class-featured-content.php:411
 msgid "Contents"
 msgstr ""
 
-#: ../admin/class-featured-content.php:284
+#: ../admin/class-featured-content.php:419
 msgid "Featured Content Archive Title"
 msgstr ""
 
-#: ../admin/class-featured-content.php:297
+#: ../admin/class-featured-content.php:434
 msgid "Featured Content Archive Content"
 msgstr ""
 
-#: ../admin/class-featured-content.php:311
+#: ../admin/class-featured-content.php:450
 msgid "Featured Content Archive Featured Image"
 msgstr ""
 
-#: ../admin/class-featured-content.php:555
+#: ../admin/class-featured-content.php:695
 msgid ""
 "Your Featured Content Archive currently has no entries. You can start "
 "creating them on your dashboard."
 msgstr ""
 
-#: ../admin/class-featured-content.php:627 ../admin/class-portfolio.php:761
+#: ../admin/class-featured-content.php:767 ../admin/class-portfolio.php:761
 msgid "Types"
 msgstr ""
 
-#: ../admin/class-featured-content.php:658 ../admin/class-portfolio.php:792
+#: ../admin/class-featured-content.php:798 ../admin/class-portfolio.php:792
 msgid "Tags"
 msgstr ""
 
-#: ../admin/class-featured-content.php:684 ../admin/class-portfolio.php:818
+#: ../admin/class-featured-content.php:824 ../admin/class-portfolio.php:818
 #, php-format
 msgid "<span>Author:</span> <a href=\"%1$s\">%2$s</a>"
 msgstr ""
@@ -320,17 +337,8 @@ msgstr ""
 msgid "Portfolio Projects"
 msgstr ""
 
-#: ../admin/class-portfolio.php:126
-#, php-format
-msgid "Your theme supports <strong>%s</strong>"
-msgstr ""
-
 #: ../admin/class-portfolio.php:130
 msgid "Enable Portfolio Projects for this site."
-msgstr ""
-
-#: ../admin/class-portfolio.php:131 ../admin/class-testimonial.php:153
-msgid "Learn More"
 msgstr ""
 
 #: ../admin/class-portfolio.php:138
@@ -384,10 +392,6 @@ msgstr ""
 
 #: ../admin/class-portfolio.php:241
 msgid "No Projects found in Trash"
-msgstr ""
-
-#: ../admin/class-portfolio.php:242
-msgid "Filter projects list"
 msgstr ""
 
 #: ../admin/class-portfolio.php:243
@@ -562,7 +566,7 @@ msgstr ""
 #: ../admin/class-testimonial.php:118 ../admin/class-testimonial.php:263
 #: ../admin/class-testimonial.php:265 ../admin/class-testimonial.php:429
 #: ../admin/class-testimonial.php:435
-#: ../admin/partials/dashboard-display.php:59
+#: ../admin/partials/dashboard-display.php:57
 msgid "Testimonials"
 msgstr ""
 
@@ -735,33 +739,33 @@ msgstr ""
 msgid "%1$sClick here%2$s to view Portfolio Archive Options."
 msgstr ""
 
-#: ../admin/partials/dashboard-display.php:69
+#: ../admin/partials/dashboard-display.php:67
 msgid "Testimonials – Add customer testimonials to your website."
 msgstr ""
 
-#: ../admin/partials/dashboard-display.php:71
+#: ../admin/partials/dashboard-display.php:69
 msgid ""
 "Once enabled, Testimonials Post Type options will appear on Dashboard Menu"
 msgstr ""
 
-#: ../admin/partials/dashboard-display.php:73
+#: ../admin/partials/dashboard-display.php:71
 #, php-format
 msgid "%1$sClick here%2$s to view Testimonial Achive Options."
 msgstr ""
 
-#: ../admin/partials/dashboard-display.php:95
+#: ../admin/partials/dashboard-display.php:91
 msgid ""
 "Featured Content – Display the content you want as featured content to "
 "attract visitors' attention."
 msgstr ""
 
-#: ../admin/partials/dashboard-display.php:97
+#: ../admin/partials/dashboard-display.php:93
 msgid ""
 "Once enabled, Featured Content Post Type options will appear on Dashboard "
 "Menu"
 msgstr ""
 
-#: ../admin/partials/dashboard-display.php:99
+#: ../admin/partials/dashboard-display.php:95
 #, php-format
 msgid "%1$sClick here%2$s to view Featured Content Archive Options."
 msgstr ""
