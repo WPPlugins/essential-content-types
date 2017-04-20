@@ -26,12 +26,12 @@
 /*--------------------------------------------------------------
 # Typography
 --------------------------------------------------------------*/
-body,
-button,
-input,
-select,
-textarea,
-p {
+.ect-main,
+.ect-main button,
+.ect-main input,
+.ect-main select,
+.ect-main textarea,
+.ect-main p {
   color: #1a1a1a;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
   font-size: 16px;
@@ -45,12 +45,12 @@ p {
   hyphens: auto;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+.ect-main h1,
+.ect-main h2,
+.ect-main h3,
+.ect-main h4,
+.ect-main h5,
+.ect-main h6 {
   clear: both;
   font-weight: 700;
   line-height: 1.3;
@@ -58,75 +58,71 @@ h6 {
   text-rendering: optimizeLegibility;
 }
 
-h1 {
+.ect-main h1 {
   font-size: 24px;
   font-size: 1.5rem;
 }
 
-h2 {
+.ect-main h2 {
   font-size: 20px;
   font-size: 1.25rem;
 }
 
-h3 {
+.ect-main h3 {
   font-size: 18px;
   font-size: 1.125rem;
 }
 
-h4 {
+.ect-main h4 {
   font-size: 16px;
   font-size: 1rem;
 }
 
-h5 {
+.ect-main h5 {
   font-size: 14px;
   font-size: 0.875rem;
 }
 
-h6 {
+.ect-main h6 {
   font-size: 13px;
   font-size: 0.8125rem;
 }
 
-p {
+.ect-main p {
   margin:  0 0 1.5em;
 }
 
 /*--------------------------------------------------------------
 # Layout
 --------------------------------------------------------------*/
-html {
+.ect-main  {
   -webkit-box-sizing: border-box;
   -moz-box-sizing: border-box;
   box-sizing: border-box;
 }
 
-*,
-*:before,
-*:after {
+.ect-main *,
+.ect-main *:before,
+.ect-main *:after {
   -webkit-box-sizing: inherit;
   -moz-box-sizing: inherit;
   box-sizing: inherit;
 }
 
-* {
+.ect-main * {
   padding: 0;
   margin: 0;
 }
 
-body {
+.ect-main {
   background-color: #fff;
 }
 
-#wpcontent {
-  padding-left: 0;
+.ect-main .container {
+  padding: 20px 20px 0;
 }
 
-.container {
-  padding: 20px;
-}
-
-#dashboard {
+.ect-main #dashboard {
   max-width: 1220px;
   margin: 0 auto;
 }
@@ -134,53 +130,53 @@ body {
 /*--------------------------------------------------------------
 # Clearing
 --------------------------------------------------------------*/
-.clear:before,
-.clear:after {
+.ect-main .clear:before,
+.ect-main .clear:after {
   content: "";
   display: table;
 }
 
-.clear:after {
+.ect-main .clear:after {
   clear: both;
 }
 
 /*--------------------------------------------------------------
 # Lists
 --------------------------------------------------------------*/
-ul,
-ol {
+.ect-main .ul,
+.ect-main ol {
   margin: 0 0 1.5em 2em;
   padding: 0;
 }
 
-li {
+.ect-main li {
   margin: 0;
 }
 
-ul {
+.ect-main ul {
   list-style: disc;
 }
 
-ol {
+.ect-main ol {
   list-style: decimal;
 }
 
-li > ul,
-li > ol {
+.ect-main li > ul,
+.ect-main li > ol {
   margin-top: 0.55em;
   margin-left: 1.5em;
   margin-bottom: 0;
 }
 
-li {
+.ect-main li {
   margin-bottom: 0.55em;
 }
 
-dt {
+.ect-main dt {
   font-weight: 700;
 }
 
-dd {
+.ect-main dd {
   margin: 0 1.5em 1.5em;
 }
 
@@ -188,7 +184,7 @@ dd {
 /*--------------------------------------------------------------
 # Media
 --------------------------------------------------------------*/
-img {
+.ect-main img {
   height: auto; /* Make sure images are scaled correctly. */
   max-width: 100%; /* Adhere to container width. */
   vertical-align: middle;
@@ -198,32 +194,32 @@ img {
 /*--------------------------------------------------------------
 # Links
 --------------------------------------------------------------*/
-a {
+.ect-main a {
   color: #0085c3;
   cursor: pointer;
   text-decoration: none;
 }
 
-a:hover,
-a:focus,
-a:active {
+.ect-main a:hover,
+.ect-main a:focus,
+.ect-main a:active {
   color: #444;
   text-decoration: underline;
 }
 
-a:focus {
+.ect-main a:focus {
   outline: thin dotted;
 }
 
-a:hover,
-a:active {
+.ect-main a:hover,
+.ect-main a:active {
   outline: 0;
 }
 
 /*--------------------------------------------------------------
 # Header
 --------------------------------------------------------------*/
-#masthead {
+.ect-main #masthead {
   background: url("../images/header_1680x394.jpg");
   background-attachment: fixed;
   background-repeat: no-repeat;
@@ -231,7 +227,7 @@ a:active {
   background-position: center;
 }
 
-#masthead .wrapper {
+.ect-main #masthead .wrapper {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -239,18 +235,18 @@ a:active {
   flex-flow : column wrap;
 }
 
-#plugin-description {
+.ect-main #plugin-description {
   margin: 0 auto;
   max-width: 960px;
   padding-bottom: 20px;
   text-align: center;
 }
 
-#plugin-description p:last-child {
+.ect-main #plugin-description p:last-child {
   margin-bottom: 0;
 }
 
-#site-branding {
+.ect-main #site-branding {
   display: block;
   order: 1;
   padding: 30px 20px;
@@ -258,20 +254,25 @@ a:active {
   width: 100%;
 }
 
-.site-title {
+.ect-main .site-title {
   font-family: "Trebuchet MS", Helvetica, sans-serif;
   text-transform: capitalize; 
 }
 
-.site-title a {
+.ect-main .site-title a {
   color: #0085c3;
 }
 
-.site-title-additional {
+.ect-main .site-title a:hover,
+.ect-main .site-title a:focus {
+  text-decoration: none;
+}
+
+.ect-main .site-title-additional {
   color: #006ea4;
 }
 
-.setting {
+.ect-main .setting {
   padding: 0 7px;
   color: #fff;
 }
@@ -279,7 +280,7 @@ a:active {
 /*--------------------------------------------------------------
 # Content
 --------------------------------------------------------------*/
-.container {
+.ect-main .container {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -290,7 +291,7 @@ a:active {
   max-width: 680px;
 }
 
-.module-container {
+.ect-main .module-container {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -301,7 +302,7 @@ a:active {
   justify-content:flex-start;
 }
 
-.module-header {
+.ect-main .module-header {
   background-color: #0685c3 ;
   cursor: pointer;
   display: -webkit-box;
@@ -314,7 +315,7 @@ a:active {
   position: relative;
  } 
 
-.module-header.active {
+.ect-main .module-header.active {
   background-color: #0685c3;
   -webkit-transition: all 0.2s ease;
   -moz-transition: all 0.2s ease;
@@ -322,7 +323,7 @@ a:active {
   transition: all 0.2s ease;
 }
 
-.module-header.inactive {
+.ect-main .module-header.inactive {
   background-color:#00618d;
   -webkit-transition: all 0.2s ease;
   -moz-transition: all 0.2s ease;
@@ -330,15 +331,15 @@ a:active {
   transition: all 0.2s ease;
 }
 
-.module-title,
-.other-catchthemes-products .module-content {
+.ect-main .module-title,
+.ect-main .other-catchthemes-products .module-content {
   color: #fff;
   font-family: "Trebuchet MS", Helvetica, sans-serif;
   font-weight: normal;
   text-transform: uppercase;
 }
 
-.catch-modules { 
+.ect-main .catch-modules { 
   background-color: #f9f9f9;
   border-radius: 3px;
   border: 2px solid #ccc;
@@ -348,9 +349,10 @@ a:active {
   display: flex;
   -ms-flex-flow: column wrap;
   flex-flow: column wrap;
+  margin-bottom: 20px;
 }
 
-.catch-module-long {
+.ect-main .catch-module-long {
   background-color: #f9f9f9;
   border-radius: 3px;
   border: 2px solid #ccc;
@@ -362,22 +364,22 @@ a:active {
   flex-flow:column wrap;
 }
 
-.module-content {
+.ect-main .module-content {
   padding: 15px;
 }
 
-.module-content p:last-child {
+.ect-main .module-content p:last-child {
   margin-bottom: 0;
 }
 
-#main-nav .dashicons {
+.ect-main #main-nav .dashicons {
   line-height: 2.7;
 }
 
 /*--------------------------------------------------------------
 # Toggle Switch
 --------------------------------------------------------------*/
-.switch {
+.ect-main .switch {
   -webkit-box-flex: 0;
   -webkit-flex-grow: 0;
      -moz-box-flex: 0;
@@ -391,11 +393,11 @@ a:active {
   right: 0;
 }
 
-.module-title.active {
+.ect-main .module-title.active {
   background-color: #0085c3;
 }
 
-.switch label {
+.ect-main .switch label {
   background-color: #fff;
   border-radius: 11px;
   cursor: pointer;
@@ -406,11 +408,11 @@ a:active {
   width: 41px;
 }
 
-.switch input[type="checkbox"] {
+.ect-main .switch input[type="checkbox"] {
   visibility: hidden;
 }
 
-.switch label:after {
+.ect-main .switch label:after {
   background-color: #00618d;
   border-radius: 100%;
   content: '';
@@ -425,12 +427,12 @@ a:active {
   width: 17px;
 }
 
-.switch input[type="checkbox"]:checked + label:after   {
+.ect-main .switch input[type="checkbox"]:checked + label:after   {
   left: 22px;
   background-color: #0085c3;
 }
 
-.loader {
+.ect-main .loader {
   border: 5px solid #00618d;
   border-radius: 50%;
   border-top: 2px solid transparent;
@@ -457,36 +459,37 @@ a:active {
 /*--------------------------------------------------------------
 # Other Products
 --------------------------------------------------------------*/
-.other-catchthemes-products {
+.ect-main .other-catchthemes-products {
   background-color: #f9f9f9;
   clear: both;
   display: block;
 }
-.other-catchthemes-products .module-content {
+
+.ect-main .other-catchthemes-products .module-content {
   border: none;
   padding: 0;
   position: relative;
   text-align: center;
 }
 
-.other-catchthemes-products .catch-modules {
+.ect-main .other-catchthemes-products .catch-modules {
   background-color: #fff;
   border: 1px solid #dedede;
 }
 
-.other-catchthemes-products .catch-modules a {
+.ect-main .other-catchthemes-products .catch-modules a {
   color: #444;
   display: block;
   padding: 1em;
 }
 
-.other-catchthemes-products .catch-modules a:hover,
-.other-catchthemes-products .catch-modules a:focus {
+.ect-main .other-catchthemes-products .catch-modules a:hover,
+.ect-main .other-catchthemes-products .catch-modules a:focus {
   color: #0085c3;
   text-decoration: none;
 }
 
-.other-catchthemes-products .catch-modules .more-details {
+.ect-main .other-catchthemes-products .catch-modules .more-details {
   background-color: #00618d;
   color: #fff;
   padding: 16px;
@@ -503,47 +506,47 @@ a:active {
   transition:         opacity 0.1s ease-in-out;
 }
 
-.other-catchthemes-products .module-content:hover .more-details,
-.other-catchthemes-products .module-content:focus .more-details {
+.ect-main .other-catchthemes-products .module-content:hover .more-details,
+.ect-main .other-catchthemes-products .module-content:focus .more-details {
   color: #fff;
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
   opacity: 1;
   text-decoration: none;
 }
 
-.other-catchthemes-products .catch-modules .modules-thumbnail {
+.ect-main .other-catchthemes-products .catch-modules .modules-thumbnail {
   padding: 0;
 }
 
 /*--------------------------------------------------------------
 # Footer
 --------------------------------------------------------------*/
-.footer-navigation {
+.ect-main .footer-navigation {
   font-family: "Trebuchet MS", Helvetica, sans-serif;
 }
 
-.menu-footer-container {
+.ect-main .menu-footer-container {
   padding: 10px 20px 30px;
 }
 
-.footer-navigation ul {
+.ect-main .footer-navigation ul {
   list-style: none;
 }
 
-.footer-navigation a {
+.ect-main .footer-navigation a {
   color: #444;
   text-transform: capitalize;
   padding: 10px 8px 10px 6px;
   display: block;
 }
 
-.footer-navigation a:hover,
-.footer-navigation a:focus {
+.ect-main .footer-navigation a:hover,
+.ect-main .footer-navigation a:focus {
   color: #0085c3;
   text-decoration: none;
 }
 
-.site-footer .menu-footer {
+.ect-main .site-footer .menu-footer {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -556,12 +559,8 @@ a:active {
   margin: 0;
 }
 
-.site-footer .menu-footer li {
+.ect-main .site-footer .menu-footer li {
   margin: 0;
-}
-
-.auto-fold #wpcontent {
-    padding-left: 0;
 }
 
 /*--------------------------------------------------------------
@@ -572,7 +571,7 @@ a:active {
 ## >= 320px
 --------------------------------------------------------------*/
 @media screen and (min-width: 20em) {
-  .module-header {
+  .ect-main .module-header {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -583,11 +582,11 @@ a:active {
     justify-content: space-between;
   }
 
-  .module-title {
+  .ect-main .module-title {
     margin-bottom: 0;
   }
 
-  .switch {
+  .ect-main .switch {
     margin-right: 25px;
   }
 }
@@ -596,12 +595,12 @@ a:active {
 ## >= 768px
 --------------------------------------------------------------*/
 @media screen and (min-width: 48em) { 
-  .container { 
+  .ect-main .container { 
     padding: 30px;
     max-width: 100%;
   }
 
-  .module-container {
+  .ect-main .module-container {
     -ms-flex-flow: row wrap;
     flex-flow: row wrap;
     -webkit-box-pack: space-between;
@@ -609,19 +608,19 @@ a:active {
     justify-content: space-between;
   }
 
-  #plugin-description {
+  .ect-main #plugin-description {
     padding-bottom: 30px;
   }
 
-  .catch-modules {
+  .ect-main .catch-modules {
     flex: 0 1 48.5%;
   }
 
-  .module-content {
+  .ect-main .module-content {
     padding: 20px;
   }
 
-  .menu-footer-container {
+  .ect-main .menu-footer-container {
     padding: 10px 40px 30px;
   } 
 }
@@ -630,27 +629,27 @@ a:active {
 ## >= 1024px
 --------------------------------------------------------------*/
 @media screen and (min-width: 64em) {
-  h1 {
+  .ect-main h1 {
     font-size: 32px;
     font-size: 2rem;
   }
 
-  h2 {
+  .ect-main h2 {
     font-size: 22px;
     font-size: 1.375rem;
   }
 
-  #site-branding {
+  .ect-main #site-branding {
     padding: 80px 40px;
   }
 
-  .module-container {
+  .ect-main .module-container {
     -webkit-box-pack: flex-start;
     -ms-flex-pack: flex-start;
     justify-content: flex-start;
   }
 
-  .module-container .wrapper {
+  .ect-main .module-container .wrapper {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -662,18 +661,18 @@ a:active {
     justify-content: flex-start;
   }
 
-  .catch-modules {
+  .ect-main .catch-modules {
     -ms-flex: 31.33%;
     -webkit-flex: 31.33%;
     flex: 0 1 31.33%;
     margin: 0 1%;
   }
 
-  .menu-footer-container {
+  .ect-main .menu-footer-container {
     padding: 25px 40px;
   } 
 
-  .footer-navigation a {
+  .ect-main .footer-navigation a {
     padding: 10px;
   }
 }
@@ -682,48 +681,48 @@ a:active {
 ## >= 1280px
 --------------------------------------------------------------*/
 @media screen and (min-width: 80em) {
-  body,
-  button,
-  input,
-  select,
-  textarea,
-  p {
+  .ect-main,
+  .ect-main button,
+  .ect-main input,
+  .ect-main select,
+  .ect-main textarea,
+  .ect-main p {
     font-size: 18px;
     font-size: 1.1875rem;
   }
 
-  h1 {
+  .ect-main h1 {
     font-size: 48px;
     font-size: 3rem;
   }
 
-  h2 {
+  .ect-main h2 {
     font-size: 24px;
     font-size: 1.5rem;
   }
 
-  h3 {
+  .ect-main h3 {
     font-size: 20px;
     font-size: 1.25rem;
   }
 
-  .container {
+  .ect-main .container {
     padding: 60px 40px;
   }
 
-  #plugin-description {
+  .ect-main #plugin-description {
     padding-bottom: 40px;
   }
 
-  #site-branding {
+  .ect-main #site-branding {
     padding: 100px 50px;
   }
 
-  .module-content {
+  .ect-main .module-content {
     padding: 25px;
   }
 
-  .footer-navigation a {
+  .ect-main .footer-navigation a {
     padding: 10px 10px 10px 13px;
   }
 }

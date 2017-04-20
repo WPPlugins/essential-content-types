@@ -124,5 +124,9 @@ The example will display up to ten testimonials in two columns, in ascending alp
 
 == Changelog ==
 
+= 1.0.1 =
+* Bug Fixed: Featured Content compatibility with themes with Jetpack: Featured Content Support
+* Bug Fixed: Admin CSS
+
 = 1.0.0 =
 * Initial Release

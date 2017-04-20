@@ -29,38 +29,17 @@ class Essential_Content_Featured_Content {
      * If user has CPT enabled, show in admin
      */
     function __construct() {
-        // Add an option to enable the CPT
-        add_action( 'admin_init',                                                      array( $this, 'settings_api_init' ) );
-
-        // Check on theme switch if theme supports CPT and setting is disabled
-        add_action( 'after_switch_theme',                                              array( $this, 'activation_post_type_support' ) );
-
         // Make sure the post types are loaded for imports
         add_action( 'import_start',                                                    array( $this, 'register_post_types' ) );
 
         // Add to REST API post type whitelist
         add_filter( 'rest_api_allowed_post_types',                                     array( $this, 'allow_featured_content_rest_api_type' ) );
 
-        $setting = 1;
-
-        if ( class_exists( 'Jetpack_Options' ) ) {
-            $setting = Jetpack_Options::get_option_and_ensure_autoload( self::OPTION_NAME, '0' );
-        }
-
-        // Bail early if Featured Content option is not set and the theme doesn't declare support
-        if ( empty( $setting ) && ! $this->site_supports_custom_post_type() ) {
-            return;
-        }
-
-        // Enable Omnisearch for Featured Content Items.
-        if ( class_exists( 'Jetpack_Omnisearch_Posts' ) )
-            new Jetpack_Omnisearch_Posts( self::CUSTOM_POST_TYPE );
-
         // CPT magic
         $this->register_post_types();
         add_action( sprintf( 'add_option_%s', self::OPTION_NAME ),                     array( $this, 'flush_rules_on_enable' ), 10 );
         add_action( sprintf( 'update_option_%s', self::OPTION_NAME ),                  array( $this, 'flush_rules_on_enable' ), 10 );
-        add_action( sprintf( 'publish_%s', self::CUSTOM_POST_TYPE),                    array( $this, 'flush_rules_on_first_project' ) );
+        add_action( sprintf( 'publish_%s', self::CUSTOM_POST_TYPE),                    array( $this, 'flush_rules_on_first_content' ) );
         add_action( 'after_switch_theme',                                              array( $this, 'flush_rules_on_switch' ) );
 
         // Admin Customization
@@ -78,85 +57,6 @@ class Essential_Content_Featured_Content {
 
         // Adjust CPT archive and custom taxonomies to obey CPT reading setting
         add_filter( 'pre_get_posts',                                                   array( $this, 'query_reading_setting' ) );
-
-        // If CPT was enabled programatically and no CPT items exist when user switches away, disable
-        if ( $setting && $this->site_supports_custom_post_type() ) {
-            add_action( 'switch_theme',                                                array( $this, 'deactivation_post_type_support' ) );
-        }
-    }
-
-    /**
-     * Add a checkbox field in 'Settings' > 'Writing'
-     * for enabling CPT functionality.
-     *
-     * @return null
-     */
-    function settings_api_init() {
-        add_settings_field(
-            self::OPTION_NAME,
-            '<span class="cpt-options">' . __( 'Featured Contents', 'essential-content-types' ) . '</span>',
-            array( $this, 'setting_html' ),
-            'writing',
-            'jetpack_cpt_section'
-        );
-        register_setting(
-            'writing',
-            self::OPTION_NAME,
-            'intval'
-        );
-
-        // Check if CPT is enabled first so that intval doesn't get set to NULL on re-registering
-        if ( get_option( self::OPTION_NAME, '0' ) || current_theme_supports( self::CUSTOM_POST_TYPE ) ) {
-            register_setting(
-                'writing',
-                self::OPTION_READING_SETTING,
-                'intval'
-            );
-        }
-    }
-
-    /**
-     * HTML code to display a checkbox true/false option
-     * for the Featured Content CPT setting.
-     *
-     * @return html
-     */
-    function setting_html() {
-        if ( current_theme_supports( self::CUSTOM_POST_TYPE ) ) : ?>
-            <p><?php printf( /* translators: %s is the name of a custom post type such as "featured-content" */ __( 'Your theme supports <strong>%s</strong>', 'essential-content-types' ), self::CUSTOM_POST_TYPE ); ?></p>
-        <?php else : ?>
-            <label for="<?php echo esc_attr( self::OPTION_NAME ); ?>">
-                <input name="<?php echo esc_attr( self::OPTION_NAME ); ?>" id="<?php echo esc_attr( self::OPTION_NAME ); ?>" <?php echo checked( get_option( self::OPTION_NAME, '0' ), true, false ); ?> type="checkbox" value="1" />
-                <?php esc_html_e( 'Enable Featured Contents for this site.', 'essential-content-types' ); ?>
-                <a target="_blank" href="http://en.support.wordpress.com/featured_contents/"><?php esc_html_e( 'Learn More', 'essential-content-types' ); ?></a>
-            </label>
-        <?php endif;
-        if ( get_option( self::OPTION_NAME, '0' ) || current_theme_supports( self::CUSTOM_POST_TYPE ) ) :
-            printf( '<p><label for="%1$s">%2$s</label></p>',
-                esc_attr( self::OPTION_READING_SETTING ),
-                /* translators: %1$s is replaced with an input field for numbers */
-                sprintf( __( 'Featured Content pages display at most %1$s projects', 'essential-content-types' ),
-                    sprintf( '<input name="%1$s" id="%1$s" type="number" step="1" min="1" value="%2$s" class="small-text" />',
-                        esc_attr( self::OPTION_READING_SETTING ),
-                        esc_attr( get_option( self::OPTION_READING_SETTING, '10' ) )
-                    )
-                )
-            );
-        endif;
-    }
-
-    /**
-    * Should this Custom Post Type be made available?
-    */
-    function site_supports_custom_post_type() {
-        // If the current theme requests it.
-        if ( current_theme_supports( self::CUSTOM_POST_TYPE ) || get_option( self::OPTION_NAME, '0' ) ) {
-            return true;
-        }
-
-        // Otherwise, say no unless something wants to filter us to say yes.
-        /** This action is documented in modules/custom-post-types/nova.php */
-        return (bool) apply_filters( 'jetpack_enable_cpt', false, self::CUSTOM_POST_TYPE );
     }
 
     /*
@@ -167,17 +67,17 @@ class Essential_Content_Featured_Content {
     }
 
     /*
-     * Count published projects and flush permalinks when first projects is published
+     * Count published contents and flush permalinks when first contents is published
      */
-    function flush_rules_on_first_project() {
-        $projects = get_transient( 'featured-content-count-cache' );
+    function flush_rules_on_first_content() {
+        $contents = get_transient( 'featured-content-count-cache' );
 
-        if ( false === $projects ) {
+        if ( false === $contents ) {
             flush_rewrite_rules();
-            $projects = (int) wp_count_posts( self::CUSTOM_POST_TYPE )->publish;
+            $contents = (int) wp_count_posts( self::CUSTOM_POST_TYPE )->publish;
 
-            if ( ! empty( $projects ) ) {
-                set_transient( 'featured-content-count-cache', $projects, HOUR_IN_SECONDS * 12 );
+            if ( ! empty( $contents ) ) {
+                set_transient( 'featured-content-count-cache', $contents, HOUR_IN_SECONDS * 12 );
             }
         }
     }
@@ -186,34 +86,7 @@ class Essential_Content_Featured_Content {
      * Flush permalinks when CPT supported theme is activated
      */
     function flush_rules_on_switch() {
-        if ( current_theme_supports( self::CUSTOM_POST_TYPE ) ) {
-            flush_rewrite_rules();
-        }
-    }
-
-    /**
-     * On plugin/theme activation, check if current theme supports CPT
-     */
-    static function activation_post_type_support() {
-        if ( current_theme_supports( self::CUSTOM_POST_TYPE ) ) {
-            update_option( self::OPTION_NAME, '1' );
-        }
-    }
-
-    /**
-     * On theme switch, check if CPT item exists and disable if not
-     */
-    function deactivation_post_type_support() {
-        $featured_contents = get_posts( array(
-            'fields'           => 'ids',
-            'posts_per_page'   => 1,
-            'post_type'        => self::CUSTOM_POST_TYPE,
-            'suppress_filters' => false
-        ) );
-
-        if ( empty( $featured_contents ) ) {
-            update_option( self::OPTION_NAME, '0' );
-        }
+        flush_rewrite_rules();
     }
 
     /**
@@ -239,7 +112,7 @@ class Essential_Content_Featured_Content {
                 'search_items'          => esc_html__( 'Search Contents',            'essential-content-types' ),
                 'not_found'             => esc_html__( 'No Contents found',          'essential-content-types' ),
                 'not_found_in_trash'    => esc_html__( 'No Contents found in Trash', 'essential-content-types' ),
-                'filter_items_list'     => esc_html__( 'Filter projects list',       'essential-content-types' ),
+                'filter_items_list'     => esc_html__( 'Filter contents list',       'essential-content-types' ),
                 'items_list_navigation' => esc_html__( 'Content list navigation',    'essential-content-types' ),
                 'items_list'            => esc_html__( 'Contents list',              'essential-content-types' ),
             ),
@@ -292,7 +165,7 @@ class Essential_Content_Featured_Content {
             'show_in_rest'      => true,
             'show_admin_column' => true,
             'query_var'         => true,
-            'rewrite'           => array( 'slug' => 'project-type' ),
+            'rewrite'           => array( 'slug' => 'content-type' ),
         ) );
 
         register_taxonomy( self::CUSTOM_TAXONOMY_TAG, self::CUSTOM_POST_TYPE, array(
@@ -322,7 +195,7 @@ class Essential_Content_Featured_Content {
             'show_in_rest'      => true,
             'show_admin_column' => true,
             'query_var'         => true,
-            'rewrite'           => array( 'slug' => 'project-tag' ),
+            'rewrite'           => array( 'slug' => 'content-tag' ),
         ) );
     }
 
@@ -340,13 +213,13 @@ class Essential_Content_Featured_Content {
             4  => esc_html__( 'Content updated.', 'essential-content-types' ),
             /* translators: %s: date and time of the revision */
             5  => isset( $_GET['revision'] ) ? sprintf( esc_html__( 'Content restored to revision from %s', 'essential-content-types'), wp_post_revision_title( (int) $_GET['revision'], false ) ) : false,
-            6  => sprintf( __( 'Content published. <a href="%s">View project</a>', 'essential-content-types' ), esc_url( get_permalink( $post->ID ) ) ),
+            6  => sprintf( __( 'Content published. <a href="%s">View content</a>', 'essential-content-types' ), esc_url( get_permalink( $post->ID ) ) ),
             7  => esc_html__( 'Content saved.', 'essential-content-types' ),
-            8  => sprintf( __( 'Content submitted. <a target="_blank" href="%s">Preview project</a>', 'essential-content-types'), esc_url( add_query_arg( 'preview', 'true', get_permalink( $post->ID ) ) ) ),
-            9  => sprintf( __( 'Content scheduled for: <strong>%1$s</strong>. <a target="_blank" href="%2$s">Preview project</a>', 'essential-content-types' ),
+            8  => sprintf( __( 'Content submitted. <a target="_blank" href="%s">Preview content</a>', 'essential-content-types'), esc_url( add_query_arg( 'preview', 'true', get_permalink( $post->ID ) ) ) ),
+            9  => sprintf( __( 'Content scheduled for: <strong>%1$s</strong>. <a target="_blank" href="%2$s">Preview content</a>', 'essential-content-types' ),
             // translators: Publish box date format, see http://php.net/date
             date_i18n( __( 'M j, Y @ G:i', 'essential-content-types' ), strtotime( $post->post_date ) ), esc_url( get_permalink( $post->ID ) ) ),
-            10 => sprintf( __( 'Content item draft updated. <a target="_blank" href="%s">Preview project</a>', 'essential-content-types' ), esc_url( add_query_arg( 'preview', 'true', get_permalink( $post->ID ) ) ) ),
+            10 => sprintf( __( 'Content item draft updated. <a target="_blank" href="%s">Preview content</a>', 'essential-content-types' ), esc_url( add_query_arg( 'preview', 'true', get_permalink( $post->ID ) ) ) ),
         );
 
         return $messages;
@@ -394,62 +267,49 @@ class Essential_Content_Featured_Content {
      * Adds featured_content section to the Customizer.
      */
     function customize_register( $wp_customize ) {
-        $options = get_theme_support( self::CUSTOM_POST_TYPE );
-
-        if ( ( ! isset( $options[0]['title'] ) || true !== $options[0]['title'] ) && ( ! isset( $options[0]['content'] ) || true !== $options[0]['content'] ) && ( ! isset( $options[0]['featured-image'] ) || true !== $options[0]['featured-image'] ) ) {
-            return;
-        }
-
-        $wp_customize->add_section( 'featured_content', array(
+        $wp_customize->add_section( 'ect_featured_content', array(
             'title'                    => esc_html__( 'Featured Content', 'essential-content-types' ),
-            'theme_supports'           => self::CUSTOM_POST_TYPE,
             'priority'                 => 130,
         ) );
 
-        if ( isset( $options[0]['title'] ) && true === $options[0]['title'] ) {
-            $wp_customize->add_setting( 'featured_content_title', array(
-                'default'              => esc_html__( 'Contents', 'essential-content-types' ),
-                'type'                 => 'option',
-                'sanitize_callback'    => 'sanitize_text_field',
-                'sanitize_js_callback' => 'sanitize_text_field',
-            ) );
+        $wp_customize->add_setting( 'featured_content_title', array(
+            'default'              => esc_html__( 'Contents', 'essential-content-types' ),
+            'type'                 => 'option',
+            'sanitize_callback'    => 'sanitize_text_field',
+            'sanitize_js_callback' => 'sanitize_text_field',
+        ) );
 
-            $wp_customize->add_control( 'featured_content_title', array(
-                'section'              => 'featured_content',
-                'label'                => esc_html__( 'Featured Content Archive Title', 'essential-content-types' ),
-                'type'                 => 'text',
-            ) );
-        }
+        $wp_customize->add_control( 'featured_content_title', array(
+            'section'              => 'ect_featured_content',
+            'label'                => esc_html__( 'Featured Content Archive Title', 'essential-content-types' ),
+            'type'                 => 'text',
+        ) );
 
-        if ( isset( $options[0]['content'] ) && true === $options[0]['content'] ) {
-            $wp_customize->add_setting( 'featured_content_content', array(
-                'default'              => '',
-                'type'                 => 'option',
-                'sanitize_callback'    => 'wp_kses_post',
-                'sanitize_js_callback' => 'wp_kses_post',
-            ) );
+        $wp_customize->add_setting( 'featured_content_content', array(
+            'default'              => '',
+            'type'                 => 'option',
+            'sanitize_callback'    => 'wp_kses_post',
+            'sanitize_js_callback' => 'wp_kses_post',
+        ) );
 
-            $wp_customize->add_control( 'featured_content_content', array(
-                'section'              => 'featured_content',
-                'label'                => esc_html__( 'Featured Content Archive Content', 'essential-content-types' ),
-                'type'                 => 'textarea',
-            ) );
-        }
+        $wp_customize->add_control( 'featured_content_content', array(
+            'section'              => 'ect_featured_content',
+            'label'                => esc_html__( 'Featured Content Archive Content', 'essential-content-types' ),
+            'type'                 => 'textarea',
+        ) );
+        
+        $wp_customize->add_setting( 'featured_content_featured_image', array(
+            'default'              => '',
+            'type'                 => 'option',
+            'sanitize_callback'    => 'attachment_url_to_postid',
+            'sanitize_js_callback' => 'attachment_url_to_postid',
+            'theme_supports'       => 'post-thumbnails',
+        ) );
 
-        if ( isset( $options[0]['featured-image'] ) && true === $options[0]['featured-image'] ) {
-            $wp_customize->add_setting( 'featured_content_featured_image', array(
-                'default'              => '',
-                'type'                 => 'option',
-                'sanitize_callback'    => 'attachment_url_to_postid',
-                'sanitize_js_callback' => 'attachment_url_to_postid',
-                'theme_supports'       => 'post-thumbnails',
-            ) );
-
-            $wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'featured_content_featured_image', array(
-                'section'              => 'featured_content',
-                'label'                => esc_html__( 'Featured Content Archive Featured Image', 'essential-content-types' ),
-            ) ) );
-        }
+        $wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'featured_content_featured_image', array(
+            'section'              => 'ect_featured_content',
+            'label'                => esc_html__( 'Featured Content Archive Featured Image', 'essential-content-types' ),
+        ) ) );
     }
 
     /**
@@ -640,7 +500,7 @@ class Essential_Content_Featured_Content {
                 $query->the_post();
                 $post_id = get_the_ID();
                 ?>
-                <div class="featured-content-entry <?php echo esc_attr( self::get_project_class( $featured_content_index_number, $atts['columns'] ) ); ?>">
+                <div class="featured-content-entry <?php echo esc_attr( self::get_content_class( $featured_content_index_number, $atts['columns'] ) ); ?>">
                     <header class="featured-content-entry-header">
                     <?php
                     // Featured image
@@ -654,15 +514,15 @@ class Essential_Content_Featured_Content {
                         <div class="featured-content-entry-meta">
                         <?php
                         if ( false != $atts['display_types'] ) {
-                            echo self::get_project_type( $post_id );
+                            echo self::get_content_type( $post_id );
                         }
 
                         if ( false != $atts['display_tags'] ) {
-                            echo self::get_project_tags( $post_id );
+                            echo self::get_content_tags( $post_id );
                         }
 
                         if ( false != $atts['display_author'] ) {
-                            echo self::get_project_author( $post_id );
+                            echo self::get_content_author( $post_id );
                         }
                         ?>
                         </div>
@@ -707,18 +567,18 @@ class Essential_Content_Featured_Content {
     }
 
     /**
-     * Individual project class
+     * Individual content class
      *
      * @return string
      */
-    static function get_project_class( $featured_content_index_number, $columns ) {
-        $project_types = wp_get_object_terms( get_the_ID(), self::CUSTOM_TAXONOMY_TYPE, array( 'fields' => 'slugs' ) );
+    static function get_content_class( $featured_content_index_number, $columns ) {
+        $content_types = wp_get_object_terms( get_the_ID(), self::CUSTOM_TAXONOMY_TYPE, array( 'fields' => 'slugs' ) );
         $class = array();
 
         $class[] = 'featured-content-entry-column-'.$columns;
-        // add a type- class for each project type
-        foreach ( $project_types as $project_type ) {
-            $class[] = 'type-' . esc_html( $project_type );
+        // add a type- class for each content type
+        foreach ( $content_types as $content_type ) {
+            $class[] = 'type-' . esc_html( $content_type );
         }
         if( $columns > 1) {
             if ( ( $featured_content_index_number % 2 ) == 0 ) {
@@ -737,7 +597,7 @@ class Essential_Content_Featured_Content {
 
 
         /**
-         * Filter the class applied to project div in the featured_content
+         * Filter the class applied to content div in the featured_content
          *
          * @module custom-content-types
          *
@@ -748,33 +608,33 @@ class Essential_Content_Featured_Content {
          * @param int $columns number of columns to display the content in.
          *
          */
-        return apply_filters( 'featured-content-project-post-class', implode( " ", $class ) , $featured_content_index_number, $columns );
+        return apply_filters( 'featured-content-content-post-class', implode( " ", $class ) , $featured_content_index_number, $columns );
     }
 
     /**
-     * Displays the project type that a project belongs to.
+     * Displays the content type that a content belongs to.
      *
      * @return html
      */
-    static function get_project_type( $post_id ) {
-        $project_types = get_the_terms( $post_id, self::CUSTOM_TAXONOMY_TYPE );
+    static function get_content_type( $post_id ) {
+        $content_types = get_the_terms( $post_id, self::CUSTOM_TAXONOMY_TYPE );
 
         // If no types, return empty string
-        if ( empty( $project_types ) || is_wp_error( $project_types ) ) {
+        if ( empty( $content_types ) || is_wp_error( $content_types ) ) {
             return;
         }
 
-        $html = '<div class="project-types"><span>' . __( 'Types', 'essential-content-types' ) . ':</span>';
+        $html = '<div class="content-types"><span>' . __( 'Types', 'essential-content-types' ) . ':</span>';
         $types = array();
         // Loop thorugh all the types
-        foreach ( $project_types as $project_type ) {
-            $project_type_link = get_term_link( $project_type, self::CUSTOM_TAXONOMY_TYPE );
+        foreach ( $content_types as $content_type ) {
+            $content_type_link = get_term_link( $content_type, self::CUSTOM_TAXONOMY_TYPE );
 
-            if ( is_wp_error( $project_type_link ) ) {
-                return $project_type_link;
+            if ( is_wp_error( $content_type_link ) ) {
+                return $content_type_link;
             }
 
-            $types[] = '<a href="' . esc_url( $project_type_link ) . '" rel="tag">' . esc_html( $project_type->name ) . '</a>';
+            $types[] = '<a href="' . esc_url( $content_type_link ) . '" rel="tag">' . esc_html( $content_type->name ) . '</a>';
         }
         $html .= ' '.implode( ', ', $types );
         $html .= '</div>';
@@ -783,29 +643,29 @@ class Essential_Content_Featured_Content {
     }
 
     /**
-     * Displays the project tags that a project belongs to.
+     * Displays the content tags that a content belongs to.
      *
      * @return html
      */
-    static function get_project_tags( $post_id ) {
-        $project_tags = get_the_terms( $post_id, self::CUSTOM_TAXONOMY_TAG );
+    static function get_content_tags( $post_id ) {
+        $content_tags = get_the_terms( $post_id, self::CUSTOM_TAXONOMY_TAG );
 
         // If no tags, return empty string
-        if ( empty( $project_tags ) || is_wp_error( $project_tags ) ) {
+        if ( empty( $content_tags ) || is_wp_error( $content_tags ) ) {
             return false;
         }
 
-        $html = '<div class="project-tags"><span>' . __( 'Tags', 'essential-content-types' ) . ':</span>';
+        $html = '<div class="content-tags"><span>' . __( 'Tags', 'essential-content-types' ) . ':</span>';
         $tags = array();
         // Loop thorugh all the tags
-        foreach ( $project_tags as $project_tag ) {
-            $project_tag_link = get_term_link( $project_tag, self::CUSTOM_TAXONOMY_TYPE );
+        foreach ( $content_tags as $content_tag ) {
+            $content_tag_link = get_term_link( $content_tag, self::CUSTOM_TAXONOMY_TYPE );
 
-            if ( is_wp_error( $project_tag_link ) ) {
-                return $project_tag_link;
+            if ( is_wp_error( $content_tag_link ) ) {
+                return $content_tag_link;
             }
 
-            $tags[] = '<a href="' . esc_url( $project_tag_link ) . '" rel="tag">' . esc_html( $project_tag->name ) . '</a>';
+            $tags[] = '<a href="' . esc_url( $content_tag_link ) . '" rel="tag">' . esc_html( $content_tag->name ) . '</a>';
         }
         $html .= ' '. implode( ', ', $tags );
         $html .= '</div>';
@@ -814,12 +674,12 @@ class Essential_Content_Featured_Content {
     }
 
     /**
-     * Displays the author of the current featured_content project.
+     * Displays the author of the current featured_content content.
      *
      * @return html
      */
-    static function get_project_author() {
-        $html = '<div class="project-author">';
+    static function get_content_author() {
+        $html = '<div class="content-author">';
         /* translators: %1$s is link to author posts, %2$s is author display name */
         $html .= sprintf( __( '<span>Author:</span> <a href="%1$s">%2$s</a>', 'essential-content-types' ),
             esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ),
@@ -851,15 +711,3 @@ class Essential_Content_Featured_Content {
     }
 }
 add_action( 'init', array( 'Essential_Content_Featured_Content', 'init' ) );
-
-/**
- * Add Featured Content support
- */
-function essential_content_feature_content_support() {
-    add_theme_support( 'featured-content', array(
-        'title'          => true,
-        'content'        => true,
-        'featured-image' => true,
-    ) );
-}
-add_action( 'after_setup_theme', 'essential_content_feature_content_support' );

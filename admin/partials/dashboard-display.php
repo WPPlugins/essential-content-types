@@ -13,7 +13,7 @@
  */
 ?>
 
-<div class="wpbody-content" aria-label="Main Content">
+<div id="essential-content-types" class="ect-main" aria-label="Main Content">
     <?php
         //Add header
         require_once plugin_dir_path( dirname( __FILE__ ) ) . '/partials/header.php';
