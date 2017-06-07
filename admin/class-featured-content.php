@@ -98,7 +98,7 @@ class Essential_Content_Featured_Content {
         }
 
         register_post_type( self::CUSTOM_POST_TYPE, array(
-            'description' => __( 'Featured Content Items', 'essential-content-types' ),
+            'description' => esc_html__( 'Featured Content Items', 'essential-content-types' ),
             'labels' => array(
                 'name'                  => esc_html__( 'Featured Contents',          'essential-content-types' ),
                 'singular_name'         => esc_html__( 'Featured Content',           'essential-content-types' ),
@@ -268,7 +268,7 @@ class Essential_Content_Featured_Content {
      */
     function customize_register( $wp_customize ) {
         $wp_customize->add_section( 'ect_featured_content', array(
-            'title'                    => esc_html__( 'Featured Content', 'essential-content-types' ),
+            'title'                    => esc_html__( 'ECT: Featured Content', 'essential-content-types' ),
             'priority'                 => 130,
         ) );
 
