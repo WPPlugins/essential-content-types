@@ -74,7 +74,7 @@ class Essential_Content_Types {
 		$this->load_dependencies();
 		$this->set_locale();
 		$this->define_admin_hooks();
-		
+
 	}
 
 	/**
@@ -148,7 +148,7 @@ class Essential_Content_Types {
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
 
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'settings_menu' );
-		
+
 		////Add ajax request handler for dashbaoard switch
 		$this->loader->add_action( 'wp_ajax_ect_dashboard_switch', $plugin_admin, 'dashboard_switch' );
 	}

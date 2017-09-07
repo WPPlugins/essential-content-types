@@ -25,7 +25,7 @@
                 <p><?php esc_html_e( 'Essential Content Types allows you to feature the impressive content through different content/post types on your website just the way you want it. These content/post types are missed by the themes in WordPress Theme Directory as the feature falls more towards the plugins’ territory.', 'essential-content-types' ); ?></p>
             </div>
 
-            <div class="module-container">         
+            <div class="module-container">
                 <div id="module-portfolio" class="catch-modules">
                     <?php
                         $portfolio_options = get_option( 'ect_portfolio' );
@@ -45,8 +45,10 @@
 
                         <p><?php esc_html_e( 'Once enabled, Portfolio Post Type options will appear on Dashboard Menu', 'essential-content-types' ); ?></p>
 
-                        <p><?php printf( esc_html__( '%1$sClick here%2$s to view Portfolio Archive Options.', 'essential-content-types' ) , '<a href ="' . esc_url( admin_url( 'customize.php?autofocus[control]=jetpack_portfolio_title' ) ) . '" target="_blank">', '</a>' ); ?></p>    
-                    </div>          
+                        <p><?php printf( esc_html__( '%1$sClick here%2$s to view Portfolio Archive Options.', 'essential-content-types' ) , '<a href ="' . esc_url( admin_url( 'customize.php?autofocus[control]=jetpack_portfolio_title' ) ) . '" target="_blank">', '</a>' ); ?></p>
+
+                        <p>For more information on <strong>How to use Portfolio Shortcodes</strong>, <a href="https://catchthemes.com/blog/essential-content-types-plugin/#Portfolio" title="Essential Content Type: Portfolio Shortcode" target="_blank">Click here</a></p>
+                    </div>
                 </div><!-- #module-portfolio -->
 
                 <div id="module-testimonial" class="catch-modules">
@@ -68,8 +70,10 @@
 
                         <p><?php esc_html_e( 'Once enabled, Testimonials Post Type options will appear on Dashboard Menu', 'essential-content-types' ); ?></p>
 
-                        <p><?php printf( esc_html__( '%1$sClick here%2$s to view Testimonial Achive Options.', 'essential-content-types' ) , '<a href ="' . esc_url( admin_url( 'customize.php?autofocus[control]=jetpack_testimonials[page-title]' ) ) . '" target="_blank">', '</a>' ); ?></p>   
-                    </div>          
+                        <p><?php printf( esc_html__( '%1$sClick here%2$s to view Testimonial Achive Options.', 'essential-content-types' ) , '<a href ="' . esc_url( admin_url( 'customize.php?autofocus[control]=jetpack_testimonials[page-title]' ) ) . '" target="_blank">', '</a>' ); ?></p>
+
+                        <p>For more information on <strong>How to use Testimonials Shortcodes</strong>, <a href="https://catchthemes.com/blog/essential-content-types-plugin/#Testimonial" title="Essential Content Type: Testimonial Shortcode" target="_blank">Click here</a></p>
+                    </div>
                 </div><!-- #module-testimonial -->
 
                 <div id="module-featured-content" class="catch-modules">
@@ -93,8 +97,36 @@
                         <p><?php esc_html_e( 'Once enabled, Featured Content Post Type options will appear on Dashboard Menu', 'essential-content-types' ); ?></p>
 
                         <p><?php printf( esc_html__( '%1$sClick here%2$s to view Featured Content Archive Options.', 'essential-content-types' ) , '<a href ="' . esc_url( admin_url( 'customize.php?autofocus[control]=featured_content_title' ) ) . '" target="_blank">', '</a>' ); ?></p>
-                    </div>          
+
+                        <p>For more information on <strong>How to use Featured Content Shortcodes</strong>, <a href="https://catchthemes.com/blog/essential-content-types-plugin/#FeaturedContent" title="Essential Content Type: Featured Content Shortcode" target="_blank">Click here</a></p>
+                    </div>
                 </div><!-- #module-featured-content -->
+
+                <div id="module-service" class="catch-modules">
+                    <?php
+                        $service_options = get_option( 'ect_service' );
+                    ?>
+                    <div class="module-header <?php echo $service_options['status'] ? 'active' : 'inactive'; ?>">
+                        <h3 class="module-title"><?php esc_html_e( 'Services', 'essential-content-types' ); ?></h3>
+
+                        <div class="switch">
+                            <input type="checkbox" id="ect_service" class="input-switch" rel="ect_service" <?php checked( true, $service_options['status'] ); ?>  >
+                            <label for="ect_service"></label>
+                        </div>
+
+                        <div class="loader"></div>
+                    </div>
+
+                    <div class="module-content">
+                        <p><?php esc_html_e( 'Service – Create and display your service on your website.', 'essential-content-types' ); ?></p>
+
+                        <p><?php esc_html_e( 'Once enabled, Service Post Type options will appear on Dashboard Menu', 'essential-content-types' ); ?></p>
+
+                        <p><?php printf( esc_html__( '%1$sClick here%2$s to view Service Archive Options.', 'essential-content-types' ) , '<a href ="' . esc_url( admin_url( 'customize.php?autofocus[control]=service_title' ) ) . '" target="_blank">', '</a>' ); ?></p>
+
+                        <p>For more information on <strong>How to use Service Shortcodes</strong>, <a href="https://catchthemes.com/blog/essential-content-types-plugin/#Service" title="Essential Content Type: Service Shortcode" target="_blank">Click here</a></p>
+                    </div>
+                </div><!-- #module-service -->
             </div><!-- .module-container -->
         </div><!-- .container -->
     </div> <!-- #dashboard -->

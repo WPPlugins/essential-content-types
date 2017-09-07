@@ -98,6 +98,14 @@ class Essential_Content_Types_Admin {
 			require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-featured-content.php';
 		}
 
+		$service_options = get_option( 'ect_service' );
+		if ( $service_options['status'] ) {
+			/**
+			 * Load Service Type
+			 */
+			require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-service.php';
+		}
+
 	}
 
 
@@ -112,12 +120,13 @@ class Essential_Content_Types_Admin {
 			'essential-content-types_page_ect-portfolio'        => 1,
 			'essential-content-types_page_ect-testimonial'      => 1,
 			'essential-content-types_page_ect-featured-content' => 1,
+			'essential-content-types_page_ect-service'          => 1,
 		);
-		
+
 		if ( ! isset( $allowed_pages[ $hook_suffix ] ) ){
 			return;
 		}
-		
+
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/essential-content-types-admin.css', array(), $this->version, 'all' );
 
 	}
@@ -133,8 +142,9 @@ class Essential_Content_Types_Admin {
 			'essential-content-types_page_ect-portfolio'        => 1,
 			'essential-content-types_page_ect-testimonial'      => 1,
 			'essential-content-types_page_ect-featured-content' => 1,
+			'essential-content-types_page_ect-service'          => 1,
 		);
-		
+
 		if ( ! isset( $allowed_pages[ $hook_suffix ] ) ){
 			return;
 		}
@@ -148,14 +158,14 @@ class Essential_Content_Types_Admin {
 	 */
 	function settings_menu() {
 		// Add Main Menu
-		add_menu_page( 
+		add_menu_page(
 			esc_html__( 'Essential Content Types', 'essential-content-types' ), //$page_title
 			esc_html__( 'Essential Content Types', 'essential-content-types' ), //$menu_title
 			'manage_options', //$capability
 			'essential-content-types', //$menu_slug
 			array( $this, 'main_settings_display' ), //$function
 			'dashicons-layout', //$icon_url
-			'99.01564' //$position 
+			'99.01564' //$position
 		);
 	}
 

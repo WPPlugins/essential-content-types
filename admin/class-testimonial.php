@@ -614,7 +614,7 @@ class Essential_Content_Jetpack_Testimonial {
             </div><!-- close .jetpack-testimonial-shortcode -->
         <?php
         } else { ?>
-            <p><em><?php _e( 'Your Testimonial Archive currently has no entries. You can start creating them on your dashboard.', 'essential-content-types' ); ?></p></em>
+            <p><em><?php esc_html_e( 'Your Testimonial Archive currently has no entries. You can start creating them on your dashboard.', 'essential-content-types' ); ?></p></em>
         <?php
         }
         $html = ob_get_clean();
@@ -726,8 +726,6 @@ function essential_content_testimonial_custom_control_classes() {
     }
 }
 
-
-
 /**
  * Add Testimonial support
  */
@@ -738,3 +736,115 @@ function essential_content_testimonial_support() {
     add_theme_support( 'jetpack-testimonial' );
 }
 add_action( 'after_setup_theme', 'essential_content_testimonial_support' );
+
+
+/**
+ * Class to Renders and save metabox options
+ *
+  */
+class Essential_Content_Jetpack_Testimonial_Metabox {
+    private $meta_box;
+
+    private $fields;
+
+    /**
+    * Constructor
+    *
+        *
+    * @access public
+    *
+    */
+    public function __construct( $meta_box_id, $meta_box_title, $post_type ) {
+
+        $this->meta_box = array (
+            'id'        => $meta_box_id,
+            'title'     => $meta_box_title,
+            'post_type' => $post_type,
+        );
+
+        $this->fields = array(
+            'ect-testimonials',
+        );
+
+
+        // Add metaboxes
+        add_action( 'add_meta_boxes', array( $this, 'add' ) );
+
+        add_action( 'save_post', array( $this, 'save' ) );
+    }
+
+    /**
+    * Add Meta Box for multiple post types.
+    *
+        *
+    * @access public
+    */
+    public function add($postType) {
+        if( in_array( $postType, $this->meta_box['post_type'] ) ) {
+            add_meta_box( $this->meta_box['id'], $this->meta_box['title'], array( $this, 'show' ), $postType );
+        }
+    }
+
+    /**
+    * Renders metabox
+    *
+        *
+    * @access public
+    */
+    public function show() {
+        global $post;
+
+        // Use nonce for verification
+        wp_nonce_field( basename( __FILE__ ), 'ect_custom_meta_box_nonce' );
+
+        $position = get_post_meta( $post->ID, 'ect_testimonial_position', true );
+
+        // Begin the form table?>
+        <table class="form-table">
+            <tbody>
+                <tr>
+                    <td>
+                        <label for="ect_testimonial_position"><?php esc_html_e( 'Position', 'essential-content-types' ); ?></label>
+                    </td>
+
+                    <td>
+                        <input type="text" class="regular-text" name="ect_testimonial_position" value="<?php echo esc_attr( $position ); ?>" />
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    <?php
+    }
+
+    /**
+     * Save custom metabox data
+     *
+     * @action save_post
+     *
+     * @access public
+     */
+    public function save( $post_id ) {
+        global $post_type;
+
+        $post_type_object = get_post_type_object( $post_type );
+
+        if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE )                      // Check Autosave
+        || ( ! isset( $_POST['post_ID'] ) || $post_id != $_POST['post_ID'] )        // Check Revision
+        || ( ! in_array( $post_type, $this->meta_box['post_type'] ) )                  // Check if current post type is supported.
+        || ( ! check_admin_referer( basename( __FILE__ ), 'ect_custom_meta_box_nonce') )    // Check nonce - Security
+        || ( ! current_user_can( $post_type_object->cap->edit_post, $post_id ) ) )  // Check permission
+        {
+          return $post_id;
+        }
+
+        if ( ! update_post_meta ( $post_id, 'ect_testimonial_position', sanitize_text_field( $_POST['ect_testimonial_position'] ) ) ) {
+            add_post_meta( $post_id, 'ect_testimonial_position', sanitize_text_field( $_POST['ect_testimonial_position'] ), true );
+        }
+    }
+}
+
+$ect_metabox = new Essential_Content_Jetpack_Testimonial_Metabox(
+    'ect-options', //metabox id
+    esc_html__( 'Testmonial Options', 'essential-content-types' ), //metabox title
+    array( 'jetpack-testimonial' ) //metabox post types
+);

@@ -297,7 +297,7 @@ class Essential_Content_Featured_Content {
             'label'                => esc_html__( 'Featured Content Archive Content', 'essential-content-types' ),
             'type'                 => 'textarea',
         ) );
-        
+
         $wp_customize->add_setting( 'featured_content_featured_image', array(
             'default'              => '',
             'type'                 => 'option',
@@ -552,7 +552,7 @@ class Essential_Content_Featured_Content {
             </div><!-- close .featured-content -->
         <?php
         } else { ?>
-            <p><em><?php _e( 'Your Featured Content Archive currently has no entries. You can start creating them on your dashboard.', 'essential-content-types' ); ?></p></em>
+            <p><em><?php esc_html_e( 'Your Featured Content Archive currently has no entries. You can start creating them on your dashboard.', 'essential-content-types' ); ?></p></em>
         <?php
         }
         $html = ob_get_clean();

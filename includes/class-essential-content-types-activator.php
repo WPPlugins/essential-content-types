@@ -35,7 +35,8 @@ class Essential_Content_Types_Activator {
                 $options = array(
                 	'ect_portfolio',
                 	'ect_testimonial',
-                	'ect_featured_content'
+                	'ect_featured_content',
+                        'ect_service'
                 );
 
                 $value = array( 'status' => 1 );

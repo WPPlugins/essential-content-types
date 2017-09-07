@@ -256,7 +256,7 @@
 
 .ect-main .site-title {
   font-family: "Trebuchet MS", Helvetica, sans-serif;
-  text-transform: capitalize; 
+  text-transform: capitalize;
 }
 
 .ect-main .site-title a {
@@ -313,7 +313,7 @@
   margin: -2px -2px 0;
   padding: 11px 25px;
   position: relative;
- } 
+ }
 
 .ect-main .module-header.active {
   background-color: #0685c3;
@@ -339,7 +339,7 @@
   text-transform: uppercase;
 }
 
-.ect-main .catch-modules { 
+.ect-main .catch-modules {
   background-color: #f9f9f9;
   border-radius: 3px;
   border: 2px solid #ccc;
@@ -387,7 +387,7 @@
           flex-grow: 0;
   -webkit-flex-shrink: 0;
       -ms-flex-negative: 0;
-          flex-shrink: 0;  
+          flex-shrink: 0;
   position: relative;
   float: none;
   right: 0;
@@ -594,8 +594,8 @@
 /*--------------------------------------------------------------
 ## >= 768px
 --------------------------------------------------------------*/
-@media screen and (min-width: 48em) { 
-  .ect-main .container { 
+@media screen and (min-width: 48em) {
+  .ect-main .container {
     padding: 30px;
     max-width: 100%;
   }
@@ -622,7 +622,7 @@
 
   .ect-main .menu-footer-container {
     padding: 10px 40px 30px;
-  } 
+  }
 }
 
 /*--------------------------------------------------------------
@@ -668,9 +668,16 @@
     margin: 0 1%;
   }
 
+  .ect-main #dashboard .catch-modules {
+    -ms-flex: 48%;
+    -webkit-flex: 48%;
+    flex: 0 1 48%;
+    margin: 10px 1%;
+  }
+
   .ect-main .menu-footer-container {
     padding: 25px 40px;
-  } 
+  }
 
   .ect-main .footer-navigation a {
     padding: 10px;

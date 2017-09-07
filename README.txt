@@ -1,7 +1,7 @@
-=== Plugin Name ===
+=== Essential Content Types ===
 Contributors: catchthemes, sakinshrestha, pratikshrestha, maheshmaharjan
 Donate link: https://catchthemes.com/donate/
-Tags: custom post types, CPT, CMS, post, types, post type, taxonomy, tax, custom, content types, post types, custom content types, testimonial, portfolio, featured content 
+Tags: custom post types, CPT, CMS, post, types, post type, taxonomy, tax, custom, content types, post types, custom content types, testimonial, portfolio, featured content
 Requires at least: 4.5
 Tested up to: 4.8
 Stable tag: trunk
@@ -58,7 +58,7 @@ Next, add the [portfolio] shortcode to a post or page. The shortcode will displa
 * orderby: sort projects by different criteria, including author name, project title, and even rand to display in a random order. Defaults to sorting by date. (author, date, title, rand)
 
 **Example**
-[portfolio display_types=true display_tags=false include_type=grooming-tips,best-kitties columns=2 showposts=10 orderby=title]
+[portfolio display_types="true" display_tags="false" include_type="grooming-tips,best-kitties" columns="2" showposts="10" orderby="title"]
 The example will display up to ten portfolio projects in two columns, in ascending alphabetical order by project title. It will display Project Types, hide Project Tags, and only display projects that are assigned the “Grooming Tips” or “Best Kitties” Project Types.
 
 
@@ -84,7 +84,7 @@ Next, add the [featured_content] shortcode to a post or page. The shortcode will
 * orderby: sort projects by different criteria, including author name, project title, and even rand to display in a random order. Defaults to sorting by date. (author, date, title, rand)
 
 **Example**
-[featured_content display_types=true display_tags=false include_type=grooming-tips,best-kitties columns=2 showposts=10 orderby=title]
+[featured_content display_types="true" display_tags="false" include_type="grooming-tips,best-kitties" columns="2" showposts="10" orderby="title"]
 The example will display up to ten featured content in two columns, in ascending alphabetical order by project title. It will display Content Types, hide Content Tags, and only display projects that are assigned the “Grooming Tips” or “Best Kitties” Content Types.
 
 ***Testimonials Shortcode***
@@ -106,8 +106,33 @@ Next, add the [testimonials] shortcode to a post or page. The shortcode will dis
 
 **Example**
 
-[testimonials columns=2 showposts=10 orderby=title]
+[testimonials columns="2" showposts="10" orderby="title"]
 The example will display up to ten testimonials in two columns, in ascending alphabetical order by testimonial title.
+
+***Service Shortcode***
+
+You can use shortcodes to embed service on posts and pages.
+
+**Embedding Service Projects**
+
+To embed service on posts and pages, first activate the Service content type on your site and add some projects to your Service.
+
+Next, add the [services] shortcode to a post or page. The shortcode will display projects in different ways, depending on how you use the optional attributes to customize the featured content layout.
+
+**Attributes**
+* display_types: display Content Types. (true/false)
+* display_tags: display Content Tags. (true/false)
+* display_content: display project content. (true/false)
+* include_type: display specific Content Types. Defaults to all. (comma-separated list of Content Type slugs)
+* include_tag: display specific Content Tags. Defaults to all. (comma-separated list of Content Tag slugs)
+* columns: number of columns in shortcode. Defaults to 2. (number, 1-6)
+* showposts: number of projects to display. Defaults to all. (number)
+* order: display projects in ascending or descending order. Defaults to ASC for sorting in ascending order, but you can reverse the order by using DESC to display projects in descending order instead. (ASC/DESC)
+* orderby: sort projects by different criteria, including author name, project title, and even rand to display in a random order. Defaults to sorting by date. (author, date, title, rand)
+
+**Example**
+[services display_types="true" display_tags="false" include_type="grooming-tips,best-kitties" columns="2" showposts="10" orderby="title"]
+The example will display up to ten featured content in two columns, in ascending alphabetical order by project title. It will display Content Types, hide Content Tags, and only display projects that are assigned the “Grooming Tips” or “Best Kitties” Content Types.
 
 == Installation ==
 
@@ -123,6 +148,13 @@ The example will display up to ten testimonials in two columns, in ascending alp
 4. Customizer: Featured Content Archive Options
 
 == Changelog ==
+
+= 1.0.5 =
+* Added: Custom Post Type: Service
+* Added: Position in Testimonials
+
+= 1.0.3 & 1.0.4 =
+* Shortcode instruction link added
 
 = 1.0.2 =
 * Checked: Version compatibility WordPress 4.8
