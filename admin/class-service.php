@@ -280,7 +280,7 @@ class Essential_Content_Service {
         ) );
 
         $wp_customize->add_control( 'ect_service_title', array(
-            'section'              => 'ect_ect_service',
+            'section'              => 'ect_service',
             'label'                => esc_html__( 'Service Archive Title', 'essential-content-types' ),
             'type'                 => 'text',
         ) );
@@ -293,7 +293,7 @@ class Essential_Content_Service {
         ) );
 
         $wp_customize->add_control( 'ect_service_content', array(
-            'section'              => 'ect_ect_service',
+            'section'              => 'ect_service',
             'label'                => esc_html__( 'Service Archive Content', 'essential-content-types' ),
             'type'                 => 'textarea',
         ) );

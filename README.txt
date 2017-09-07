@@ -19,9 +19,10 @@ Content is at the forefront of any website. Changing the layout of your importan
 Additionally, switching themes changes your website layout completely. Therefore, to keep things looking spic-and- span in your website, we bring you Essential Content.
 
 Essential Content allows you to add up to three content/post types:
-* Portfolio – Create and display your portfolio on your website’s Frontpage
-* Testimonials – Add customer testimonials to your website’s Frontpage
-* Featured Content – Display the content you want as featured content on the Frontpage to attract visitors' attention
+* Portfolio – Create and display your portfolio on your website
+* Testimonials – Add customer testimonials to your website
+* Featured Content – Display the content you want as featured content on your website to attract visitors' attention
+* Services – Add your services on your website
 
 Features of Essential Content:
 * Enable/Disable any content/post type as needed
@@ -146,8 +147,14 @@ The example will display up to ten featured content in two columns, in ascending
 2. Customizer: Portfolio Archive Options
 3. Customizer: Testimonial Archive Options
 4. Customizer: Featured Content Archive Options
+5. Customizer: Sevices Archive Options
 
 == Changelog ==
+
+= 1.0.6 =
+* Added: Screenshots: Services Archive Option
+* Bug Fixed: Services Archive option in Customizer
+* Bug Fixed: Link to Services Archive option in Dashboard
 
 = 1.0.5 =
 * Added: Custom Post Type: Service
