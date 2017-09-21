@@ -16,7 +16,7 @@
  * Plugin Name:       Essential Content Types
  * Plugin URI:        https://catchthemes.com/wp-plugins/essential-content-types/
  * Description:       Essential Content Types allows you to feature the impressive content through different content/post types on your website just the way you want it. These content/post types are missed by the themes in WordPress Theme Directory as the feature falls more towards the plugins’ territory.
- * Version:           1.0.6
+ * Version:           1.0.7
  * Author:            Catch Themes
  * Author URI:        https://catchthemes.com
  * License:           GPL-3.0+
@@ -35,6 +35,12 @@ if ( ! defined( 'WPINC' ) ) {
  * This action is documented in includes/class-essential-content-types-activator.php
  */
 function activate_essential_content_types() {
+	$required = 'essential-content-types-pro/essential-content-types-pro.php';
+	if ( is_plugin_active( $required ) ) {
+		$message = esc_html__( 'Sorry, Pro plugin is already active. No need to activate Free version. %1$s&laquo; Return to Plugins%2$s.', 'essential-content-types' );
+		$message = sprintf( $message, '<br><a href="' . esc_url( admin_url( 'plugins.php' ) ) . '">', '</a>' );
+		wp_die( $message );
+	}
 	require_once plugin_dir_path( __FILE__ ) . 'includes/class-essential-content-types-activator.php';
 	Essential_Content_Types_Activator::activate();
 }

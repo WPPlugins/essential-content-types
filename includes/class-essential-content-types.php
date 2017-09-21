@@ -69,7 +69,7 @@ class Essential_Content_Types {
 	public function __construct() {
 
 		$this->plugin_name = 'essential-content-types';
-		$this->version = '1.0.0';
+		$this->version = '1.0.7';
 
 		$this->load_dependencies();
 		$this->set_locale();
@@ -149,8 +149,10 @@ class Essential_Content_Types {
 
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'settings_menu' );
 
-		////Add ajax request handler for dashbaoard switch
+		// Add ajax request handler for dashbaoard switch.
 		$this->loader->add_action( 'wp_ajax_ect_dashboard_switch', $plugin_admin, 'dashboard_switch' );
+
+		$this->loader->add_filter( 'plugin_action_links', $plugin_admin, 'action_links', 10, 2 );
 	}
 
 	/**

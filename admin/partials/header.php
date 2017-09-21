@@ -16,7 +16,7 @@
 <header id="masthead" class="site-header" role="banner">
     <div class="wrapper">
         <div id="site-branding">
-            <h1 class="site-title"><a href="https://catchthemes.com/wp-plugins/essential-content-types" target="_blank">ESSENTIAL <span class="site-title-additional">CONTENT TYPES</span></a></h1>
+            <h1 class="site-title"><a href="https://catchthemes.com/plugins/essential-content-types" target="_blank">ESSENTIAL <span class="site-title-additional">CONTENT TYPES</span></a></h1>
         </div>
-    </div><!-- .wrapper-->   
+    </div><!-- .wrapper-->
 </header> <!-- #masthead -->

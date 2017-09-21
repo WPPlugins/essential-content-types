@@ -1,7 +1,7 @@
 === Essential Content Types ===
 Contributors: catchthemes, sakinshrestha, pratikshrestha, maheshmaharjan
 Donate link: https://catchthemes.com/donate/
-Tags: custom post types, CPT, CMS, post, types, post type, taxonomy, tax, custom, content types, post types, custom content types, testimonial, portfolio, featured content
+Tags: custom post types, CPT, CMS, post, types, post type, taxonomy, tax, custom, content types, post types, custom content types, testimonial, portfolio, featured content, service
 Requires at least: 4.5
 Tested up to: 4.8
 Stable tag: trunk
@@ -137,9 +137,25 @@ The example will display up to ten featured content in two columns, in ascending
 
 == Installation ==
 
-1. Upload `essential-content-types.zip` folder to the `/wp-content/plugins/` directory
-2. Activate the plugin through the 'Plugins' menu in WordPress
-3. Use Shortcodes in your posts/pages/templates
+The easy way (via Dashboard) :
+
+* Go to Plugins > Add New
+* Type in the **Essential Content Types** in Search Plugins box
+* Click Install Now to install the plugin
+* After Installation click activate to start using the **Essential Content Types**
+* Go to **Essential Content Types** from Dashboard menu
+* Use Shortcodes in your posts/pages/templates
+
+Not so easy way (via FTP) :
+
+* Download the **Essential Content Types**
+* Unarchive **Essential Content Types** plugin
+* Copy folder with `essential-content-types.zip`
+* Open the ftp `\wp-content\plugins\`
+* Paste the plug-ins folder in the folder
+* Go to admin panel => open item "Plugins" => activate **Essential Content Types**
+* Go to **Essential Content Types** from Dashboard menu
+* Use Shortcodes in your posts/pages/templates
 
 == Screenshots ==
 
@@ -150,6 +166,11 @@ The example will display up to ten featured content in two columns, in ascending
 5. Customizer: Sevices Archive Options
 
 == Changelog ==
+
+= 1.0.7 =
+* Added: Action links in plugin page
+* Added: Restrict activation if Pro version is active
+* Updated: Plugin page and reivew links
 
 = 1.0.6 =
 * Added: Screenshots: Services Archive Option

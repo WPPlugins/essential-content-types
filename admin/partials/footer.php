@@ -25,21 +25,21 @@
                     <li>
                         <a href="https://catchthemes.com/support-forum" target="_blank"><?php esc_html_e( 'Support Forum', 'essential-content-types' ) ; ?></a>
                     </li>
-                    
+
                     <li>
-                        <a href="https://catchthemes.com/wp-plugins/essential-content-types" target="_blank"><?php esc_html_e( 'Plugin Details', 'essential-content-types' ) ; ?></a>
+                        <a href="https://catchthemes.com/plugins/essential-content-types" target="_blank"><?php esc_html_e( 'Plugin Details', 'essential-content-types' ) ; ?></a>
                     </li>
-                    
+
                     <li>
                         <a href="https://facebook.com/catchthemes" target="_blank"><?php esc_html_e( 'Facebook', 'essential-content-types' ) ; ?></a>
                     </li>
-                    
+
                     <li>
                         <a href="https://twitter.com/catchthemes" target="_blank"><?php esc_html_e( 'Twitter', 'essential-content-types' ) ; ?></a>
                     </li>
-                    
+
                     <li>
-                        <a href="https://wordpress.org/support/plugin/to-top/reviews/?rate=5#new-post" target="_blank"><?php esc_html_e( '5 Star Rating', 'essential-content-types' ) ; ?></a>
+                        <a href="https://wordpress.org/support/plugin/essential-content-types/reviews/?rate=5#new-post" target="_blank"><?php esc_html_e( '5 Star Rating', 'essential-content-types' ) ; ?></a>
                     </li>
                 </ul><!-- .menu-footer -->
             </div><!-- .menu-footer-container -->

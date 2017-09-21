@@ -154,6 +154,23 @@ class Essential_Content_Types_Admin {
 	}
 
 	/**
+	 * Essential Content Types: action_links
+	 * Essential Content Types Settings Link function callback
+	 *
+	 * @param arrray $links Link url.
+	 *
+	 * @param arrray $file File name.
+	 */
+	public function action_links( $links, $file ) {
+		if ( $file === $this->plugin_name . '/' . $this->plugin_name . '.php' ) {
+			$settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=essential-content-types' ) ) . '">' . esc_html__( 'Settings', 'essential-content-types' ) . '</a>';
+
+			array_unshift( $links, $settings_link );
+		}
+		return $links;
+	}
+
+	/**
 	 * Add settings menu
 	 */
 	function settings_menu() {
