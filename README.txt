@@ -3,7 +3,7 @@ Contributors: catchthemes, sakinshrestha, pratikshrestha, maheshmaharjan
 Donate link: https://catchthemes.com/donate/
 Tags: custom post types, CPT, CMS, post, types, post type, taxonomy, tax, custom, content types, post types, custom content types, testimonial, portfolio, featured content, service
 Requires at least: 4.5
-Tested up to: 4.8
+Tested up to: 4.9
 Stable tag: trunk
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -45,7 +45,7 @@ You can use shortcodes to embed portfolio projects on posts and pages.
 
 To embed portfolio projects on posts and pages, first activate the Portfolio custom content type on your site and add some projects to your portfolio.
 
-Next, add the [portfolio] shortcode to a post or page. The shortcode will display projects in different ways, depending on how you use the optional attributes to customize the portfolio layout.
+Next, add the `[portfolio]` shortcode to a post or page. The shortcode will display projects in different ways, depending on how you use the optional attributes to customize the portfolio layout.
 
 **Attributes**
 * display_types: display Project Types. (true/false)
@@ -59,7 +59,9 @@ Next, add the [portfolio] shortcode to a post or page. The shortcode will displa
 * orderby: sort projects by different criteria, including author name, project title, and even rand to display in a random order. Defaults to sorting by date. (author, date, title, rand)
 
 **Example**
+`
 [portfolio display_types="true" display_tags="false" include_type="grooming-tips,best-kitties" columns="2" showposts="10" orderby="title"]
+`
 The example will display up to ten portfolio projects in two columns, in ascending alphabetical order by project title. It will display Project Types, hide Project Tags, and only display projects that are assigned the “Grooming Tips” or “Best Kitties” Project Types.
 
 
@@ -71,7 +73,7 @@ You can use shortcodes to embed featured content on posts and pages.
 
 To embed featured content on posts and pages, first activate the Featured Content content type on your site and add some projects to your featured content.
 
-Next, add the [featured_content] shortcode to a post or page. The shortcode will display projects in different ways, depending on how you use the optional attributes to customize the featured content layout.
+Next, add the `[featured_content]` shortcode to a post or page. The shortcode will display projects in different ways, depending on how you use the optional attributes to customize the featured content layout.
 
 **Attributes**
 * display_types: display Content Types. (true/false)
@@ -85,7 +87,9 @@ Next, add the [featured_content] shortcode to a post or page. The shortcode will
 * orderby: sort projects by different criteria, including author name, project title, and even rand to display in a random order. Defaults to sorting by date. (author, date, title, rand)
 
 **Example**
+`
 [featured_content display_types="true" display_tags="false" include_type="grooming-tips,best-kitties" columns="2" showposts="10" orderby="title"]
+`
 The example will display up to ten featured content in two columns, in ascending alphabetical order by project title. It will display Content Types, hide Content Tags, and only display projects that are assigned the “Grooming Tips” or “Best Kitties” Content Types.
 
 ***Testimonials Shortcode***
@@ -95,7 +99,7 @@ Embedding Testimonials
 
 To embed testimonials on posts and pages, first activate the Testimonial custom content type on your site and add some testimonials.
 
-Next, add the [testimonials] shortcode to a post or page. The shortcode will display testimonials in different ways, depending on how you use the optional attributes to customize the testimonials layout.
+Next, add the `[testimonials]` shortcode to a post or page. The shortcode will display testimonials in different ways, depending on how you use the optional attributes to customize the testimonials layout.
 
 **Attributes**
 * display_content: display testimonial content. (full/true/false)
@@ -106,8 +110,9 @@ Next, add the [testimonials] shortcode to a post or page. The shortcode will dis
 * orderby: sort testimonials by different criteria, including author name, testimonial title, and even rand to display in a random order. Defaults to sorting by date. (author, date, title, rand)
 
 **Example**
-
+`
 [testimonials columns="2" showposts="10" orderby="title"]
+`
 The example will display up to ten testimonials in two columns, in ascending alphabetical order by testimonial title.
 
 ***Service Shortcode***
@@ -118,7 +123,7 @@ You can use shortcodes to embed service on posts and pages.
 
 To embed service on posts and pages, first activate the Service content type on your site and add some projects to your Service.
 
-Next, add the [services] shortcode to a post or page. The shortcode will display projects in different ways, depending on how you use the optional attributes to customize the featured content layout.
+Next, add the `[services]` shortcode to a post or page. The shortcode will display projects in different ways, depending on how you use the optional attributes to customize the featured content layout.
 
 **Attributes**
 * display_types: display Content Types. (true/false)
@@ -132,7 +137,9 @@ Next, add the [services] shortcode to a post or page. The shortcode will display
 * orderby: sort projects by different criteria, including author name, project title, and even rand to display in a random order. Defaults to sorting by date. (author, date, title, rand)
 
 **Example**
+`
 [services display_types="true" display_tags="false" include_type="grooming-tips,best-kitties" columns="2" showposts="10" orderby="title"]
+`
 The example will display up to ten featured content in two columns, in ascending alphabetical order by project title. It will display Content Types, hide Content Tags, and only display projects that are assigned the “Grooming Tips” or “Best Kitties” Content Types.
 
 == Installation ==
@@ -166,6 +173,9 @@ Not so easy way (via FTP) :
 5. Customizer: Sevices Archive Options
 
 == Changelog ==
+
+= 1.0.8 =
+* Compatibility check up to version 4.9
 
 = 1.0.7 =
 * Added: Action links in plugin page

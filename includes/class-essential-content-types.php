@@ -69,7 +69,7 @@ class Essential_Content_Types {
 	public function __construct() {
 
 		$this->plugin_name = 'essential-content-types';
-		$this->version = '1.0.7';
+		$this->version = '1.0.8';
 
 		$this->load_dependencies();
 		$this->set_locale();
