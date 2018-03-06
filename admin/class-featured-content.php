@@ -267,9 +267,14 @@ class Essential_Content_Featured_Content {
      * Adds featured_content section to the Customizer.
      */
     function customize_register( $wp_customize ) {
+         $wp_customize->add_panel( 'ect_plugin_options', array(
+            'title'    => esc_html__( 'Essential Content Types Plugin Options', 'essential-content-types' ),
+            'priority' => 1,
+        ) );
+
         $wp_customize->add_section( 'ect_featured_content', array(
-            'title'                    => esc_html__( 'ECT: Featured Content', 'essential-content-types' ),
-            'priority'                 => 130,
+            'title' => esc_html__( 'Featured Content', 'essential-content-types' ),
+            'panel' => 'ect_plugin_options',
         ) );
 
         $wp_customize->add_setting( 'featured_content_title', array(

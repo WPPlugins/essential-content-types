@@ -127,6 +127,30 @@
                         <p>For more information on <strong>How to use Service Shortcodes</strong>, <a href="https://catchthemes.com/blog/essential-content-types-plugin/#Service" title="Essential Content Type: Service Shortcode" target="_blank">Click here</a></p>
                     </div>
                 </div><!-- #module-service -->
+
+                <div id="module-food-menu" class="catch-modules">
+                    <?php
+                        $food_menu_options = get_option( 'ect_food_menu' );
+                    ?>
+                    <div class="module-header <?php echo $food_menu_options['status'] ? 'active' : 'inactive'; ?>">
+                        <h3 class="module-title"><?php esc_html_e( 'Food Menu', 'essential-content-types' ); ?></h3>
+
+                        <div class="switch">
+                            <input type="checkbox" id="ect_food_menu" class="input-switch" rel="ect_food_menu" <?php checked( true, $food_menu_options['status'] ); ?>  >
+                            <label for="ect_food_menu"></label>
+                        </div>
+
+                        <div class="loader"></div>
+                    </div>
+
+                    <div class="module-content">
+                        <p><?php esc_html_e( 'Food Menu – Create and display your Food Menu items on your website.', 'essential-content-types' ); ?></p>
+
+                        <p><?php esc_html_e( 'Once enabled, Food Menu Items Post Type options will appear on Dashboard Menu', 'essential-content-types' ); ?></p>
+
+                        <p>For more information on <strong>How to use Food Menu Shortcodes</strong>, <a href="https://catchthemes.com/blog/added-food-menu-essential-content-types-plugin-pro-free" title="Essential Content Type: Food Menu Shortcode" target="_blank">Click here</a></p>
+                    </div>
+                </div><!-- #module-food-menu -->
             </div><!-- .module-container -->
         </div><!-- .container -->
     </div> <!-- #dashboard -->

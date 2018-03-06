@@ -425,10 +425,16 @@ class Essential_Content_Jetpack_Testimonial {
     function customize_register( $wp_customize ) {
         essential_content_testimonial_custom_control_classes();
 
+        $wp_customize->add_panel( 'ect_plugin_options', array(
+            'title'    => esc_html__( 'Essential Content Types Plugin Options', 'essential-content-types' ),
+            'priority' => 1,
+        ) );
+
         $wp_customize->add_section( 'jetpack_testimonials', array(
             'title'          => esc_html__( 'Testimonials', 'essential-content-types' ),
             'theme_supports' => self::CUSTOM_POST_TYPE,
             'priority'       => 130,
+            'panel'          => 'ect_plugin_options',
         ) );
 
         $wp_customize->add_setting( 'jetpack_testimonials[page-title]', array(

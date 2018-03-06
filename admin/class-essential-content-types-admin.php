@@ -106,6 +106,14 @@ class Essential_Content_Types_Admin {
 			require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-service.php';
 		}
 
+		$food_menu_options = get_option( 'ect_food_menu' );
+		if ( $food_menu_options['status'] ) {
+			/**
+			 * Load Food Menu Type
+			 */
+			require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-food-menu.php';
+		}
+
 	}
 
 
@@ -121,6 +129,7 @@ class Essential_Content_Types_Admin {
 			'essential-content-types_page_ect-testimonial'      => 1,
 			'essential-content-types_page_ect-featured-content' => 1,
 			'essential-content-types_page_ect-service'          => 1,
+			'essential-content-types_page_ect-food-menu'        => 1,
 		);
 
 		if ( ! isset( $allowed_pages[ $hook_suffix ] ) ){
@@ -143,6 +152,7 @@ class Essential_Content_Types_Admin {
 			'essential-content-types_page_ect-testimonial'      => 1,
 			'essential-content-types_page_ect-featured-content' => 1,
 			'essential-content-types_page_ect-service'          => 1,
+			'essential-content-types_page_ect-food-menu'        => 1,
 		);
 
 		if ( ! isset( $allowed_pages[ $hook_suffix ] ) ){

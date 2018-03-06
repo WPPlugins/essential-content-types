@@ -267,9 +267,15 @@ class Essential_Content_Service {
      * Adds service section to the Customizer.
      */
     function customize_register( $wp_customize ) {
+        $wp_customize->add_panel( 'ect_plugin_options', array(
+            'title'    => esc_html__( 'Essential Content Types Plugin Options', 'essential-content-types' ),
+            'priority' => 1,
+        ) );
+
         $wp_customize->add_section( 'ect_service', array(
-            'title'                    => esc_html__( 'ECT: Service', 'essential-content-types' ),
-            'priority'                 => 130,
+            'title'    => esc_html__( 'Services', 'essential-content-types' ),
+            'priority' => 130,
+            'panel'    => 'ect_plugin_options',
         ) );
 
         $wp_customize->add_setting( 'ect_service_title', array(

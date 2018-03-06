@@ -3,7 +3,7 @@ Contributors: catchthemes, sakinshrestha, pratikshrestha, maheshmaharjan
 Donate link: https://catchthemes.com/donate/
 Tags: custom post types, CPT, CMS, post, types, post type, taxonomy, tax, custom, content types, post types, custom content types, testimonial, portfolio, featured content, service
 Requires at least: 4.5
-Tested up to: 4.9
+Tested up to: 4.9.4
 Stable tag: trunk
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -142,6 +142,27 @@ Next, add the `[services]` shortcode to a post or page. The shortcode will displ
 `
 The example will display up to ten featured content in two columns, in ascending alphabetical order by project title. It will display Content Types, hide Content Tags, and only display projects that are assigned the “Grooming Tips” or “Best Kitties” Content Types.
 
+***Food Menu Shortcode***
+
+You can use shortcodes to embed Food Menu on posts and pages.
+Embedding Food Menu
+
+**Embedding Food Menu**
+
+To embed food menus on posts and pages, first activate the Food Menu custom content type on your site and add some food menus.
+
+Next, add the `[food_menu]` shortcode to a post or page. The shortcode will display food menu in the selected post or page.
+
+**Attributes**
+* showposts: number of menu items to display. Defaults to all. (number)
+* include_type: display specific Content Types. Defaults to all. (comma-separated list of Content Type slugs)
+* include_tag: display specific Content Tags. Defaults to all. (comma-separated list of Content Tag slugs)
+
+**Example**
+
+`[food_menu showposts="10" include_type="pizza,burger,breakfast"]`
+The example will display up to ten menu items. It will only display menu items in “Pizza”, “Burger” or “Breakfast” sections.
+
 == Installation ==
 
 The easy way (via Dashboard) :
@@ -173,6 +194,11 @@ Not so easy way (via FTP) :
 5. Customizer: Sevices Archive Options
 
 == Changelog ==
+
+= 1.0.9 =
+* Added: CPT-Food Menu Items
+* Compatibility check up to version 4.9.4
+* Update: Moved all plugin customizer options to new panel Essential Content Types Plugin Options
 
 = 1.0.8 =
 * Compatibility check up to version 4.9

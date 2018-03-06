@@ -401,10 +401,16 @@ class Essential_Content_Jetpack_Portfolio {
             return;
         }
 
+        $wp_customize->add_panel( 'ect_plugin_options', array(
+            'title'    => esc_html__( 'Essential Content Types Plugin Options', 'essential-content-types' ),
+            'priority' => 1,
+        ) );
+
         $wp_customize->add_section( 'jetpack_portfolio', array(
-            'title'                    => esc_html__( 'Portfolio', 'essential-content-types' ),
-            'theme_supports'           => self::CUSTOM_POST_TYPE,
-            'priority'                 => 130,
+            'title'          => esc_html__( 'Portfolio', 'essential-content-types' ),
+            'theme_supports' => self::CUSTOM_POST_TYPE,
+            'priority'       => 130,
+            'panel'          => 'ect_plugin_options',
         ) );
 
         if ( isset( $options[0]['title'] ) && true === $options[0]['title'] ) {
