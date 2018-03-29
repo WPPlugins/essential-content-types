@@ -14,9 +14,9 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Essential Content Types
- * Plugin URI:        https://catchthemes.com/wp-plugins/essential-content-types/
+ * Plugin URI:        https://catchthemes.com/plugins/essential-content-types/
  * Description:       Essential Content Types allows you to feature the impressive content through different content/post types on your website just the way you want it. These content/post types are missed by the themes in WordPress Theme Directory as the feature falls more towards the plugins’ territory.
- * Version:           1.0.9
+ * Version:           1.1
  * Author:            Catch Themes
  * Author URI:        https://catchthemes.com
  * License:           GPL-3.0+

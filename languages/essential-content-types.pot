@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Essential Content Types\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/tags/_s\n"
-"POT-Creation-Date: 2018-03-06 15:03+0545\n"
+"POT-Creation-Date: 2018-03-29 22:37+0545\n"
 "PO-Revision-Date: 2016-12-12 09:23-0500\n"
 "Last-Translator: Sakin Shrestha <info@catchthemes.com>\n"
 "Language-Team: Catch Themes <info@catchthemes.com>\n"
@@ -657,7 +657,7 @@ msgstr ""
 msgid "No Labels"
 msgstr ""
 
-#: ../admin/class-food-menu.php:1436
+#: ../admin/class-food-menu.php:1429
 msgid ""
 "Your Food Menu Archive currently has no entries. You can start creating "
 "them on your dashboard."

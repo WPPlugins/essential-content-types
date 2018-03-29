@@ -195,6 +195,9 @@ Not so easy way (via FTP) :
 
 == Changelog ==
 
+= 1.1 =
+* Removed: Unnecessary code hiding menu price in Food Menu CPT
+
 = 1.0.9 =
 * Added: CPT-Food Menu Items
 * Compatibility check up to version 4.9.4

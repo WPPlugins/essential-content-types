@@ -1289,8 +1289,8 @@ class Essential_Content_Food_Menu {
 	}
 
 	/**
-     * Our [portfolio] shortcode.
-     * Prints Portfolio data styled to look good on *any* theme.
+     * Our [food_menu] shortcode.
+     * Prints Food Menu data styled to look good on *any* theme.
      *
      * @return ect_food_shortcode_html
      */
@@ -1320,7 +1320,7 @@ class Essential_Content_Food_Menu {
     }
 
     /**
-     * Query to retrieve entries from the Portfolio post_type.
+     * Query to retrieve entries from the Food Menu post_type.
      *
      * @return object
      */
@@ -1365,7 +1365,7 @@ class Essential_Content_Food_Menu {
     }
 
     /**
-     * The Portfolio shortcode loop.
+     * The Food Menu shortcode loop.
      *
      * @todo add theme color styles
      * @return html
@@ -1407,16 +1407,9 @@ class Essential_Content_Food_Menu {
 								</div>
 							</div>
 
-							<?php
-
-							$type = get_theme_mod( 'foodie_world_food_menu_type', 'demo' );
-
-							if ( 'cpt' === $type ) :
-							?>
 							<div class="entry-price">
 								<p class="item-price"><?php echo esc_html( get_post_meta( get_the_ID(), 'ect_food_price', true ) ); ?></p>
 							</div>
-							<?php endif; ?>
 						</div>
 					</div><!-- .hentry-inner -->
 				</article><!-- .hentry -->
