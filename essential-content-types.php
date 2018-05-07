@@ -8,17 +8,17 @@
  * registers the activation and deactivation functions, and defines a function
  * that starts the plugin.
  *
- * @link              https://catchthemes.com
+ * @link              https://catchplugins.com
  * @since             1.0.0
  * @package           Essential_Content_Types
  *
  * @wordpress-plugin
  * Plugin Name:       Essential Content Types
- * Plugin URI:        https://catchthemes.com/plugins/essential-content-types/
+ * Plugin URI:        https://catchplugins.com/plugins/essential-content-types/
  * Description:       Essential Content Types allows you to feature the impressive content through different content/post types on your website just the way you want it. These content/post types are missed by the themes in WordPress Theme Directory as the feature falls more towards the plugins’ territory.
- * Version:           1.1
- * Author:            Catch Themes
- * Author URI:        https://catchthemes.com
+ * Version:           1.2
+ * Author:            Catch Plugins
+ * Author URI:        https://catchplugins.com
  * License:           GPL-3.0+
  * License URI:       http://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain:       essential-content-types

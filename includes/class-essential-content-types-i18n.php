@@ -6,7 +6,7 @@
  * Loads and defines the internationalization files for this plugin
  * so that it is ready for translation.
  *
- * @link       https://catchthemes.com
+ * @link       https://catchplugins.com
  * @since      1.0.0
  *
  * @package    Essential_Content_Types
@@ -22,7 +22,7 @@
  * @since      1.0.0
  * @package    Essential_Content_Types
  * @subpackage Essential_Content_Types/includes
- * @author     Catch Themes <info@catchthemes.com>
+ * @author     Catch Plugins <info@catchplugins.com>
  */
 class Essential_Content_Types_i18n {
 

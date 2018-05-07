@@ -1,6 +1,6 @@
 === Essential Content Types ===
-Contributors: catchthemes, sakinshrestha, pratikshrestha, maheshmaharjan
-Donate link: https://catchthemes.com/donate/
+Contributors: catchplugins, catchthemes, sakinshrestha, pratikshrestha, maheshmaharjan
+Donate link: https://catchplugins.com/plugins/essential-content-types-pro/
 Tags: custom post types, CPT, CMS, post, types, post type, taxonomy, tax, custom, content types, post types, custom content types, testimonial, portfolio, featured content, service
 Requires at least: 4.5
 Tested up to: 4.9.4
@@ -191,9 +191,13 @@ Not so easy way (via FTP) :
 2. Customizer: Portfolio Archive Options
 3. Customizer: Testimonial Archive Options
 4. Customizer: Featured Content Archive Options
-5. Customizer: Sevices Archive Options
+5. Customizer: Services Archive Options
 
 == Changelog ==
+
+= 1.2 (Released: May 07, 2018) =
+* Update: Moved domain from catchthemes.com to catchplugins.com
+* Compatibility check up to version 4.9.5
 
 = 1.1 =
 * Removed: Unnecessary code hiding menu price in Food Menu CPT

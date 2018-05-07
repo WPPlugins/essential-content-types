@@ -6,7 +6,7 @@
  * A class definition that includes attributes and functions used across both the
  * public-facing side of the site and the admin area.
  *
- * @link       https://catchthemes.com
+ * @link       https://catchplugins.com
  * @since      1.0.0
  *
  * @package    Essential_Content_Types
@@ -25,7 +25,7 @@
  * @since      1.0.0
  * @package    Essential_Content_Types
  * @subpackage Essential_Content_Types/includes
- * @author     Catch Themes <info@catchthemes.com>
+ * @author     Catch Plugins <info@catchplugins.com>
  */
 class Essential_Content_Types {
 

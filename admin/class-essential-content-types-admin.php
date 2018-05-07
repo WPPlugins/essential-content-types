@@ -3,7 +3,7 @@
 /**
  * The admin-specific functionality of the plugin.
  *
- * @link       https://catchthemes.com
+ * @link       https://catchplugins.com
  * @since      1.0.0
  *
  * @package    Essential_Content_Types
@@ -18,7 +18,7 @@
  *
  * @package    Essential_Content_Types
  * @subpackage Essential_Content_Types/admin
- * @author     Catch Themes <info@catchthemes.com>
+ * @author     Catch Plugins <info@catchplugins.com>
  */
 class Essential_Content_Types_Admin {
 
@@ -138,6 +138,8 @@ class Essential_Content_Types_Admin {
 
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/essential-content-types-admin.css', array(), $this->version, 'all' );
 
+		wp_enqueue_style( $this->plugin_name.'-tabs', plugin_dir_url( __FILE__ ) . 'css/admin-dashboard.css', array(), $this->version, 'all' );
+
 	}
 
 	/**
@@ -159,7 +161,9 @@ class Essential_Content_Types_Admin {
 			return;
 		}
 
-		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/essential-content-types-admin.js', array( 'jquery' ), $this->version, false );
+		wp_enqueue_script( 'minHeight', plugin_dir_url( __FILE__ ) . 'js/jquery.matchHeight.min.js', array( 'jquery' ), $this->version, false );
+		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/essential-content-types-admin.js', array( 'minHeight', 'jquery' ), $this->version, false );
+
 
 	}
 
@@ -204,7 +208,8 @@ class Essential_Content_Types_Admin {
 			wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
 		}
 
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/partials/dashboard-display.php';
+		//require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/partials/dashboard-display.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/partials/essential-content-types-admin-display.php';
 	}
 
 	function dashboard_switch() {
