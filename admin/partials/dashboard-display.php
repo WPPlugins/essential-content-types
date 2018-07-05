@@ -131,31 +131,34 @@
                     </div><!-- #module-service -->
                 </div><!-- .module-wrap -->
 
-                <div class="module-wrap">
-                    <div id="module-food-menu" class="catch-modules">
-                        <?php
-                            $food_menu_options = get_option( 'ect_food_menu' );
-                        ?>
-                        <div class="module-header <?php echo $food_menu_options['status'] ? 'active' : 'inactive'; ?>">
-                            <h3 class="module-title"><?php esc_html_e( 'Food Menu', 'essential-content-types' ); ?></h3>
+                <?php
+                    $food_menu_options = get_option( 'ect_food_menu' );
+                ?>
+                <?php if( $food_menu_options['status'] ) : ?>
+                    <div class="module-wrap">
+                        <div id="module-food-menu" class="catch-modules">
+                            
+                            <div class="module-header <?php echo $food_menu_options['status'] ? 'active' : 'inactive'; ?>">
+                                <h3 class="module-title"><?php esc_html_e( 'Food Menu', 'essential-content-types' ); ?></h3>
 
-                            <div class="switch">
-                                <input type="checkbox" id="ect_food_menu" class="input-switch" rel="ect_food_menu" <?php checked( true, $food_menu_options['status'] ); ?>  >
-                                <label for="ect_food_menu"></label>
+                                <div class="switch">
+                                    <input type="checkbox" id="ect_food_menu" class="input-switch" rel="ect_food_menu" <?php checked( true, $food_menu_options['status'] ); ?>  >
+                                    <label for="ect_food_menu"></label>
+                                </div>
+
+                                <div class="loader"></div>
                             </div>
 
-                            <div class="loader"></div>
-                        </div>
+                            <div class="module-content">
+                                <p><?php esc_html_e( 'Food Menu – Create and display your Food Menu items on your website.', 'essential-content-types' ); ?></p>
 
-                        <div class="module-content">
-                            <p><?php esc_html_e( 'Food Menu – Create and display your Food Menu items on your website.', 'essential-content-types' ); ?></p>
+                                <p><?php esc_html_e( 'Once enabled, Food Menu Items Post Type options will appear on Dashboard Menu', 'essential-content-types' ); ?></p>
 
-                            <p><?php esc_html_e( 'Once enabled, Food Menu Items Post Type options will appear on Dashboard Menu', 'essential-content-types' ); ?></p>
-
-                            <p>For more information on <strong>How to use Food Menu Shortcodes</strong>, <a href="https://catchplugins.com/blog/added-food-menu-essential-content-types-plugin-pro-free" title="Essential Content Type: Food Menu Shortcode" target="_blank">Click here</a></p>
-                        </div>
-                    </div><!-- #module-food-menu -->
-                </div><!-- .module-wrap -->
+                                <p>For more information on <strong>How to use Food Menu Shortcodes</strong>, <a href="https://catchplugins.com/blog/added-food-menu-essential-content-types-plugin-pro-free" title="Essential Content Type: Food Menu Shortcode" target="_blank">Click here</a></p>
+                            </div>
+                        </div><!-- #module-food-menu -->
+                    </div><!-- .module-wrap -->
+                <?php endif; ?>
             </div><!-- .module-container -->
         </div><!-- .content -->
     </div><!-- .content-wrapper -->

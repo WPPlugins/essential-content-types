@@ -11,6 +11,8 @@
 					<li><strong><?php esc_html_e( 'Testomonials Widget', 'essential-content-types' ); ?></strong></li>
 					<li><strong><?php esc_html_e( 'Services Widget', 'essential-content-types' ); ?></strong></li>
 					<li><strong><?php esc_html_e( 'Ability to add shortcodes via button', 'essential-content-types' ); ?></strong></li>
+					<li><strong><?php esc_html_e( 'Flexible Image Size', 'essential-content-types' ); ?></strong></li>
+                    <li><strong><?php esc_html_e( 'Testimonial Slider Option', 'essential-content-types' ); ?></strong></li>
 				</ul>
 				<a id="catch-premium-button" class="button button-primary" href="https://catchplugins.com/plugins/essential-content-types-pro/" target="_blank"><?php esc_html_e( 'Get Now', 'essential-content-types' ); ?></a>
 			</div>

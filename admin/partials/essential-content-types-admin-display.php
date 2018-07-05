@@ -25,7 +25,7 @@
                 <h2 class="nav-tab-wrapper">
                     <a class="nav-tab nav-tab-active" id="dashboard-tab" href="#dashboard"><?php esc_html_e( 'Dashboard', 'essential-content-types' ); ?></a>
                     <a class="nav-tab" id="features-tab" href="#features"><?php esc_html_e( 'Features', 'essential-content-types' ); ?></a>
-                    <a class="nav-tab" id="premium-extensions-tab" href="#premium-extensions"><?php esc_html_e( 'Premium/Extensions', 'essential-content-types' ); ?></a>
+                    <a class="nav-tab" id="premium-extensions-tab" href="#premium-extensions"><?php esc_html_e( 'Compare Table', 'essential-content-types' ); ?></a>
                 </h2>
 
                 <div id="dashboard" class="wpcatchtab nosave active">
@@ -49,8 +49,9 @@
                                 <li><strong><?php esc_html_e( 'Testomonials Widget', 'essential-content-types' ); ?></strong></li>
                                 <li><strong><?php esc_html_e( 'Services Widget', 'essential-content-types' ); ?></strong></li>
                                 <li><strong><?php esc_html_e( 'Ability to add shortcodes via button', 'essential-content-types' ); ?></strong></li>
+                                <li><strong><?php esc_html_e( 'Flexible Image Size', 'essential-content-types' ); ?></strong></li>
+                                <li><strong><?php esc_html_e( 'Testimonial Slider Option', 'essential-content-types' ); ?></strong></li>
                             </ul>
-
                             <a href="https://catchplugins.com/plugins/essential-content-types-pro/" target="_blank"><?php esc_html_e( 'Find out why you should upgrade to Essential Content Types Premium »', 'essential-content-types' ); ?></a>
                         </div> <!-- .Content -->
                     </div> <!-- #go-premium -->
@@ -83,11 +84,6 @@
                                 <li>
                                     <strong><?php esc_html_e( 'Services', 'essential-content-types-pro' ); ?></strong>
                                     <p><?php esc_html_e( 'Every website owner wants people to know about eh services they provide. You can place the services you provide right on the spotlight. Choose to display the services in 1 to 6 columns. Display your services and let the world know what you can provide them with.', 'essential-content-types-pro' ); ?></p>
-                                </li>
-
-                                <li>
-                                    <strong><?php esc_html_e( 'Food Menu', 'essential-content-types-pro' ); ?></strong>
-                                    <p><?php esc_html_e( 'If you run a restaurant or any food business, you must showcase your food menu items gracefully in order to attract more customers to your business. Adding a food menu on your website makes your website more engaging and lets your visitors know everything you have to offer.', 'essential-content-types-pro' ); ?></p>
                                 </li>
 
                                 <li>
@@ -160,7 +156,7 @@
 
                     <div class="content-wrapper">
                         <div class="header">
-                            <h3><?php esc_html_e( 'Premium/Extensions', 'essential-content-types' ); ?></h3>
+                            <h3><?php esc_html_e( 'Compare Table', 'essential-content-types' ); ?></h3>
 
                         </div><!-- .header -->
                         <div class="content">
@@ -236,6 +232,78 @@
                                             <strong><?php esc_html_e( 'Column Option', 'essential-content-types' ); ?></strong>
                                         </td>
                                         <td class="column column-free"><div class="table-icons icon-green">&#10003;</div></td>
+                                        <td class="column column-pro"><div class="table-icons icon-green">&#10003;</div></td>
+                                    </tr>
+
+                                    <tr class="iedit author-self level-0 type-post status-publish format-standard hentry">
+                                        <td>
+                                            <strong><?php esc_html_e( 'Fixed Image Size', 'essential-content-types' ); ?></strong>
+                                        </td>
+                                        <td class="column column-free"><div class="table-icons icon-green">&#10003;</div></td>
+                                        <td class="column column-pro"><div class="table-icons icon-green">&#10003;</div></td>
+                                    </tr>
+
+                                    <tr class="iedit author-self level-0 type-post status-publish format-standard hentry">
+                                        <td>
+                                            <strong><?php esc_html_e( 'Portfolio', 'essential-content-types' ); ?></strong>
+                                        </td>
+                                        <td class="column column-free"><div class="table-icons icon-green">&#10003;</div></td>
+                                        <td class="column column-pro"><div class="table-icons icon-green">&#10003;</div></td>
+                                    </tr>
+
+                                    <tr class="iedit author-self level-0 type-post status-publish format-standard hentry">
+                                        <td>
+                                            <strong><?php esc_html_e( 'Featured Content', 'essential-content-types' ); ?></strong>
+                                        </td>
+                                        <td class="column column-free"><div class="table-icons icon-green">&#10003;</div></td>
+                                        <td class="column column-pro"><div class="table-icons icon-green">&#10003;</div></td>
+                                    </tr>
+
+                                    <tr class="iedit author-self level-0 type-post status-publish format-standard hentry">
+                                        <td>
+                                            <strong><?php esc_html_e( 'Services', 'essential-content-types' ); ?></strong>
+                                        </td>
+                                        <td class="column column-free"><div class="table-icons icon-green">&#10003;</div></td>
+                                        <td class="column column-pro"><div class="table-icons icon-green">&#10003;</div></td>
+                                    </tr>
+
+                                    <tr class="iedit author-self level-0 type-post status-publish format-standard hentry">
+                                        <td>
+                                            <strong><?php esc_html_e( 'Testimonial', 'essential-content-types' ); ?></strong>
+                                        </td>
+                                        <td class="column column-free"><div class="table-icons icon-green">&#10003;</div></td>
+                                        <td class="column column-pro"><div class="table-icons icon-green">&#10003;</div></td>
+                                    </tr>
+
+                                    <tr class="iedit author-self level-0 type-post status-publish format-standard hentry">
+                                        <td>
+                                            <strong><?php esc_html_e( 'Food Menu', 'essential-content-types' ); ?></strong>
+                                        </td>
+                                        <td class="column column-free"><div class="table-icons icon-red">&#215;</div></td>
+                                        <td class="column column-pro"><div class="table-icons icon-green">&#10003;</div></td>
+                                    </tr>
+
+                                    <tr class="iedit author-self level-0 type-post status-publish format-standard hentry">
+                                        <td>
+                                            <strong><?php esc_html_e( 'Flexible Image Size', 'essential-content-types' ); ?></strong>
+                                        </td>
+                                        <td class="column column-free"><div class="table-icons icon-red">&#215;</div></td>
+                                        <td class="column column-pro"><div class="table-icons icon-green">&#10003;</div></td>
+                                    </tr>
+
+                                    <tr class="iedit author-self level-0 type-post status-publish format-standard hentry">
+                                        <td>
+                                            <strong><?php esc_html_e( 'Testimonial Slider Option', 'essential-content-types' ); ?></strong>
+                                        </td>
+                                        <td class="column column-free"><div class="table-icons icon-red">&#215;</div></td>
+                                        <td class="column column-pro"><div class="table-icons icon-green">&#10003;</div></td>
+                                    </tr>
+
+                                    <tr class="iedit author-self level-0 type-post status-publish format-standard hentry">
+                                        <td>
+                                            <strong><?php esc_html_e( 'Menu Title Font Size', 'essential-content-types' ); ?></strong>
+                                        </td>
+                                        <td class="column column-free"><div class="table-icons icon-red">&#215;</div></td>
                                         <td class="column column-pro"><div class="table-icons icon-green">&#10003;</div></td>
                                     </tr>
 

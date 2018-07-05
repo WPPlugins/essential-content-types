@@ -1315,6 +1315,7 @@ class Essential_Content_Food_Menu {
 
         // enqueue shortcode styles when shortcode is used
         wp_enqueue_style( 'ect-food-menu-style', plugins_url( 'css/food-menu-shortcode.css', __FILE__ ), array(), '20140326' );
+        wp_enqueue_script( 'ect-food-menu-script', plugins_url( 'js/food-menu-shortcode.js', __FILE__ ) , array( 'jquery' ), '20180530', false );
 
         return self::ect_food_shortcode_html( $atts );
     }
@@ -1367,68 +1368,52 @@ class Essential_Content_Food_Menu {
     /**
      * The Food Menu shortcode loop.
      *
-     * @todo add theme color styles
      * @return html
      */
     static function ect_food_shortcode_html( $atts ) {
 
         $query = self::ect_food_query( $atts );
-        $ect_food_index_number = 0;
-
         ob_start();
 
         // If we have posts, create the html
-        // with food menu markup
+        // with hect_food markup
         if ( $query->have_posts() ) {
-
-            // Render styles
-            //self::themecolor_styles();
-
-        ?>
-
-            <div class="ect-food-menu-shortcode">
-            <?php  // open .ect-food-menu-shortcode
-
-            // Construct the loop...
-            while ( $query->have_posts() ) {
-                $query->the_post();
-                $post_id = get_the_ID(); ?>
-            	<!-- Menu display template -->
-            	<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-					<div class="hentry-inner">
-						<div class="entry-container">
-							<div class="entry-description">
-								<header class="entry-header">
-									<?php the_title( '<h2 class="entry-title"><a href="' . esc_url( get_the_permalink() ) . '">', '</a></h2>' ); ?>
-								</header>
-
-								<div class="entry-content">
-									<?php the_excerpt(); ?>
-								</div>
-							</div>
-
-							<div class="entry-price">
-								<p class="item-price"><?php echo esc_html( get_post_meta( get_the_ID(), 'ect_food_price', true ) ); ?></p>
-							</div>
-						</div>
-					</div><!-- .hentry-inner -->
-				</article><!-- .hentry -->
-
-            <?php } // end of while loop
-
-            wp_reset_postdata();
-
-            // If comments are open or we have at least one comment, load up the comment template
-			if ( comments_open() || '0' != get_comments_number() ) {
-				comments_template( '', true );
-			}
+            
+            /**
+             * Hook: ect_before_food_menu_loop.
+             *
+             * @hooked ect_food_menu_section
+             */
+            $layout = ect_get_layout();
+            do_action( 'ect_before_food_menu_loop' );
             ?>
-            </div><!-- .section-content-wrapper -->
-        <?php
-        } else { ?>
-            <p><em><?php esc_html_e( 'Your Food Menu Archive currently has no entries. You can start creating them on your dashboard.', 'essential-content-types' ); ?></p></em>
-        <?php
+            <?php 
+
+                ect_get_template_part( 'ect', 'menu', $atts );
+
+                // If comments are open or we have at least one comment, load up the comment template
+				if ( comments_open() || '0' != get_comments_number() ) {
+					comments_template( '', true );
+				}
+            ?>  
+            <?php 
+
+            /**
+             * Hook: ect_after_food_menu_loop.
+             *
+             * @hooked
+             */
+            do_action( 'ect_after_food_menu_loop' );
+
+        } else {
+            /**
+             * Hook: ect_no_food_menu_found.
+             *
+             * @hooked ect_no_food_menu_found
+             */
+            do_action( 'ect_no_food_menu_found' );
         }
+
         $html = ob_get_clean();
 
         // If there is a [food-menu] within a [food-menu], remove the shortcode
@@ -1454,3 +1439,68 @@ function essential_content_food_menu_support() {
     add_theme_support( 'ect_food_menu_item' );
 }
 add_action( 'after_setup_theme', 'essential_content_food_menu_support' );
+
+
+if( ! function_exists( 'essential_content_no_food_menu_found' ) ):
+/**
+ * No items found text
+ *
+ * @return html
+ */
+function essential_content_no_food_menu_found() {
+    echo "<p><em>" . esc_html__( 'Your Food Menu Archive currently has no entries. You can start creating them on your dashboard.', 'essential-content-types-pro' ) . "</em></p>";
+}
+endif;
+add_action( 'ect_no_food_menu_found', 'essential_content_no_food_menu_found', 10 );
+
+
+if( ! function_exists( 'essential_content_food_menu_section_open' ) ):
+/**
+ * Open section
+ *
+ * @return html
+ */
+function essential_content_food_menu_section_open() {
+    echo '<div class="ect-menu ect-section">';
+        echo '<div class="ect-wrapper">';
+}   
+endif;
+add_action( 'ect_before_food_menu_loop', 'essential_content_food_menu_section_open', 10, 1 );
+
+
+if( ! function_exists( 'essential_content_food_menu_loop_start' ) ):
+/**
+ * open wrapper before loop
+ *
+ */
+function essential_content_food_menu_loop_start(){
+    echo '<div class="section-content-wrapper menu-content-wrapper">';
+}
+endif;
+add_action( 'ect_before_food_menu_loop', 'essential_content_food_menu_loop_start', 30 );
+
+
+if( ! function_exists( 'essential_content_food_menu_loop_end' ) ):
+/**
+ * close wrapper after loop
+ *
+ */
+function essential_content_food_menu_loop_end(){
+    echo '</div><!-- .menu-content-wrapper -->';
+}
+endif;
+add_action( 'ect_after_food_menu_loop', 'essential_content_food_menu_loop_end', 10 );
+
+
+if( ! function_exists( 'essential_content_food_menu_section_close' ) ):
+/**
+ * Close section
+ *
+ * @return html
+ */
+function essential_content_food_menu_section_close() {
+        echo '</div><!-- .ect-wrapper -->';
+    echo '</div><!-- .ect-section -->';
+}   
+endif;
+add_action( 'ect_after_food_menu_loop', 'essential_content_food_menu_section_close', 20 );

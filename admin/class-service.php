@@ -391,7 +391,12 @@ class Essential_Content_Service {
             $atts['include_tag'] = explode( ',', str_replace( ' ', '', $atts['include_tag'] ) );
         }
 
-        $atts['columns'] = absint( $atts['columns'] );
+        // Check if column value is set to valid numbers or else set default value as 2
+        if( 1 <= $atts['columns'] && 6 >= $atts['columns'] ) {
+            $atts['columns'] = absint( $atts['columns'] );
+        } else {
+            $atts['columns'] = 2;
+        }
 
         $atts['showposts'] = intval( $atts['showposts'] );
 
@@ -483,84 +488,57 @@ class Essential_Content_Service {
      * @todo add theme color styles
      * @return html
      */
+    
     static function service_shortcode_html( $atts ) {
 
         $query = self::service_query( $atts );
-        $service_index_number = 0;
+        $atts['service_index_number'] = 0;
 
         ob_start();
 
         // If we have posts, create the html
         // with service markup
         if ( $query->have_posts() ) {
+            
+            /**
+             * Hook: ect_before_service_loop.
+             *
+             * @hooked 
+             */
+            $layout = ect_get_layout();
+            do_action( 'ect_before_service_loop', $layout[$atts['columns']] );
 
-            // Render styles
-            //self::themecolor_styles();
-
-        ?>
-            <div class="service-shortcode column-<?php echo esc_attr( $atts['columns'] ); ?>">
-            <?php  // open .featured-content
-
-            // Construct the loop...
-            while ( $query->have_posts() ) {
-                $query->the_post();
-                $post_id = get_the_ID();
-                ?>
-                <div class="service-entry <?php echo esc_attr( self::get_content_class( $service_index_number, $atts['columns'] ) ); ?>">
-                    <header class="featured-content-entry-header">
-                    <?php
-                    // Featured image
-                    if ( false != $atts['image'] ) {
-                        echo self::get_service_thumbnail_link( $post_id );
-                    }
-                    ?>
-
-                    <h2 class="service-entry-title"><a href="<?php echo esc_url( get_permalink() ); ?>" title="<?php echo esc_attr( the_title_attribute( ) ); ?>"><?php the_title(); ?></a></h2>
-
-                        <div class="service-entry-meta">
-                        <?php
-                        if ( false != $atts['display_types'] ) {
-                            echo self::get_content_type( $post_id );
-                        }
-
-                        if ( false != $atts['display_tags'] ) {
-                            echo self::get_content_tags( $post_id );
-                        }
-
-                        if ( false != $atts['display_author'] ) {
-                            echo self::get_content_author( $post_id );
-                        }
-                        ?>
-                        </div>
-
-                    </header>
-
-                <?php
-                // The content
-                if ( false !== $atts['display_content'] ) {
-                    if ( 'full' === $atts['display_content'] ) {
-                    ?>
-                        <div class="service-entry-content"><?php the_content(); ?></div>
-                    <?php
-                    } else {
-                    ?>
-                        <div class="service-entry-content"><?php the_excerpt(); ?></div>
-                    <?php
-                    }
-                }
-                ?>
-                </div><!-- close .service-entry -->
-                <?php $service_index_number++;
-            } // end of while loop
-
-            wp_reset_postdata();
             ?>
-            </div><!-- close .service -->
-        <?php
-        } else { ?>
-            <p><em><?php esc_html_e( 'Your Service Archive currently has no entries. You can start creating them on your dashboard.', 'essential-content-types' ); ?></p></em>
-        <?php
+            <?php 
+                while ( $query->have_posts() ) {
+                    $query->the_post();
+                    ect_get_template_part( 'content', 'service', $atts );
+                    /**
+                     * Hook: ect_service_loop.
+                     *
+                     * @hooked
+                     */
+                }
+                wp_reset_postdata(); 
+            ?>  
+            <?php 
+
+            /**
+             * Hook: ect_after_service_loop.
+             *
+             * @hooked
+             */
+            do_action( 'ect_after_service_loop' );
+
+        } else {
+            /**
+             * Hook: ect_no_service_found.
+             *
+             * @hooked ect_no_service_found
+             */
+            do_action( 'ect_no_service_found' );
         }
+
         $html = ob_get_clean();
 
         // If there is a [services] within a [services], remove the shortcode
@@ -570,51 +548,6 @@ class Essential_Content_Service {
 
         // Return the HTML block
         return $html;
-    }
-
-    /**
-     * Individual content class
-     *
-     * @return string
-     */
-    static function get_content_class( $service_index_number, $columns ) {
-        $content_types = wp_get_object_terms( get_the_ID(), self::CUSTOM_TAXONOMY_TYPE, array( 'fields' => 'slugs' ) );
-        $class = array();
-
-        $class[] = 'service-entry-column-'.$columns;
-        // add a type- class for each content type
-        foreach ( $content_types as $content_type ) {
-            $class[] = 'type-' . esc_html( $content_type );
-        }
-        if( $columns > 1) {
-            if ( ( $service_index_number % 2 ) == 0 ) {
-                $class[] = 'service-entry-mobile-first-item-row';
-            } else {
-                $class[] = 'service-entry-mobile-last-item-row';
-            }
-        }
-
-        // add first and last classes to first and last items in a row
-        if ( ( $service_index_number % $columns ) == 0 ) {
-            $class[] = 'service-entry-first-item-row';
-        } elseif ( ( $service_index_number % $columns ) == ( $columns - 1 ) ) {
-            $class[] = 'service-entry-last-item-row';
-        }
-
-
-        /**
-         * Filter the class applied to content div in the service
-         *
-         * @module custom-content-types
-         *
-         * @since 3.1.0
-         *
-         * @param string $class class name of the div.
-         * @param int $service_index_number iterator count the number of columns up starting from 0.
-         * @param int $columns number of columns to display the content in.
-         *
-         */
-        return apply_filters( 'service-content-post-class', implode( " ", $class ) , $service_index_number, $columns );
     }
 
     /**
@@ -695,25 +628,100 @@ class Essential_Content_Service {
 
         return $html;
     }
-
-    /**
-     * Display the featured image if it's available
-     *
-     * @return html
-     */
-    static function get_service_thumbnail_link( $post_id ) {
-        if ( has_post_thumbnail( $post_id ) ) {
-            /**
-             * Change the Service thumbnail size.
-             *
-             * @module custom-content-types
-             *
-             * @since 3.4.0
-             *
-             * @param string|array $var Either a registered size keyword or size array.
-             */
-            return '<a class="featured-content-featured-image" href="' . esc_url( get_permalink( $post_id ) ) . '">' . get_the_post_thumbnail( $post_id, apply_filters( 'service_thumbnail_size', 'large' ) ) . '</a>';
-        }
-    }
 }
 add_action( 'init', array( 'Essential_Content_Service', 'init' ) );
+
+
+/**
+ * Add Service support
+ */
+function essential_content_service_support() {
+    /*
+     * Adding theme support for Jetpack Service CPT.
+     */
+    add_image_size( 'ect-service', 640, 640, true );
+}
+add_action( 'after_setup_theme', 'essential_content_service_support' );
+
+
+if( ! function_exists( 'essential_content_get_service_thumbnail_link' ) ):
+function essential_content_get_service_thumbnail_link( $post_id, $size ) {
+    if ( has_post_thumbnail( $post_id ) ) {
+        /**
+         * Change the Service thumbnail size.
+         *
+         * @module custom-content-types
+         *
+         * @since 3.4.0
+         *
+         * @param string|array $var Either a registered size keyword or size array.
+         */
+        return '<a class="service-featured-image" href="' . esc_url( get_permalink( $post_id ) ) . '">' . get_the_post_thumbnail( $post_id, apply_filters( 'service_thumbnail_size', $size ) ) . '</a>';
+    }
+}
+endif;
+
+
+if( ! function_exists( 'essential_content_no_service_found' ) ):
+/**
+ * No items found text
+ *
+ * @return html
+ */
+function essential_content_no_service_found() {
+    echo "<p><em>" . esc_html__( 'Your Service Archive currently has no entries. You can start creating them on your dashboard.', 'essential-content-types-pro' ) . "</em></p>";
+}
+add_action( 'ect_no_service_found', 'essential_content_no_service_found', 10 );
+endif;
+
+
+if( ! function_exists( 'essential_content_service_section_open' ) ):
+/**
+ * Open section
+ *
+ * @return html
+ */
+function essential_content_service_section_open( $layout ) {
+    echo '<div class="ect-service ect-section">';
+        echo '<div class="ect-wrapper">';
+}   
+endif;
+add_action( 'ect_before_service_loop', 'essential_content_service_section_open', 10, 1 );
+
+
+if( ! function_exists( 'essential_content_service_loop_start' ) ):
+/**
+ * open wrapper before loop
+ *
+ */
+function essential_content_service_loop_start( $layout = null ){
+    echo '<div class="section-content-wrapper service-content-wrapper ' . $layout . '">';
+}
+endif;
+add_action( 'ect_before_service_loop', 'essential_content_service_loop_start', 30 );
+
+
+if( ! function_exists( 'essential_content_service_loop_end' ) ):
+/**
+ * close wrapper after loop
+ *
+ */
+function essential_content_service_loop_end(){
+    echo '</div><!-- .service-content-wrapper -->';
+}
+endif;
+add_action( 'ect_after_service_loop', 'essential_content_service_loop_end', 10 );
+
+
+if( ! function_exists( 'essential_content_service_section_close' ) ):
+/**
+ * Close section
+ *
+ * @return html
+ */
+function essential_content_service_section_close() {
+        echo '</div><!-- .ect-wrapper -->';
+    echo '</div><!-- .ect-section -->';
+}   
+endif;
+add_action( 'ect_after_service_loop', 'essential_content_service_section_close', 20 );

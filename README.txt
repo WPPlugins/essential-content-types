@@ -3,7 +3,7 @@ Contributors: catchplugins, catchthemes, sakinshrestha, pratikshrestha, maheshma
 Donate link: https://catchplugins.com/plugins/essential-content-types-pro/
 Tags: custom post types, CPT, CMS, post, types, post type, taxonomy, tax, custom, content types, post types, custom content types, testimonial, portfolio, featured content, service
 Requires at least: 4.5
-Tested up to: 4.9.4
+Tested up to: 4.9.6
 Stable tag: trunk
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -195,8 +195,14 @@ Not so easy way (via FTP) :
 
 == Changelog ==
 
+= 1.3 (Released: July 05, 2018) =
+* Added: Default featured-image-size
+* Bug fixed: settings_page function found
+* Changed: function name changed to settings_page
+* Updated: Html structure
+
 = 1.2 (Released: May 07, 2018) =
-* Update: Moved domain from catchthemes.com to catchplugins.com
+* Updated: Moved domain from catchthemes.com to catchplugins.com
 * Compatibility check up to version 4.9.5
 
 = 1.1 =

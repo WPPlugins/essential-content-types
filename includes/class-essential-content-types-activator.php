@@ -41,9 +41,15 @@ class Essential_Content_Types_Activator {
                 );
 
                 $value = array( 'status' => 1 );
+                
 
                 foreach ( $options as $option ) {
-                	update_option( $option, $value );
+                        $option_value = get_option( $option );
+                        if( ( 'ect_food_menu' == $option ) && ( 1 != $option_value['status'] ) ) {
+                                update_option( $option, array( 'status' => 0 ) );
+                        } else {
+                	       update_option( $option, $value );
+                        }
                 }
 	}
 

@@ -16,7 +16,7 @@
  * Plugin Name:       Essential Content Types
  * Plugin URI:        https://catchplugins.com/plugins/essential-content-types/
  * Description:       Essential Content Types allows you to feature the impressive content through different content/post types on your website just the way you want it. These content/post types are missed by the themes in WordPress Theme Directory as the feature falls more towards the plugins’ territory.
- * Version:           1.2
+ * Version:           1.3
  * Author:            Catch Plugins
  * Author URI:        https://catchplugins.com
  * License:           GPL-3.0+
@@ -79,3 +79,99 @@ function run_essential_content_types() {
 
 }
 run_essential_content_types();
+
+
+if( ! function_exists( 'ect_get_layout' ) ) :
+	function ect_get_layout() {
+		$layout = array(
+			'1' => 'layout-one',
+			'2' => 'layout-two',
+			'3' => 'layout-three',
+			'4' => 'layout-four',
+			'5' => 'layout-five',
+			'6' => 'layout-six',
+		);
+		return $layout;
+	}
+endif;
+
+
+if( ! function_exists( 'ect_plugin_path' ) ) :
+/**
+ * Get the plugin path.
+ *
+ * @return string
+ */
+function ect_plugin_path() {
+    return untrailingslashit( plugin_dir_path( __FILE__ ) );
+}
+endif;
+
+
+if( ! function_exists( 'ect_template_path' ) ) :
+/**
+ * Get the template path.
+ *
+ * @return string
+ */
+function ect_template_path() {
+    return apply_filters( 'ect_template_path', 'ect-templates/' );
+}
+endif;
+
+
+if( ! function_exists( 'ect_get_template_part' ) ) :
+/**
+ * Get template part (for templates like the shop-loop).
+ *
+ *
+ * @access public
+ * @param mixed  $slug Template slug.
+ * @param string $name Template name (default: '').
+ * @param array $atts Options to pass into template.
+ */
+function ect_get_template_part( $slug, $name = '', $atts ) {
+
+    $template = '';
+    set_query_var( 'atts', $atts );
+
+    // Look in yourtheme/slug-name.php and yourtheme/ect-templates/slug-name.php.
+    if ( $name ) {
+        $template = locate_template( array( "{$slug}-{$name}.php", ect_template_path() . "{$slug}-{$name}.php" ) );
+    }
+
+    // Get default slug-name.php.
+    if ( empty( $template ) && $name && file_exists( ect_plugin_path() . '/' . ect_template_path() ."{$slug}-{$name}.php" ) ) {
+        $template = ect_plugin_path() . '/' . ect_template_path() . "{$slug}-{$name}.php";
+    }
+
+    // If template file doesn't exist, look in yourtheme/slug.php and yourtheme/ect-templates/slug.php.
+    if ( ! $template  ) {
+        $template = locate_template( array( "{$slug}.php", ect_template_path() . "{$slug}.php" ) );
+    }
+
+    // Allow 3rd party plugins to filter template file from their plugin.
+    $template = apply_filters( 'ect_get_template_part', $template, $slug, $name );
+
+    //die($template);
+    //die(ect_template_path($name) . "{$slug}-{$name}.php");
+    if ( $template ) {
+        load_template( $template, false, 'atts' );
+    }
+}
+endif;
+
+/*
+if( ! function_exists( 'ect_enqueue_scripts' ) ) :
+function ect_enqueue_scripts() {
+	die('asdf');
+	wp_enqueue_script( 'ect-scripts', plugin_dir_url( __FILE__ ) . 'js/scripts.js', array( 'jquery' ), $this->version, false );
+}
+add_action( 'wp_enqueue_scripts', 'ect_enqueue_scripts' );
+endif;*/
+
+function ect_body_classes( $classes ){
+	$classes[] = 'ect-post';
+	return $classes;
+}
+add_filter( 'body_class', 'ect_body_classes' );

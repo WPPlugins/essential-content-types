@@ -517,7 +517,12 @@ class Essential_Content_Jetpack_Testimonial {
             $atts['image'] = false;
         }
 
-        $atts['columns'] = absint( $atts['columns'] );
+        // Check if column value is set to valid numbers or else set default value as 1
+        if( 1 == $atts['columns'] || 2 == $atts['columns'] ) {
+            $atts['columns'] = absint( $atts['columns'] );
+        } else {
+            $atts['columns'] = 1;
+        }
 
         $atts['showposts'] = intval( $atts['showposts'] );
 
@@ -558,9 +563,12 @@ class Essential_Content_Jetpack_Testimonial {
     /**
      * The Testimonial shortcode loop.
      *
+     * @todo add theme color styles
      * @return html
      */
+    
     static function jetpack_testimonial_shortcode_html( $atts ) {
+
         // Default query arguments
         $defaults = array(
             'order'          => $atts['order'],
@@ -568,131 +576,61 @@ class Essential_Content_Jetpack_Testimonial {
             'posts_per_page' => $atts['showposts'],
         );
 
-        $args = wp_parse_args( $atts, $defaults );
+        $args              = wp_parse_args( $atts, $defaults );
         $args['post_type'] = self::CUSTOM_POST_TYPE; // Force this post type
-        $query = new WP_Query( $args );
-
-        $testimonial_index_number = 0;
+        $query             = new WP_Query( $args );
 
         ob_start();
 
-        // If we have testimonials, create the html
+        // If we have posts, create the html
+        // with testimonial markup
         if ( $query->have_posts() ) {
+            
 
+            /**
+             * Hook: ect_before_testimonial_loop.
+             *
+             * @hooked 
+             */
+            $layout = ect_get_layout();
+            do_action( 'ect_before_testimonial_loop', $layout[$atts['columns']] );
             ?>
-            <div class="jetpack-testimonial-shortcode column-<?php echo esc_attr( $atts['columns'] ); ?>">
-                <?php  // open .jetpack-testimonial-shortcode
-
-                // Construct the loop...
+            <?php 
                 while ( $query->have_posts() ) {
+                    
                     $query->the_post();
-                    $post_id = get_the_ID();
-                    ?>
-                    <div class="testimonial-entry <?php echo esc_attr( self::get_testimonial_class( $testimonial_index_number, $atts['columns'], has_post_thumbnail( $post_id ) ) ); ?>">
-                        <?php
-                        // The content
-                        if ( false !== $atts['display_content'] ) {
-                            if ( 'full' === $atts['display_content'] ) {
-                            ?>
-                                <div class="testimonial-entry-content"><?php the_content(); ?></div>
-                            <?php
-                            } else {
-                            ?>
-                                <div class="testimonial-entry-content"><?php the_excerpt(); ?></div>
-                            <?php
-                            }
-                        }
-                        ?>
-                        <span class="testimonial-entry-title">&#8213; <a href="<?php echo esc_url( get_permalink() ); ?>" title="<?php echo esc_attr( the_title_attribute( ) ); ?>"><?php the_title(); ?></a></span>
-                        <?php
-                        // Featured image
-                        if ( false !== $atts['image'] ) :
-                            echo self::get_testimonial_thumbnail_link( $post_id );
-                        endif;
-                        ?>
-                    </div><!-- close .testimonial-entry -->
-                    <?php
-                    $testimonial_index_number++;
-                } // end of while loop
-
+                    ect_get_template_part( 'content', 'testimonial', $atts );
+                    
+                }
                 wp_reset_postdata();
-                ?>
-            </div><!-- close .jetpack-testimonial-shortcode -->
-        <?php
-        } else { ?>
-            <p><em><?php esc_html_e( 'Your Testimonial Archive currently has no entries. You can start creating them on your dashboard.', 'essential-content-types' ); ?></p></em>
-        <?php
+            ?>
+            <?php 
+
+            /**
+             * Hook: ect_after_testimonial_loop.
+             *
+             * @hooked
+             */
+            do_action( 'ect_after_testimonial_loop' );
+
+        } else {
+            /**
+             * Hook: ect_no_testimonial_found.
+             *
+             * @hooked ect_no_testimonial_found
+             */
+            do_action( 'ect_no_testimonial_found' );
         }
+
         $html = ob_get_clean();
+
+        // If there is a [testimonials] within a [testimonials], remove the shortcode
+        if ( has_shortcode( $html, 'testimonials' ) ){
+            remove_shortcode( 'testimonials' );
+        }
 
         // Return the HTML block
         return $html;
-    }
-
-    /**
-     * Individual testimonial class
-     *
-     * @return string
-     */
-    static function get_testimonial_class( $testimonial_index_number, $columns, $image ) {
-        $class = array();
-
-        $class[] = 'testimonial-entry-column-'.$columns;
-
-        if( $columns > 1) {
-            if ( ( $testimonial_index_number % 2 ) == 0 ) {
-                $class[] = 'testimonial-entry-mobile-first-item-row';
-            } else {
-                $class[] = 'testimonial-entry-mobile-last-item-row';
-            }
-        }
-
-        // add first and last classes to first and last items in a row
-        if ( ( $testimonial_index_number % $columns ) == 0 ) {
-            $class[] = 'testimonial-entry-first-item-row';
-        } elseif ( ( $testimonial_index_number % $columns ) == ( $columns - 1 ) ) {
-            $class[] = 'testimonial-entry-last-item-row';
-        }
-
-        // add class if testimonial has a featured image
-        if ( false !== $image ) {
-            $class[] = 'has-testimonial-thumbnail';
-        }
-
-        /**
-         * Filter the class applied to testimonial div in the testimonial
-         *
-         * @module custom-content-types
-         *
-         * @since 3.4.0
-         *
-         * @param string $class class name of the div.
-         * @param int $testimonial_index_number iterator count the number of columns up starting from 0.
-         * @param int $columns number of columns to display the content in.
-         * @param boolean $image has a thumbnail or not.
-         *
-         */
-        return apply_filters( 'testimonial-entry-post-class', implode( " ", $class ) , $testimonial_index_number, $columns, $image );
-    }
-
-    /**
-     * Display the featured image if it's available
-     *
-     * @return html
-     */
-    static function get_testimonial_thumbnail_link( $post_id ) {
-        if ( has_post_thumbnail( $post_id ) ) {
-            /**
-             * Change the thumbnail size for the Testimonial CPT.
-             *
-             * @module custom-content-types
-             *
-             * @since 3.4.0
-             *
-             * @param string|array $var Either a registered size keyword or size array.
-             */
-            return '<a class="testimonial-featured-image" href="' . esc_url( get_permalink( $post_id ) ) . '">' . get_the_post_thumbnail( $post_id, apply_filters( 'jetpack_testimonial_thumbnail_size', 'thumbnail' ) ) . '</a>';
-        }
     }
 }
 add_action( 'init', array( 'Essential_Content_Jetpack_Testimonial', 'init' ) );
@@ -854,3 +792,232 @@ $ect_metabox = new Essential_Content_Jetpack_Testimonial_Metabox(
     esc_html__( 'Testmonial Options', 'essential-content-types' ), //metabox title
     array( 'jetpack-testimonial' ) //metabox post types
 );
+
+
+if( ! function_exists( 'essential_content_get_testimonial_thumbnail_link' ) ):
+/**
+ * Display the featured image if it's available
+ *
+ * @return html
+ */
+function essential_content_get_testimonial_thumbnail_link( $post_id, $size ) {
+    if ( has_post_thumbnail( $post_id ) ) {
+        /**
+         * Change the Testimonial thumbnail size.
+         *
+         * @module custom-content-types
+         *
+         * @since 3.4.0
+         *
+         * @param string|array $var Either a registered size keyword or size array.
+         */
+        //return '<a class="testimonial-featured-image testimonial-thumbnail post-thumbnail" href="' . esc_url( get_permalink( $post_id ) ) . '">' . get_the_post_thumbnail( $post_id, apply_filters( 'testimonial_thumbnail_size', $size ) ) . '</a>';
+        return '<div class="testimonial-featured-image testimonial-thumbnail post-thumbnail">' . get_the_post_thumbnail( $post_id, apply_filters( 'testimonial_thumbnail_size', $size ) ) . '</div>';
+    }
+}
+endif;
+
+
+if( ! function_exists( 'essential_content_no_testimonial_found' ) ):
+/**
+ * No items found text
+ *
+ * @return html
+ */
+function essential_content_no_testimonial_found() {
+    echo "<p><em>" . esc_html__( 'Your Testimonial Archive currently has no entries. You can start creating them on your dashboard.', 'essential-content-types-pro' ) . "</em></p>";
+}
+add_action( 'ect_no_testimonial_found', 'essential_content_no_testimonial_found', 10 );
+endif;
+
+
+if( ! function_exists( 'essential_content_testimonial_section_open' ) ):
+/**
+ * Open section
+ *
+ * @return html
+ */
+function essential_content_testimonial_section_open( $layout = null ) {
+    echo '<div class="ect-testimonial-content-section ect-section ' . $layout . '">';
+        echo '<div class="ect-wrapper">';
+}   
+endif;
+add_action( 'ect_before_testimonial_loop', 'essential_content_testimonial_section_open', 10, 1 );
+
+
+if( ! function_exists( 'essential_content_testimonial_loop_start' ) ):
+/**
+ * open wrapper before loop
+ *
+ */
+function essential_content_testimonial_loop_start( $layout = null ){
+    echo '<div class="section-content-wrapper testimonial-content-wrapper">';
+}
+endif;
+add_action( 'ect_before_testimonial_loop', 'essential_content_testimonial_loop_start', 30 );
+
+
+if( ! function_exists( 'essential_content_testimonial_slider_open' ) ):
+function essential_content_testimonial_slider_open() { ?>
+    <div class="cycle-slideshow"
+                data-cycle-log="false"
+                data-cycle-pause-on-hover="true"
+                data-cycle-swipe="true"
+                data-cycle-auto-height=container
+                data-cycle-loader=false
+                data-cycle-slides=".testimonial_slider_wrap"
+                data-cycle-pager=".testimonial-slider-pager"
+                data-cycle-prev=".testimonial-slider-prev"
+                data-cycle-next=".testimonial-slider-next"
+                >
+
+                <div class="controller">
+                    <!-- prev/next links -->
+                    <button class="cycle-prev testimonial-slider-prev" aria-label="Previous">
+                        <span class="screen-reader-text"><?php esc_html_e( 'Previous Slide', 'essential-content-types-pro' ); ?></span><?php echo essential_content_get_svg( array( 'icon' => 'angle-down' ) ); ?>
+                    </button>
+
+                    <!-- empty element for pager links -->
+                    <div class="cycle-pager testimonial-slider-pager"></div>
+
+                    <button class="cycle-next testimonial-slider-next" aria-label="Next">
+                        <span class="screen-reader-text"><?php esc_html_e( 'Next Slide', 'essential-content-types-pro' ); ?></span><?php echo essential_content_get_svg( array( 'icon' => 'angle-down' ) ); ?>
+                    </button>
+                </div><!-- .controller -->
+
+                <div class="testimonial_slider_wrap">
+
+<?php }
+endif;
+//add_action( 'ect_before_testimonial_loop', 'essential_content_testimonial_slider_open', 40 );
+
+
+if( ! function_exists( 'essential_content_testimonial_slider_close' ) ):
+function essential_content_testimonial_slider_close() {
+        echo '</div><!-- .testimonial_slider_wrap -->';
+    echo '</div><!-- .cycle-slideshow -->';
+}
+endif;
+//add_action( 'ect_after_testimonial_loop', 'essential_content_testimonial_slider_close', 10 );
+
+
+if( ! function_exists( 'essential_content_testimonial_loop_end' ) ):
+/**
+ * close wrapper after loop
+ *
+ */
+function essential_content_testimonial_loop_end(){
+    echo '</div><!-- .testimonial-content-wrapper -->';
+}
+endif;
+add_action( 'ect_after_testimonial_loop', 'essential_content_testimonial_loop_end', 20 );
+
+
+if( ! function_exists( 'essential_content_testimonial_section_close' ) ):
+/**
+ * Close section
+ *
+ * @return html
+ */
+function essential_content_testimonial_section_close() {
+        echo '</div><!-- .ect-wrapper -->';
+    echo '</div><!-- .ect-section -->';
+}   
+endif;
+add_action( 'ect_after_testimonial_loop', 'essential_content_testimonial_section_close', 30 );
+
+
+if( ! function_exists( 'essential_content_get_svg' ) ):
+/**
+ * Return SVG markup.
+ *
+ * @param array $args {
+ *     Parameters needed to display an SVG.
+ *
+ *     @type string $icon  Required SVG icon filename.
+ *     @type string $title Optional SVG title.
+ *     @type string $desc  Optional SVG description.
+ * }
+ * @return string SVG markup.
+ */
+function essential_content_get_svg( $args = array() ) {
+    // Make sure $args are an array.
+    if ( empty( $args ) ) {
+        return __( 'Please define default parameters in the form of an array.', 'starter-pro' );
+    }
+
+    // Define an icon.
+    if ( false === array_key_exists( 'icon', $args ) ) {
+        return __( 'Please define an SVG icon filename.', 'starter-pro' );
+    }
+
+    // Set defaults.
+    $defaults = array(
+        'icon'        => '',
+        'title'       => '',
+        'desc'        => '',
+        'fallback'    => false,
+    );
+
+    // Parse args.
+    $args = wp_parse_args( $args, $defaults );
+
+    // Set aria hidden.
+    $aria_hidden = ' aria-hidden="true"';
+
+    // Set ARIA.
+    $aria_labelledby = '';
+
+    /*
+     * Starter doesn't use the SVG title or description attributes; non-decorative icons are described with .screen-reader-text.
+     *
+     * However, child themes can use the title and description to add information to non-decorative SVG icons to improve accessibility.
+     *
+     * Example 1 with title: <?php echo starter_get_svg( array( 'icon' => 'arrow-right', 'title' => __( 'This is the title', 'textdomain' ) ) ); ?>
+     *
+     * Example 2 with title and description: <?php echo starter_get_svg( array( 'icon' => 'arrow-right', 'title' => __( 'This is the title', 'textdomain' ), 'desc' => __( 'This is the description', 'textdomain' ) ) ); ?>
+     *
+     * See https://www.paciellogroup.com/blog/2013/12/using-aria-enhance-svg-accessibility/.
+     */
+    if ( $args['title'] ) {
+        $aria_hidden     = '';
+        $unique_id       = uniqid();
+        $aria_labelledby = ' aria-labelledby="title-' . $unique_id . '"';
+
+        if ( $args['desc'] ) {
+            $aria_labelledby = ' aria-labelledby="title-' . $unique_id . ' desc-' . $unique_id . '"';
+        }
+    }
+
+    // Begin SVG markup.
+    $svg = '<svg class="icon icon-' . esc_attr( $args['icon'] ) . '"' . $aria_hidden . $aria_labelledby . ' role="img">';
+
+    // Display the title.
+    if ( $args['title'] ) {
+        $svg .= '<title id="title-' . $unique_id . '">' . esc_html( $args['title'] ) . '</title>';
+
+        // Display the desc only if the title is already set.
+        if ( $args['desc'] ) {
+            $svg .= '<desc id="desc-' . $unique_id . '">' . esc_html( $args['desc'] ) . '</desc>';
+        }
+    }
+
+    /*
+     * Display the icon.
+     *
+     * The whitespace around `<use>` is intentional - it is a work around to a keyboard navigation bug in Safari 10.
+     *
+     * See https://core.trac.wordpress.org/ticket/38387.
+     */
+    $svg .= ' <use href="#icon-' . esc_html( $args['icon'] ) . '" xlink:href="#icon-' . esc_html( $args['icon'] ) . '"></use> ';
+
+    // Add some markup to use as a fallback for browsers that do not support SVGs.
+    if ( $args['fallback'] ) {
+        $svg .= '<span class="svg-fallback icon-' . esc_attr( $args['icon'] ) . '"></span>';
+    }
+
+    $svg .= '</svg>';
+
+    return $svg;
+}
+endif;

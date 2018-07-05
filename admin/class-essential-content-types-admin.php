@@ -194,7 +194,7 @@ class Essential_Content_Types_Admin {
 			esc_html__( 'Essential Content Types', 'essential-content-types' ), //$menu_title
 			'manage_options', //$capability
 			'essential-content-types', //$menu_slug
-			array( $this, 'main_settings_display' ), //$function
+			array( $this, 'settings_page' ), //$function
 			'dashicons-layout', //$icon_url
 			'99.01564' //$position
 		);
@@ -203,7 +203,7 @@ class Essential_Content_Types_Admin {
 	/**
 	 * Dashboard Page include
 	 */
-	function main_settings_display() {
+	function settings_page() {
 		if ( !current_user_can( 'manage_options' ) )  {
 			wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
 		}
