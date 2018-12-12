@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     }
     ?>
 
-    <h2 class="featured-content-entry-title entry-title"><a href="<?php echo esc_url( get_permalink() ); ?>" title="<?php echo esc_attr( the_title_attribute( ) ); ?>"><?php the_title(); ?></a></h2>
+    <h2 class="featured-content-entry-title entry-title"><a href="<?php the_permalink(); ?>" title="<?php the_title_attribute(); ?>"><?php the_title(); ?></a></h2>
     <?php if ( false != $atts['display_types'] || false != $atts['display_tags'] || false != $atts['display_author'] ) : ?>
         <div class="featured-content-entry-meta entry-meta">
         <?php

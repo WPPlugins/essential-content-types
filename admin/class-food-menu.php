@@ -1165,7 +1165,7 @@ class Essential_Content_Food_Menu {
 			$this->menu_item_loop_header(); // Output the menu's header
 		}
 
-		$this->menu_item_loop_last_term_id = $this->menu_item_loop_current_term->term_id;
+		$this->menu_item_loop_last_term_id = isset( $this->menu_item_loop_current_term->term_id ) ? $this->menu_item_loop_current_term->term_id : '' ;
 	}
 
 	/**
@@ -1192,9 +1192,9 @@ class Essential_Content_Food_Menu {
 	function menu_item_loop_header() {
 		$this->menu_item_loop_open_element( 'menu_header' );
 			$this->menu_item_loop_open_element( 'menu_title' );
-				echo esc_html( $this->menu_item_loop_current_term->name ); // @todo tax filter
+				echo isset( $this->menu_item_loop_current_term->name ) ? esc_html( $this->menu_item_loop_current_term->name ) : ''; // @todo tax filter
 			$this->menu_item_loop_close_element( 'menu_title' );
-		if ( $this->menu_item_loop_current_term->description ) :
+		if ( isset( $this->menu_item_loop_current_term->description ) && $this->menu_item_loop_current_term->description ) :
 			$this->menu_item_loop_open_element( 'menu_description' );
 				echo esc_html( $this->menu_item_loop_current_term->description ); // @todo kses, tax filter
 			$this->menu_item_loop_close_element( 'menu_description' );

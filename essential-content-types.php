@@ -16,7 +16,7 @@
  * Plugin Name:       Essential Content Types
  * Plugin URI:        https://catchplugins.com/plugins/essential-content-types/
  * Description:       Essential Content Types allows you to feature the impressive content through different content/post types on your website just the way you want it. These content/post types are missed by the themes in WordPress Theme Directory as the feature falls more towards the plugins’ territory.
- * Version:           1.3
+ * Version:           1.4
  * Author:            Catch Plugins
  * Author URI:        https://catchplugins.com
  * License:           GPL-3.0+
@@ -33,6 +33,24 @@ if ( ! defined( 'WPINC' ) ) {
 /**
  * The code that runs during plugin activation.
  * This action is documented in includes/class-essential-content-types-activator.php
+ */
+// The URL of the directory that contains the plugin
+if ( !defined( 'ESSENTIAL_CONTENT_TYPES_URL' ) )
+	define( 'ESSENTIAL_CONTENT_TYPES_URL', plugin_dir_url( __FILE__ ) );
+
+
+// The absolute path of the directory that contains the file
+if ( !defined( 'ESSENTIAL_CONTENT_TYPES_PATH' ) )
+	define( 'ESSENTIAL_CONTENT_TYPES_PATH', plugin_dir_path( __FILE__ ) );
+
+
+// Gets the path to a plugin file or directory, relative to the plugins directory, without the leading and trailing slashes.
+if ( !defined( 'ESSENTIAL_CONTENT_TYPES_BASENAME' ) )
+	define( 'ESSENTIAL_CONTENT_TYPES_BASENAME', plugin_basename( __FILE__ ) );
+
+/**
+ * Make plugin available for translation
+ * Translations can be filed in the /languages/ directory
  */
 function activate_essential_content_types() {
 	$required = 'essential-content-types-pro/essential-content-types-pro.php';
@@ -175,3 +193,12 @@ function ect_body_classes( $classes ){
 	return $classes;
 }
 add_filter( 'body_class', 'ect_body_classes' );
+/* Adds Catch Themes tab in Add theme page and Themes by Catch Themes in Customizer's change theme option. */
+require plugin_dir_path( __FILE__ ) . 'includes/our-themes.php';
+
+
+/* Adds Catch Plugins tab in Add theme page.  */
+require plugin_dir_path( __FILE__ ) . 'includes/our-plugins.php';
+
+
+
