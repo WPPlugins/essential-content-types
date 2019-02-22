@@ -50,7 +50,11 @@
                                 <li><strong><?php esc_html_e( 'Services Widget', 'essential-content-types' ); ?></strong></li>
                                 <li><strong><?php esc_html_e( 'Ability to add shortcodes via button', 'essential-content-types' ); ?></strong></li>
                                 <li><strong><?php esc_html_e( 'Flexible Image Size', 'essential-content-types' ); ?></strong></li>
-                                <li><strong><?php esc_html_e( 'Testimonial Slider Option', 'essential-content-types' ); ?></strong></li>
+                                <li><strong><?php esc_html_e( 'Events Widget', 'essential-content-types' ); ?></strong></li>
+                                <li><strong><?php esc_html_e( 'Team Widget', 'essential-content-types' ); ?></strong></li>
+                                <li><strong><?php esc_html_e( 'Events Custom Post Type', 'essential-content-types' ); ?></strong></li>
+                                <li><strong><?php esc_html_e( 'Team Custom Post Type', 'essential-content-types' ); ?></strong></li>
+                                <li><strong><?php esc_html_e( 'Food Menu', 'essential-content-types' ); ?></strong></li>
                             </ul>
                             <a href="https://catchplugins.com/plugins/essential-content-types-pro/" target="_blank"><?php esc_html_e( 'Find out why you should upgrade to Essential Content Types Premium »', 'essential-content-types' ); ?></a>
                         </div> <!-- .Content -->
