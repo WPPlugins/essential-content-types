@@ -327,7 +327,8 @@ class Essential_Content_Service {
             $query->is_main_query() &&
             ( $query->is_post_type_archive( self::CUSTOM_POST_TYPE ) || $query->is_tax( self::CUSTOM_TAXONOMY_TYPE ) || $query->is_tax( self::CUSTOM_TAXONOMY_TAG ) )
         ) {
-            $query->set( 'posts_per_page', get_option( self::OPTION_READING_SETTING, '10' ) );
+            $post_per_page = ( null != get_option('posts_per_page') ) ? get_option('posts_per_page') : '10';
+            $query->set( 'posts_per_page', get_option( self::OPTION_READING_SETTING, $post_per_page ) );
         }
     }
 

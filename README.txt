@@ -3,7 +3,7 @@ Contributors: catchplugins, catchthemes, sakinshrestha, pratikshrestha, maheshma
 Donate link: https://catchplugins.com/plugins/essential-content-types-pro/
 Tags: custom post types, CPT, CMS, post, types, post type, taxonomy, tax, custom, content types, post types, custom content types, testimonial, portfolio, featured content, service
 Requires at least: 4.8
-Tested up to: 5.1
+Tested up to: 5.2
 Stable tag: trunk
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -194,6 +194,12 @@ Not so easy way (via FTP) :
 5. Customizer: Services Archive Options
 
 == Changelog ==
+
+= 1.6 (Released: August 20, 2019) =
+* Added: Option to turn off Catch Themes and Catch Plugins tabs
+* Compatibility check up to version 5.2
+* Updated: Adjust CPT archive and custom taxonomies to obey CPT reading setting
+
 
 = 1.5.1 (Released: April 09, 2019) =
 * Added: Excerpt support for CPT

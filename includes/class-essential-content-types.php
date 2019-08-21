@@ -69,9 +69,8 @@ class Essential_Content_Types {
 	public function __construct() {
 
 		$this->plugin_name = 'essential-content-types';
-		if ( defined( 'ESSENTIAL_CONTENT_TYPES_VERSION' ) ) {
-			$this->version = ESSENTIAL_CONTENT_TYPES_VERSION;
-		}
+
+		$this->version = ESSENTIAL_CONTENT_TYPES_VERSION;
 
 		$this->load_dependencies();
 		$this->set_locale();
@@ -155,6 +154,9 @@ class Essential_Content_Types {
 		$this->loader->add_action( 'wp_ajax_ect_dashboard_switch', $plugin_admin, 'dashboard_switch' );
 
 		$this->loader->add_filter( 'plugin_action_links', $plugin_admin, 'action_links', 10, 2 );
+
+		$this->loader->add_filter( 'plugin_row_meta', $plugin_admin, 'add_plugin_meta_links', 10, 2 );
+	
 	}
 
 	/**
