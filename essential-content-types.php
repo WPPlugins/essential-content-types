@@ -16,7 +16,7 @@
  * Plugin Name:       Essential Content Types
  * Plugin URI:        https://catchplugins.com/plugins/essential-content-types/
  * Description:       Essential Content Types allows you to feature the impressive content through different content/post types on your website just the way you want it. These content/post types are missed by the themes in WordPress Theme Directory as the feature falls more towards the plugins’ territory.
- * Version:           1.7
+ * Version:           1.8
  * Author:            Catch Plugins
  * Author URI:        https://catchplugins.com
  * License:           GPL-3.0+
@@ -31,25 +31,28 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 // Define Version
-define( 'ESSENTIAL_CONTENT_TYPES_VERSION', '1.7' );
+define( 'ESSENTIAL_CONTENT_TYPES_VERSION', '1.8' );
 
 /**
  * The code that runs during plugin activation.
  * This action is documented in includes/class-essential-content-types-activator.php
  */
 // The URL of the directory that contains the plugin
-if ( !defined( 'ESSENTIAL_CONTENT_TYPES_URL' ) )
+if ( ! defined( 'ESSENTIAL_CONTENT_TYPES_URL' ) ) {
 	define( 'ESSENTIAL_CONTENT_TYPES_URL', plugin_dir_url( __FILE__ ) );
+}
 
 
 // The absolute path of the directory that contains the file
-if ( !defined( 'ESSENTIAL_CONTENT_TYPES_PATH' ) )
+if ( ! defined( 'ESSENTIAL_CONTENT_TYPES_PATH' ) ) {
 	define( 'ESSENTIAL_CONTENT_TYPES_PATH', plugin_dir_path( __FILE__ ) );
+}
 
 
 // Gets the path to a plugin file or directory, relative to the plugins directory, without the leading and trailing slashes.
-if ( !defined( 'ESSENTIAL_CONTENT_TYPES_BASENAME' ) )
+if ( ! defined( 'ESSENTIAL_CONTENT_TYPES_BASENAME' ) ) {
 	define( 'ESSENTIAL_CONTENT_TYPES_BASENAME', plugin_basename( __FILE__ ) );
+}
 
 /**
  * Make plugin available for translation
@@ -102,7 +105,7 @@ function run_essential_content_types() {
 run_essential_content_types();
 
 
-if( ! function_exists( 'ect_get_layout' ) ) :
+if ( ! function_exists( 'ect_get_layout' ) ) :
 	function ect_get_layout() {
 		$layout = array(
 			'1' => 'layout-one',
@@ -117,70 +120,70 @@ if( ! function_exists( 'ect_get_layout' ) ) :
 endif;
 
 
-if( ! function_exists( 'ect_plugin_path' ) ) :
-/**
- * Get the plugin path.
- *
- * @return string
- */
-function ect_plugin_path() {
-    return untrailingslashit( plugin_dir_path( __FILE__ ) );
-}
+if ( ! function_exists( 'ect_plugin_path' ) ) :
+	/**
+	 * Get the plugin path.
+	 *
+	 * @return string
+	 */
+	function ect_plugin_path() {
+		return untrailingslashit( plugin_dir_path( __FILE__ ) );
+	}
 endif;
 
 
-if( ! function_exists( 'ect_template_path' ) ) :
-/**
- * Get the template path.
- *
- * @return string
- */
-function ect_template_path() {
-    return apply_filters( 'ect_template_path', 'ect-templates/' );
-}
+if ( ! function_exists( 'ect_template_path' ) ) :
+	/**
+	 * Get the template path.
+	 *
+	 * @return string
+	 */
+	function ect_template_path() {
+		return apply_filters( 'ect_template_path', 'ect-templates/' );
+	}
 endif;
 
 
-if( ! function_exists( 'ect_get_template_part' ) ) :
-/**
- * Get template part (for templates like the shop-loop).
- *
- *
- * @access public
- * @param mixed  $slug Template slug.
- * @param string $name Template name (default: '').
- * @param array $atts Options to pass into template.
- */
-function ect_get_template_part( $slug, $name = '', $atts ) {
+if ( ! function_exists( 'ect_get_template_part' ) ) :
+	/**
+	 * Get template part (for templates like the shop-loop).
+	 *
+	 *
+	 * @access public
+	 * @param mixed  $slug Template slug.
+	 * @param string $name Template name (default: '').
+	 * @param array $atts Options to pass into template.
+	 */
+	function ect_get_template_part( $slug, $name = '', $atts ) {
 
-    $template = '';
-    set_query_var( 'atts', $atts );
+		$template = '';
+		set_query_var( 'atts', $atts );
 
-    // Look in yourtheme/slug-name.php and yourtheme/ect-templates/slug-name.php.
-    if ( $name ) {
-        $template = locate_template( array( "{$slug}-{$name}.php", ect_template_path() . "{$slug}-{$name}.php" ) );
-    }
+		// Look in yourtheme/slug-name.php and yourtheme/ect-templates/slug-name.php.
+		if ( $name ) {
+			$template = locate_template( array( "{$slug}-{$name}.php", ect_template_path() . "{$slug}-{$name}.php" ) );
+		}
 
-    // Get default slug-name.php.
-    if ( empty( $template ) && $name && file_exists( ect_plugin_path() . '/' . ect_template_path() ."{$slug}-{$name}.php" ) ) {
-        $template = ect_plugin_path() . '/' . ect_template_path() . "{$slug}-{$name}.php";
-    }
+		// Get default slug-name.php.
+		if ( empty( $template ) && $name && file_exists( ect_plugin_path() . '/' . ect_template_path() . "{$slug}-{$name}.php" ) ) {
+			$template = ect_plugin_path() . '/' . ect_template_path() . "{$slug}-{$name}.php";
+		}
 
-    // If template file doesn't exist, look in yourtheme/slug.php and yourtheme/ect-templates/slug.php.
-    if ( ! $template  ) {
-        $template = locate_template( array( "{$slug}.php", ect_template_path() . "{$slug}.php" ) );
-    }
+		// If template file doesn't exist, look in yourtheme/slug.php and yourtheme/ect-templates/slug.php.
+		if ( ! $template ) {
+			$template = locate_template( array( "{$slug}.php", ect_template_path() . "{$slug}.php" ) );
+		}
 
-    // Allow 3rd party plugins to filter template file from their plugin.
-    $template = apply_filters( 'ect_get_template_part', $template, $slug, $name );
+		// Allow 3rd party plugins to filter template file from their plugin.
+		$template = apply_filters( 'ect_get_template_part', $template, $slug, $name );
 
-    if ( $template ) {
-        load_template( $template, false, 'atts' );
-    }
-}
+		if ( $template ) {
+			load_template( $template, false, 'atts' );
+		}
+	}
 endif;
 
-function ect_body_classes( $classes ){
+function ect_body_classes( $classes ) {
 	$classes[] = 'ect-post';
 	return $classes;
 }
@@ -189,9 +192,9 @@ add_filter( 'body_class', 'ect_body_classes' );
 require plugin_dir_path( __FILE__ ) . '/includes/ctp-tabs-removal.php';
 
  $ctp_options = ctp_get_options();
-if( 1 == $ctp_options['theme_plugin_tabs'] ) {
+if ( 1 == $ctp_options['theme_plugin_tabs'] ) {
 	/* Adds Catch Themes tab in Add theme page and Themes by Catch Themes in Customizer's change theme option. */
-	if( ! class_exists( 'CatchThemesThemePlugin' ) && ! function_exists( 'add_our_plugins_tab' ) ) {
+	if ( ! class_exists( 'CatchThemesThemePlugin' ) && ! function_exists( 'add_our_plugins_tab' ) ) {
 		require plugin_dir_path( __FILE__ ) . '/includes/CatchThemesThemePlugin.php';
 	}
 }
