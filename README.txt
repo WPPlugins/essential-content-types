@@ -163,6 +163,12 @@ Next, add the `[food_menu]` shortcode to a post or page. The shortcode will disp
 `[food_menu showposts="10" include_type="pizza,burger,breakfast"]`
 The example will display up to ten menu items. It will only display menu items in “Pizza”, “Burger” or “Breakfast” sections.
 
+== Translations ==
+
+To translate the plugin, use translate.wordpress.org (GlotPress). You only need your WordPress.org account to join the collaborative translation project.
+
+You can translate Essential Widgets on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/essential-content-types/).
+
 == Installation ==
 
 The easy way (via Dashboard) :
@@ -194,6 +200,9 @@ Not so easy way (via FTP) :
 5. Customizer: Services Archive Options
 
 == Changelog ==
+= 1.8.1 (Released: May 07, 2020) =
+* Added: French translation by Charles GIRARDIN
+
 = 1.8 (Released: March 17, 2020) =
 * Compatibility check up to version 5.4
 
