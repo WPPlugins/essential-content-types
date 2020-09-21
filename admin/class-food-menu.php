@@ -1504,3 +1504,35 @@ function essential_content_food_menu_section_close() {
 }   
 endif;
 add_action( 'ect_after_food_menu_loop', 'essential_content_food_menu_section_close', 20 );
+
+function essential_content_food_menu_get_menus( $args = array() ) {
+	$args = wp_parse_args( $args, array(
+		'hide_empty' => false,
+	) );
+
+	$terms = get_terms( 'ect_food_menu', $args );
+	if ( !$terms || is_wp_error( $terms ) ) {
+		return array();
+	}
+
+	$terms_by_id = array();
+	foreach ( $terms as $term ) {
+		$terms_by_id["{$term->term_id}"] = $term;
+	}
+
+	$term_order = get_option( 'ect_food_menu_order', array() );
+
+	$return = array();
+	foreach ( $term_order as $term_id ) {
+		if ( isset( $terms_by_id["$term_id"] ) ) {
+			$return[] = $terms_by_id["$term_id"];
+			unset( $terms_by_id["$term_id"] );
+		}
+	}
+
+	foreach ( $terms_by_id as $term_id => $term ) {
+		$return[] = $term;
+	}
+
+	return $return;
+}

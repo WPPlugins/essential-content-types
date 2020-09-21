@@ -200,6 +200,9 @@ Not so easy way (via FTP) :
 5. Customizer: Services Archive Options
 
 == Changelog ==
+= 1.8.3 (Released: September 21, 2020) ==
+* Bug Fixed: Check if thumbnail exists on templates
+
 = 1.8.2 (Released: Aug 19, 2020) ==
 * Bug Fixed: Issue in add new theme page
 

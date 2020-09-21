@@ -75,7 +75,7 @@ class Essential_Content_Types_Admin {
 	private function load_dependencies() {
 
 		$portfolio_options = get_option( 'ect_portfolio' );
-		if ( $portfolio_options['status'] ) {
+		if ( isset($portfolio_options['status']) && $portfolio_options['status'] ) {
 			/**
 			 * Load Portfolio Content Type
 			 */
@@ -83,7 +83,7 @@ class Essential_Content_Types_Admin {
 		}
 
 		$testimonial_options = get_option( 'ect_testimonial' );
-		if ( $testimonial_options['status'] ) {
+		if ( isset($testimonial_options['status']) && $testimonial_options['status'] ) {
 			/**
 			 * Load Testimonial Content Type
 			 */
@@ -91,7 +91,7 @@ class Essential_Content_Types_Admin {
 		}
 
 		$featured_content_options = get_option( 'ect_featured_content' );
-		if ( $featured_content_options['status'] ) {
+		if ( isset($featured_content_options['status']) && $featured_content_options['status'] ) {
 			/**
 			 * Load Featured Content Type
 			 */
@@ -99,7 +99,7 @@ class Essential_Content_Types_Admin {
 		}
 
 		$service_options = get_option( 'ect_service' );
-		if ( $service_options['status'] ) {
+		if ( isset($service_options['status']) && $service_options['status'] ) {
 			/**
 			 * Load Service Type
 			 */
@@ -107,7 +107,7 @@ class Essential_Content_Types_Admin {
 		}
 
 		$food_menu_options = get_option( 'ect_food_menu' );
-		if ( $food_menu_options['status'] ) {
+		if ( isset($food_menu_options['status']) && $food_menu_options['status'] ) {
 			/**
 			 * Load Food Menu Type
 			 */
