@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Essential Content Types\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/tags/_s\n"
-"POT-Creation-Date: 2020-09-21 08:20-0400\n"
-"PO-Revision-Date: 2020-09-21 08:20-0400\n"
+"POT-Creation-Date: 2020-12-07 00:51-0500\n"
+"PO-Revision-Date: 2020-12-07 00:51-0500\n"
 "Last-Translator: Charles Girardin <girardin.charles.57@gmail.com>\n"
 "Language-Team: Catch Plugins <info@catchplugins.com>\n"
 "Language: fr_FR\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 2.4.1\n"
+"X-Generator: Poedit 2.4.2\n"
 "X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;esc_attr_e;esc_attr__;_nx;_x;"
 "esc_html_e;esc_html__;_ex:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;_n_noop:1,2;"
 "__ngettext_noop:1,2;_c,_nc:4c,1,2\n"
@@ -51,7 +51,7 @@ msgstr "Contenus en vedette"
 
 #: ../admin/class-featured-content.php:104
 #: ../admin/class-featured-content.php:105
-#: ../admin/class-featured-content.php:277
+#: ../admin/class-featured-content.php:303
 #: ../admin/partials/dashboard-display.php:84
 #: ../admin/partials/essential-content-types-admin-display.php:113
 #: ../admin/partials/essential-content-types-admin-display.php:289
@@ -63,7 +63,7 @@ msgid "All Contents"
 msgstr "Tous les Contenus"
 
 #: ../admin/class-featured-content.php:107 ../admin/class-portfolio.php:234
-#: ../admin/class-service.php:107 ../admin/class-testimonial.php:267
+#: ../admin/class-service.php:107 ../admin/class-testimonial.php:273
 msgid "Add New"
 msgstr "Ajouter"
 
@@ -107,170 +107,170 @@ msgstr "Navigation dans la liste de contenu"
 msgid "Contents list"
 msgstr "Liste des contenus"
 
-#: ../admin/class-featured-content.php:148
-#: ../admin/class-featured-content.php:150
+#: ../admin/class-featured-content.php:161
+#: ../admin/class-featured-content.php:163
 msgid "Content Types"
 msgstr "Types de contenu"
 
-#: ../admin/class-featured-content.php:149
+#: ../admin/class-featured-content.php:162
 msgid "Content Type"
 msgstr "Type de contenu"
 
-#: ../admin/class-featured-content.php:151
+#: ../admin/class-featured-content.php:164
 msgid "All Content Types"
 msgstr "Tous les types de contenu"
 
-#: ../admin/class-featured-content.php:152
+#: ../admin/class-featured-content.php:165
 msgid "Edit Content Type"
 msgstr "Modifier le type de contenu"
 
-#: ../admin/class-featured-content.php:153
+#: ../admin/class-featured-content.php:166
 msgid "View Content Type"
 msgstr "Voir le type de contenu"
 
-#: ../admin/class-featured-content.php:154
+#: ../admin/class-featured-content.php:167
 msgid "Update Content Type"
 msgstr "Mettre à jour le type de contenu"
 
-#: ../admin/class-featured-content.php:155
+#: ../admin/class-featured-content.php:168
 msgid "Add New Content Type"
 msgstr "Ajouter un nouveau type de contenu"
 
-#: ../admin/class-featured-content.php:156
+#: ../admin/class-featured-content.php:169
 msgid "New Content Type Name"
 msgstr "Nom du nouveau type de contenu"
 
-#: ../admin/class-featured-content.php:157
+#: ../admin/class-featured-content.php:170
 msgid "Parent Content Type"
 msgstr "Type de contenu parent"
 
-#: ../admin/class-featured-content.php:158
+#: ../admin/class-featured-content.php:171
 msgid "Parent Content Type:"
 msgstr "Type de contenu parent:"
 
-#: ../admin/class-featured-content.php:159
+#: ../admin/class-featured-content.php:172
 msgid "Search Content Types"
 msgstr "Recherche de types de contenu"
 
-#: ../admin/class-featured-content.php:160
+#: ../admin/class-featured-content.php:173
 msgid "Content type list navigation"
 msgstr "Navigation dans la liste des types de contenu"
 
-#: ../admin/class-featured-content.php:161
+#: ../admin/class-featured-content.php:174
 msgid "Content type list"
 msgstr "Liste des types de contenu"
 
-#: ../admin/class-featured-content.php:175
-#: ../admin/class-featured-content.php:177
+#: ../admin/class-featured-content.php:192
+#: ../admin/class-featured-content.php:194
 msgid "Content Tags"
 msgstr "Balises de contenu"
 
-#: ../admin/class-featured-content.php:176
+#: ../admin/class-featured-content.php:193
 msgid "Content Tag"
 msgstr "Balise de contenu"
 
-#: ../admin/class-featured-content.php:178
+#: ../admin/class-featured-content.php:195
 msgid "All Content Tags"
 msgstr "Tous les tags de contenu"
 
-#: ../admin/class-featured-content.php:179
+#: ../admin/class-featured-content.php:196
 msgid "Edit Content Tag"
 msgstr "Éditer la balise de contenu"
 
-#: ../admin/class-featured-content.php:180
+#: ../admin/class-featured-content.php:197
 msgid "View Content Tag"
 msgstr "Voir la balise de contenu"
 
-#: ../admin/class-featured-content.php:181
+#: ../admin/class-featured-content.php:198
 msgid "Update Content Tag"
 msgstr "Mettre à jour la balise de contenu"
 
-#: ../admin/class-featured-content.php:182
+#: ../admin/class-featured-content.php:199
 msgid "Add New Content Tag"
 msgstr "Ajouter une nouvelle balise de contenu"
 
-#: ../admin/class-featured-content.php:183
+#: ../admin/class-featured-content.php:200
 msgid "New Content Tag Name"
 msgstr "Nouveau nom de balise de contenu"
 
-#: ../admin/class-featured-content.php:184
+#: ../admin/class-featured-content.php:201
 msgid "Search Content Tags"
 msgstr "Recherche de balises de contenu"
 
-#: ../admin/class-featured-content.php:185
+#: ../admin/class-featured-content.php:202
 msgid "Popular Content Tags"
 msgstr "Balises de contenu populaires"
 
-#: ../admin/class-featured-content.php:186 ../admin/class-portfolio.php:314
-#: ../admin/class-service.php:186
+#: ../admin/class-featured-content.php:203 ../admin/class-portfolio.php:321
+#: ../admin/class-service.php:193
 msgid "Separate tags with commas"
 msgstr "Séparez les étiquettes par des virgules"
 
-#: ../admin/class-featured-content.php:187 ../admin/class-portfolio.php:315
-#: ../admin/class-service.php:187
+#: ../admin/class-featured-content.php:204 ../admin/class-portfolio.php:322
+#: ../admin/class-service.php:194
 msgid "Add or remove tags"
 msgstr "Ajouter ou retirer des balises"
 
-#: ../admin/class-featured-content.php:188 ../admin/class-portfolio.php:316
-#: ../admin/class-service.php:188
+#: ../admin/class-featured-content.php:205 ../admin/class-portfolio.php:323
+#: ../admin/class-service.php:195
 msgid "Choose from the most used tags"
 msgstr "Choisir parmi les étiquettes les plus utilisées"
 
-#: ../admin/class-featured-content.php:189 ../admin/class-portfolio.php:317
-#: ../admin/class-service.php:189
+#: ../admin/class-featured-content.php:206 ../admin/class-portfolio.php:324
+#: ../admin/class-service.php:196
 msgid "No tags found."
 msgstr "Aucune balise trouvée."
 
-#: ../admin/class-featured-content.php:190
+#: ../admin/class-featured-content.php:207
 msgid "Content tag list navigation"
 msgstr "Navigation dans la liste des balises de contenu"
 
-#: ../admin/class-featured-content.php:191
+#: ../admin/class-featured-content.php:208
 msgid "Content tag list"
 msgstr "Liste des balises de contenu"
 
-#: ../admin/class-featured-content.php:211
+#: ../admin/class-featured-content.php:229
 #, php-format
 msgid "Content updated. <a href=\"%s\">View item</a>"
 msgstr "Contenu mis à jour. <a href=\"%s\">Voir l'article</a>"
 
-#: ../admin/class-featured-content.php:212 ../admin/class-food-menu.php:269
-#: ../admin/class-portfolio.php:340 ../admin/class-service.php:212
-#: ../admin/class-testimonial.php:314
+#: ../admin/class-featured-content.php:230 ../admin/class-food-menu.php:269
+#: ../admin/class-portfolio.php:347 ../admin/class-service.php:219
+#: ../admin/class-testimonial.php:327
 msgid "Custom field updated."
 msgstr "Champ personnalisé mis à jour."
 
-#: ../admin/class-featured-content.php:213 ../admin/class-food-menu.php:270
-#: ../admin/class-portfolio.php:341 ../admin/class-service.php:213
-#: ../admin/class-testimonial.php:315
+#: ../admin/class-featured-content.php:231 ../admin/class-food-menu.php:270
+#: ../admin/class-portfolio.php:348 ../admin/class-service.php:220
+#: ../admin/class-testimonial.php:328
 msgid "Custom field deleted."
 msgstr "Champ personnalisé supprimé."
 
-#: ../admin/class-featured-content.php:214
+#: ../admin/class-featured-content.php:232
 msgid "Content updated."
 msgstr "Contenu mis à jour."
 
-#: ../admin/class-featured-content.php:216
+#: ../admin/class-featured-content.php:234
 #, php-format
 msgid "Content restored to revision from %s"
 msgstr "Le contenu est ramené à la révision de %s"
 
-#: ../admin/class-featured-content.php:217
+#: ../admin/class-featured-content.php:235
 #, php-format
 msgid "Content published. <a href=\"%s\">View content</a>"
 msgstr "Contenu publié. <a href=\"%s\">Voir le contenu</a>"
 
-#: ../admin/class-featured-content.php:218
+#: ../admin/class-featured-content.php:236
 msgid "Content saved."
 msgstr "Contenu enregistré."
 
-#: ../admin/class-featured-content.php:219
+#: ../admin/class-featured-content.php:237
 #, php-format
 msgid "Content submitted. <a target=\"_blank\" href=\"%s\">Preview content</a>"
 msgstr ""
 "Contenu soumis. <a target=\"_blank\" href=\"%s\">Prévisualiser le contenu</a>"
 
-#: ../admin/class-featured-content.php:220
+#: ../admin/class-featured-content.php:239
 #, php-format
 msgid ""
 "Content scheduled for: <strong>%1$s</strong>. <a target=\"_blank\" href="
@@ -279,13 +279,13 @@ msgstr ""
 "Contenu prévu pour : <strong>%1$s</strong>. <a target=\"_blank\" href=\"%2$s"
 "\">Prévisualiser le contenu</a>"
 
-#: ../admin/class-featured-content.php:222 ../admin/class-food-menu.php:284
-#: ../admin/class-portfolio.php:350 ../admin/class-service.php:222
-#: ../admin/class-testimonial.php:324
+#: ../admin/class-featured-content.php:241 ../admin/class-food-menu.php:284
+#: ../admin/class-portfolio.php:357 ../admin/class-service.php:229
+#: ../admin/class-testimonial.php:338
 msgid "M j, Y @ G:i"
 msgstr "M j, Y @ G:i"
 
-#: ../admin/class-featured-content.php:223
+#: ../admin/class-featured-content.php:244
 #, php-format
 msgid ""
 "Content item draft updated. <a target=\"_blank\" href=\"%s\">Preview "
@@ -294,48 +294,48 @@ msgstr ""
 "Projet de contenu mis à jour. <a target=\"_blank\" href=\"%s\">Prévisualiser "
 "le contenu</a>"
 
-#: ../admin/class-featured-content.php:235
+#: ../admin/class-featured-content.php:256
 msgid "Content"
 msgstr "Contenu"
 
-#: ../admin/class-featured-content.php:272 ../admin/class-portfolio.php:406
-#: ../admin/class-service.php:272 ../admin/class-testimonial.php:431
+#: ../admin/class-featured-content.php:295 ../admin/class-portfolio.php:413
+#: ../admin/class-service.php:279 ../admin/class-testimonial.php:453
 msgid "Essential Content Types Plugin Options"
 msgstr "Options du plugin Types de contenu essentiels"
 
-#: ../admin/class-featured-content.php:282
+#: ../admin/class-featured-content.php:311
 msgid "Contents"
 msgstr "Contenus"
 
-#: ../admin/class-featured-content.php:290
+#: ../admin/class-featured-content.php:322
 msgid "Featured Content Archive Title"
 msgstr "Titre du contenu vedette de l'archive"
 
-#: ../admin/class-featured-content.php:303
+#: ../admin/class-featured-content.php:341
 msgid "Featured Content Archive Content"
 msgstr "Contenu vedette des archives"
 
-#: ../admin/class-featured-content.php:317
+#: ../admin/class-featured-content.php:363
 msgid "Featured Content Archive Featured Image"
 msgstr "Image en vedette du contenu vedette de l'archive"
 
-#: ../admin/class-featured-content.php:560 ../admin/class-portfolio.php:705
-#: ../admin/class-service.php:568
+#: ../admin/class-featured-content.php:618 ../admin/class-portfolio.php:712
+#: ../admin/class-service.php:575
 msgid "Types"
 msgstr "Types"
 
-#: ../admin/class-featured-content.php:591 ../admin/class-portfolio.php:736
-#: ../admin/class-service.php:599
+#: ../admin/class-featured-content.php:649 ../admin/class-portfolio.php:743
+#: ../admin/class-service.php:606
 msgid "Tags"
 msgstr "Tags"
 
-#: ../admin/class-featured-content.php:617 ../admin/class-portfolio.php:762
-#: ../admin/class-service.php:625
+#: ../admin/class-featured-content.php:676 ../admin/class-portfolio.php:769
+#: ../admin/class-service.php:632
 #, php-format
 msgid "<span>Author:</span> <a href=\"%1$s\">%2$s</a>"
 msgstr "<span>Auteur:</span> <a href=\"%1$s\">%2$s</a>"
 
-#: ../admin/class-featured-content.php:670
+#: ../admin/class-featured-content.php:729
 msgid ""
 "Your Featured Content Archive currently has no entries. You can start "
 "creating them on your dashboard."
@@ -714,15 +714,15 @@ msgstr "Les pages de portfolio s'affichent au plus sur %1$s  projets"
 msgid "Portfolio Items"
 msgstr "Eléments du portfolio"
 
-#: ../admin/class-portfolio.php:230 ../admin/class-portfolio.php:419
+#: ../admin/class-portfolio.php:230 ../admin/class-portfolio.php:426
 msgid "Projects"
 msgstr "Projets"
 
-#: ../admin/class-portfolio.php:231 ../admin/class-portfolio.php:363
+#: ../admin/class-portfolio.php:231 ../admin/class-portfolio.php:370
 msgid "Project"
 msgstr "Projet"
 
-#: ../admin/class-portfolio.php:232 ../admin/class-portfolio.php:411
+#: ../admin/class-portfolio.php:232 ../admin/class-portfolio.php:418
 #: ../admin/partials/essential-content-types-admin-display.php:103
 #: ../admin/partials/essential-content-types-admin-display.php:281
 msgid "Portfolio"
@@ -772,135 +772,135 @@ msgstr "Navigation de la liste des projets"
 msgid "Projects list"
 msgstr "Liste des projets"
 
-#: ../admin/class-portfolio.php:276 ../admin/class-portfolio.php:278
+#: ../admin/class-portfolio.php:283 ../admin/class-portfolio.php:285
 msgid "Project Types"
 msgstr "Types de projets"
 
-#: ../admin/class-portfolio.php:277
+#: ../admin/class-portfolio.php:284
 msgid "Project Type"
 msgstr "Type de projet"
 
-#: ../admin/class-portfolio.php:279
+#: ../admin/class-portfolio.php:286
 msgid "All Project Types"
 msgstr "Tous les types de projets"
 
-#: ../admin/class-portfolio.php:280
+#: ../admin/class-portfolio.php:287
 msgid "Edit Project Type"
 msgstr "Modifier le type de projet"
 
-#: ../admin/class-portfolio.php:281
+#: ../admin/class-portfolio.php:288
 msgid "View Project Type"
 msgstr "Voir le type de projet"
 
-#: ../admin/class-portfolio.php:282
+#: ../admin/class-portfolio.php:289
 msgid "Update Project Type"
 msgstr "Mettre à jour le type de projet"
 
-#: ../admin/class-portfolio.php:283
+#: ../admin/class-portfolio.php:290
 msgid "Add New Project Type"
 msgstr "Ajouter un type nouveau projet"
 
-#: ../admin/class-portfolio.php:284
+#: ../admin/class-portfolio.php:291
 msgid "New Project Type Name"
 msgstr "Nom du nouveau type de projet"
 
-#: ../admin/class-portfolio.php:285
+#: ../admin/class-portfolio.php:292
 msgid "Parent Project Type"
 msgstr "Type de projet parent"
 
-#: ../admin/class-portfolio.php:286
+#: ../admin/class-portfolio.php:293
 msgid "Parent Project Type:"
 msgstr "Type de projet parent :"
 
-#: ../admin/class-portfolio.php:287
+#: ../admin/class-portfolio.php:294
 msgid "Search Project Types"
 msgstr "Rechercher les types de projet"
 
-#: ../admin/class-portfolio.php:288
+#: ../admin/class-portfolio.php:295
 msgid "Project type list navigation"
 msgstr "Navigation de la liste de type de projet"
 
-#: ../admin/class-portfolio.php:289
+#: ../admin/class-portfolio.php:296
 msgid "Project type list"
 msgstr "Liste type de projet"
 
-#: ../admin/class-portfolio.php:303 ../admin/class-portfolio.php:305
+#: ../admin/class-portfolio.php:310 ../admin/class-portfolio.php:312
 msgid "Project Tags"
 msgstr "Étiquettes de projet"
 
-#: ../admin/class-portfolio.php:304
+#: ../admin/class-portfolio.php:311
 msgid "Project Tag"
 msgstr "Étiquette de projet"
 
-#: ../admin/class-portfolio.php:306
+#: ../admin/class-portfolio.php:313
 msgid "All Project Tags"
 msgstr "Toutes les étiquettes de projet"
 
-#: ../admin/class-portfolio.php:307
+#: ../admin/class-portfolio.php:314
 msgid "Edit Project Tag"
 msgstr "Modifier la balise de projet"
 
-#: ../admin/class-portfolio.php:308
+#: ../admin/class-portfolio.php:315
 msgid "View Project Tag"
 msgstr "Voir la balise du projet"
 
-#: ../admin/class-portfolio.php:309
+#: ../admin/class-portfolio.php:316
 msgid "Update Project Tag"
 msgstr "Mettre à jour une balise de projet"
 
-#: ../admin/class-portfolio.php:310
+#: ../admin/class-portfolio.php:317
 msgid "Add New Project Tag"
 msgstr "Ajouter une nouvelle balise de projet"
 
-#: ../admin/class-portfolio.php:311
+#: ../admin/class-portfolio.php:318
 msgid "New Project Tag Name"
 msgstr "Nom de la balise de nouveau projet"
 
-#: ../admin/class-portfolio.php:312
+#: ../admin/class-portfolio.php:319
 msgid "Search Project Tags"
 msgstr "Rechercher une étiquette de projet"
 
-#: ../admin/class-portfolio.php:313
+#: ../admin/class-portfolio.php:320
 msgid "Popular Project Tags"
 msgstr "Etiquettes de projet populaires"
 
-#: ../admin/class-portfolio.php:318
+#: ../admin/class-portfolio.php:325
 msgid "Project tag list navigation"
 msgstr "Navigation des étiquettes de la  liste de projet"
 
-#: ../admin/class-portfolio.php:319
+#: ../admin/class-portfolio.php:326
 msgid "Project tag list"
 msgstr "Liste d'étiquettes de projet"
 
-#: ../admin/class-portfolio.php:339
+#: ../admin/class-portfolio.php:346
 #, php-format
 msgid "Project updated. <a href=\"%s\">View item</a>"
 msgstr "Projet mis à jour. <a href=“%s”>Voir l’élément</a>"
 
-#: ../admin/class-portfolio.php:342
+#: ../admin/class-portfolio.php:349
 msgid "Project updated."
 msgstr "Projet mis à jour."
 
-#: ../admin/class-portfolio.php:344
+#: ../admin/class-portfolio.php:351
 #, php-format
 msgid "Project restored to revision from %s"
 msgstr "Projet restauré à la révision du %s"
 
-#: ../admin/class-portfolio.php:345
+#: ../admin/class-portfolio.php:352
 #, php-format
 msgid "Project published. <a href=\"%s\">View project</a>"
 msgstr "Projet publié. <a href=\"%s\">Voir le projet</a>"
 
-#: ../admin/class-portfolio.php:346
+#: ../admin/class-portfolio.php:353
 msgid "Project saved."
 msgstr "Projet enregistré."
 
-#: ../admin/class-portfolio.php:347
+#: ../admin/class-portfolio.php:354
 #, php-format
 msgid "Project submitted. <a target=\"_blank\" href=\"%s\">Preview project</a>"
 msgstr "Projet soumis. <a target=\"_blank\" href=\"%s\">Prévisualiser</a>"
 
-#: ../admin/class-portfolio.php:348
+#: ../admin/class-portfolio.php:355
 #, php-format
 msgid ""
 "Project scheduled for: <strong>%1$s</strong>. <a target=\"_blank\" href="
@@ -909,7 +909,7 @@ msgstr ""
 "Projet programmé pour : <strong>%1$s</strong>. <a target=\"_blank\" href="
 "\"%2$s\">Prévisualiser le projet</a>"
 
-#: ../admin/class-portfolio.php:351
+#: ../admin/class-portfolio.php:358
 #, php-format
 msgid ""
 "Project item draft updated. <a target=\"_blank\" href=\"%s\">Preview "
@@ -918,19 +918,19 @@ msgstr ""
 "Brouillon d'article mis à jour. <a target=\"_blank\" href=\"%s\">Aperçu du "
 "projet</a>"
 
-#: ../admin/class-portfolio.php:427
+#: ../admin/class-portfolio.php:434
 msgid "Portfolio Archive Title"
 msgstr "Titre de l'archive du portfolio"
 
-#: ../admin/class-portfolio.php:442
+#: ../admin/class-portfolio.php:449
 msgid "Portfolio Archive Content"
 msgstr "Contenu d'archives du portfolio"
 
-#: ../admin/class-portfolio.php:458
+#: ../admin/class-portfolio.php:465
 msgid "Portfolio Archive Featured Image"
 msgstr "Image à la une de l’archive du Portfolio"
 
-#: ../admin/class-portfolio.php:820
+#: ../admin/class-portfolio.php:827
 msgid ""
 "Your Portfolio Archive currently has no entries. You can start creating them "
 "on your dashboard."
@@ -942,15 +942,15 @@ msgstr ""
 msgid "Service Items"
 msgstr "Eléments de service"
 
-#: ../admin/class-service.php:103 ../admin/class-service.php:277
-#: ../admin/class-service.php:283 ../admin/partials/dashboard-display.php:112
+#: ../admin/class-service.php:103 ../admin/class-service.php:284
+#: ../admin/class-service.php:290 ../admin/partials/dashboard-display.php:112
 #: ../admin/partials/essential-content-types-admin-display.php:118
 #: ../admin/partials/essential-content-types-admin-display.php:297
 msgid "Services"
 msgstr "Services"
 
 #: ../admin/class-service.php:104 ../admin/class-service.php:105
-#: ../admin/class-service.php:235
+#: ../admin/class-service.php:242
 msgid "Service"
 msgstr "Service"
 
@@ -994,137 +994,137 @@ msgstr "Navigation dans la liste des services"
 msgid "Services list"
 msgstr "Liste des services"
 
-#: ../admin/class-service.php:148 ../admin/class-service.php:150
+#: ../admin/class-service.php:155 ../admin/class-service.php:157
 msgid "Service Types"
 msgstr "Types de service"
 
-#: ../admin/class-service.php:149
+#: ../admin/class-service.php:156
 msgid "Service Type"
 msgstr "Type de service"
 
-#: ../admin/class-service.php:151
+#: ../admin/class-service.php:158
 msgid "All Service Types"
 msgstr "Tous les types de services"
 
-#: ../admin/class-service.php:152
+#: ../admin/class-service.php:159
 msgid "Edit Service Type"
 msgstr "Modifier type de service"
 
-#: ../admin/class-service.php:153
+#: ../admin/class-service.php:160
 msgid "View Service Type"
 msgstr "Voir le type de service"
 
-#: ../admin/class-service.php:154
+#: ../admin/class-service.php:161
 msgid "Update Service Type"
 msgstr "Mise à jour du Type de service"
 
-#: ../admin/class-service.php:155
+#: ../admin/class-service.php:162
 msgid "Add New Service Type"
 msgstr "Ajouter un nouveau type de service"
 
-#: ../admin/class-service.php:156
+#: ../admin/class-service.php:163
 msgid "New Service Type Name"
 msgstr "Nouveau nom du type de service"
 
-#: ../admin/class-service.php:157
+#: ../admin/class-service.php:164
 msgid "Parent Service Type"
 msgstr "Type de service parent"
 
-#: ../admin/class-service.php:158
+#: ../admin/class-service.php:165
 msgid "Parent Service Type:"
 msgstr "Type de service parent :"
 
-#: ../admin/class-service.php:159
+#: ../admin/class-service.php:166
 msgid "Search Service Types"
 msgstr "Recherche de Types de services"
 
-#: ../admin/class-service.php:160
+#: ../admin/class-service.php:167
 msgid "Service type list navigation"
 msgstr "Navigation dans la liste des types de services"
 
-#: ../admin/class-service.php:161
+#: ../admin/class-service.php:168
 msgid "Service type list"
 msgstr "Liste des types de services"
 
-#: ../admin/class-service.php:175 ../admin/class-service.php:177
+#: ../admin/class-service.php:182 ../admin/class-service.php:184
 msgid "Service Tags"
 msgstr "Balises de service"
 
-#: ../admin/class-service.php:176
+#: ../admin/class-service.php:183
 msgid "Service Tag"
 msgstr "Balise de service"
 
-#: ../admin/class-service.php:178
+#: ../admin/class-service.php:185
 msgid "All Service Tags"
 msgstr "Toutes les Balises de service"
 
-#: ../admin/class-service.php:179
+#: ../admin/class-service.php:186
 msgid "Edit Service Tag"
 msgstr "Editer la Balise de service"
 
-#: ../admin/class-service.php:180
+#: ../admin/class-service.php:187
 msgid "View Service Tag"
 msgstr "Voir la Balise de service"
 
-#: ../admin/class-service.php:181
+#: ../admin/class-service.php:188
 msgid "Update Service Tag"
 msgstr "Mettre à jour les mots clés de l'annonce"
 
-#: ../admin/class-service.php:182
+#: ../admin/class-service.php:189
 msgid "Add New Service Tag"
 msgstr "Ajouter un nouvelle Balise de service"
 
-#: ../admin/class-service.php:183
+#: ../admin/class-service.php:190
 msgid "New Service Tag Name"
 msgstr "Nouveau nom de balise de service"
 
-#: ../admin/class-service.php:184
+#: ../admin/class-service.php:191
 msgid "Search Service Tags"
 msgstr "Recherche de Balises de service"
 
-#: ../admin/class-service.php:185
+#: ../admin/class-service.php:192
 msgid "Popular Service Tags"
 msgstr "Balises de services populaires"
 
-#: ../admin/class-service.php:190
+#: ../admin/class-service.php:197
 msgid "Service tag list navigation"
 msgstr "Navigation dans la liste des balises de service"
 
-#: ../admin/class-service.php:191
+#: ../admin/class-service.php:198
 msgid "Service tag list"
 msgstr "Liste des balises de service"
 
-#: ../admin/class-service.php:211
+#: ../admin/class-service.php:218
 #, php-format
 msgid "Service updated. <a href=\"%s\">View item</a>"
 msgstr "Service mis à jour. <a href=\"%s\">Voir l'article</a>"
 
-#: ../admin/class-service.php:214
+#: ../admin/class-service.php:221
 msgid "Service updated."
 msgstr "Service mis à jour."
 
-#: ../admin/class-service.php:216
+#: ../admin/class-service.php:223
 #, php-format
 msgid "Service restored to revision from %s"
 msgstr "Service restauré à la révision de %s"
 
-#: ../admin/class-service.php:217
+#: ../admin/class-service.php:224
 #, php-format
 msgid "Service published. <a href=\"%s\">View content</a>"
 msgstr "Service publié. <a href=\"%s\">Voir le contenu</a>"
 
-#: ../admin/class-service.php:218
+#: ../admin/class-service.php:225
 msgid "Service saved."
 msgstr "Service enregistré."
 
-#: ../admin/class-service.php:219
+#: ../admin/class-service.php:226
 #, php-format
 msgid "Service submitted. <a target=\"_blank\" href=\"%s\">Preview content</a>"
 msgstr ""
 "Service soumis. <a target=\"_blank\" href=\"%s\">Prévisualisation du "
 "contenu</a>"
 
-#: ../admin/class-service.php:220
+#: ../admin/class-service.php:227
 #, php-format
 msgid ""
 "Service scheduled for: <strong>%1$s</strong>. <a target=\"_blank\" href="
@@ -1133,7 +1133,7 @@ msgstr ""
 "Prestation plannifiée pour : <strong>%1$s</strong>. <a target=\"_blank\" "
 "href=\"%2$s\">Aperçu</a>"
 
-#: ../admin/class-service.php:223
+#: ../admin/class-service.php:230
 #, php-format
 msgid ""
 "Service item draft updated. <a target=\"_blank\" href=\"%s\">Preview "
@@ -1142,19 +1142,19 @@ msgstr ""
 "Projet de service mis à jour. <a target=\"_blank\" href=\"%s"
 "\">Prévisualisation du contenu</a>"
 
-#: ../admin/class-service.php:291
+#: ../admin/class-service.php:298
 msgid "Service Archive Title"
 msgstr "Titre des archives de service"
 
-#: ../admin/class-service.php:304
+#: ../admin/class-service.php:311
 msgid "Service Archive Content"
 msgstr "Contenu des archives du service"
 
-#: ../admin/class-service.php:318
+#: ../admin/class-service.php:325
 msgid "Service Archive Featured Image"
 msgstr "Image à la une de l’archive de service"
 
-#: ../admin/class-service.php:674
+#: ../admin/class-service.php:681
 msgid ""
 "Your Service Archive currently has no entries. You can start creating them "
 "on your dashboard."
@@ -1162,9 +1162,9 @@ msgstr ""
 "Les archives de service n'ont actuellement aucune entrée. Vous pouvez "
 "commencer à les créer sur votre tableau de bord."
 
-#: ../admin/class-testimonial.php:118 ../admin/class-testimonial.php:263
-#: ../admin/class-testimonial.php:265 ../admin/class-testimonial.php:436
-#: ../admin/class-testimonial.php:443
+#: ../admin/class-testimonial.php:118 ../admin/class-testimonial.php:269
+#: ../admin/class-testimonial.php:271 ../admin/class-testimonial.php:461
+#: ../admin/class-testimonial.php:471
 #: ../admin/partials/dashboard-display.php:57
 #: ../admin/partials/essential-content-types-admin-display.php:108
 msgid "Testimonials"
@@ -1178,88 +1178,88 @@ msgstr "Votre thème prend en charge les témoignages"
 msgid "Enable Testimonials for this site."
 msgstr "Activer les témoignages pour ce site."
 
-#: ../admin/class-testimonial.php:161
+#: ../admin/class-testimonial.php:164
 #, php-format
 msgid "Testimonial pages display at most %1$s testimonials"
 msgstr "Les pages de témoignages affichent au maximum %1$s témoignages"
 
-#: ../admin/class-testimonial.php:261
+#: ../admin/class-testimonial.php:267
 msgid "Customer Testimonials"
 msgstr "Témoignages clients"
 
-#: ../admin/class-testimonial.php:264
+#: ../admin/class-testimonial.php:270
 #: ../admin/partials/essential-content-types-admin-display.php:305
 msgid "Testimonial"
 msgstr "Témoignage"
 
-#: ../admin/class-testimonial.php:266
+#: ../admin/class-testimonial.php:272
 msgid "All Testimonials"
 msgstr "Tous les témoignages"
 
-#: ../admin/class-testimonial.php:268
+#: ../admin/class-testimonial.php:274
 msgid "Add New Testimonial"
 msgstr "Ajouter un nouveau témoignage"
 
-#: ../admin/class-testimonial.php:269
+#: ../admin/class-testimonial.php:275
 msgid "Edit Testimonial"
 msgstr "Modifier le témoignage"
 
-#: ../admin/class-testimonial.php:270
+#: ../admin/class-testimonial.php:276
 msgid "New Testimonial"
 msgstr "Nouveau témoignage"
 
-#: ../admin/class-testimonial.php:271
+#: ../admin/class-testimonial.php:277
 msgid "View Testimonial"
 msgstr "Voir le témoignage"
 
-#: ../admin/class-testimonial.php:272
+#: ../admin/class-testimonial.php:278
 msgid "Search Testimonials"
 msgstr "Rechercher des témoignages"
 
-#: ../admin/class-testimonial.php:273
+#: ../admin/class-testimonial.php:279
 msgid "No Testimonials found"
 msgstr "Aucun témoignage trouvé"
 
-#: ../admin/class-testimonial.php:274
+#: ../admin/class-testimonial.php:280
 msgid "No Testimonials found in Trash"
 msgstr "Aucun témoignage trouvé dans la Corbeille"
 
-#: ../admin/class-testimonial.php:275
+#: ../admin/class-testimonial.php:281
 msgid "Filter Testimonials list"
 msgstr "Filtrer les témoignages"
 
-#: ../admin/class-testimonial.php:276
+#: ../admin/class-testimonial.php:282
 msgid "Testimonial list navigation"
 msgstr "Navigation dans la liste des témoignages"
 
-#: ../admin/class-testimonial.php:277
+#: ../admin/class-testimonial.php:283
 msgid "Testimonials list"
 msgstr "Liste des témoignages"
 
-#: ../admin/class-testimonial.php:313
+#: ../admin/class-testimonial.php:326
 #, php-format
 msgid "Testimonial updated. <a href=\"%s\">View testimonial</a>"
 msgstr "Témoignage mis à jour. <a href=\"%s\">Voir le témoignage</a>"
 
-#: ../admin/class-testimonial.php:316
+#: ../admin/class-testimonial.php:329
 msgid "Testimonial updated."
 msgstr "Témoignage mis à jour."
 
-#: ../admin/class-testimonial.php:318
+#: ../admin/class-testimonial.php:331
 #, php-format
 msgid "Testimonial restored to revision from %s"
 msgstr "Témoignage rétabli à la révision de %s"
 
-#: ../admin/class-testimonial.php:319
+#: ../admin/class-testimonial.php:332
 #, php-format
 msgid "Testimonial published. <a href=\"%s\">View testimonial</a>"
 msgstr "Témoignage publié. <a href=\"%s\">Voir témoignage</a>"
 
-#: ../admin/class-testimonial.php:320
+#: ../admin/class-testimonial.php:333
 msgid "Testimonial saved."
 msgstr "Témoignage enregistré."
 
-#: ../admin/class-testimonial.php:321
+#: ../admin/class-testimonial.php:334
 #, php-format
 msgid ""
 "Testimonial submitted. <a target=\"_blank\" href=\"%s\">Preview testimonial</"
@@ -1268,7 +1268,7 @@ msgstr ""
 "Testimonial submitted. <a target=\"_blank\" href=\"%s\">Preview testimonial</"
 "a>"
 
-#: ../admin/class-testimonial.php:322
+#: ../admin/class-testimonial.php:336
 #, php-format
 msgid ""
 "Testimonial scheduled for: <strong>%1$s</strong>. <a target=\"_blank\" href="
@@ -1277,7 +1277,7 @@ msgstr ""
 "Témoignage prévu : <strong>%1$s</strong>. <a target=\"_blank\" href=\"%2$s"
 "\">Aperçu du Témoignage</a>"
 
-#: ../admin/class-testimonial.php:325
+#: ../admin/class-testimonial.php:341
 #, php-format
 msgid ""
 "Testimonial draft updated. <a target=\"_blank\" href=\"%s\">Preview "
@@ -1286,43 +1286,43 @@ msgstr ""
 "Projet de témoignage mis à jour. <a target=\"_blank\" href=\"%s\">Aperçu du "
 "Témoignage</a>"
 
-#: ../admin/class-testimonial.php:338
+#: ../admin/class-testimonial.php:354
 msgid "Enter the customer's name here"
 msgstr "Entrez le nom du client ici"
 
-#: ../admin/class-testimonial.php:347
+#: ../admin/class-testimonial.php:364
 msgid "Customer Name"
 msgstr "Nom du client"
 
-#: ../admin/class-testimonial.php:414
+#: ../admin/class-testimonial.php:431
 msgid "Customize Testimonials Archive"
 msgstr "Personnaliser les archives de témoignages"
 
-#: ../admin/class-testimonial.php:415
+#: ../admin/class-testimonial.php:432
 msgid "Customize"
 msgstr "Personnaliser"
 
-#: ../admin/class-testimonial.php:449
+#: ../admin/class-testimonial.php:481
 msgid "Testimonial Archive Title"
 msgstr "Témoignage Titre de l'archive"
 
-#: ../admin/class-testimonial.php:461
+#: ../admin/class-testimonial.php:501
 msgid "Testimonial Archive Content"
 msgstr "Contenu des archives de témoignages"
 
-#: ../admin/class-testimonial.php:472
+#: ../admin/class-testimonial.php:523
 msgid "Testimonial Archive Featured Image"
 msgstr "Image à la une de l’archive des témoignages"
 
-#: ../admin/class-testimonial.php:750
+#: ../admin/class-testimonial.php:808
 msgid "Position"
 msgstr "Position"
 
-#: ../admin/class-testimonial.php:785
+#: ../admin/class-testimonial.php:842
 msgid "Testmonial Options"
 msgstr "Options de témoignage"
 
-#: ../admin/class-testimonial.php:821
+#: ../admin/class-testimonial.php:878
 msgid ""
 "Your Testimonial Archive currently has no entries. You can start creating "
 "them on your dashboard."
@@ -1330,19 +1330,19 @@ msgstr ""
 "Vos archives de témoignages n'ont actuellement aucune entrée. Vous pouvez "
 "commencer à les créer sur votre tableau de bord."
 
-#: ../admin/class-testimonial.php:870
+#: ../admin/class-testimonial.php:928
 msgid "Previous Slide"
 msgstr "Diapo précédente"
 
-#: ../admin/class-testimonial.php:877
+#: ../admin/class-testimonial.php:935
 msgid "Next Slide"
 msgstr "Diapo suivante"
 
-#: ../admin/class-testimonial.php:939
+#: ../admin/class-testimonial.php:998
 msgid "Please define default parameters in the form of an array."
 msgstr "Veuillez définir les paramètres par défaut sous la forme d'un tableau."
 
-#: ../admin/class-testimonial.php:944
+#: ../admin/class-testimonial.php:1003
 msgid "Please define an SVG icon filename."
 msgstr "Veuillez définir un nom pour l’icône SVG."
 

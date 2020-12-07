@@ -224,7 +224,7 @@ class Essential_Content_Jetpack_Portfolio {
             return;
         }
 
-        register_post_type( self::CUSTOM_POST_TYPE, array(
+        $args = array(
             'description' => __( 'Portfolio Items', 'essential-content-types' ),
             'labels' => array(
                 'name'                  => esc_html__( 'Projects',                   'essential-content-types' ),
@@ -268,7 +268,14 @@ class Essential_Content_Jetpack_Portfolio {
             'has_archive'     => true,
             'query_var'       => 'portfolio',
             'show_in_rest'    => true,
-        ) );
+        );
+
+        $description = get_option( 'jetpack_portfolio_content' );
+		if ( '' !== $description ) {
+			$args['description'] = $description;
+		}
+
+        register_post_type( self::CUSTOM_POST_TYPE, $args );
 
         register_taxonomy( self::CUSTOM_TAXONOMY_TYPE, self::CUSTOM_POST_TYPE, array(
             'hierarchical'      => true,

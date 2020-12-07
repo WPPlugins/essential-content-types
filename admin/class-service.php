@@ -97,7 +97,7 @@ class Essential_Content_Service {
             return;
         }
 
-        register_post_type( self::CUSTOM_POST_TYPE, array(
+        $args = array(
             'description' => esc_html__( 'Service Items', 'essential-content-types' ),
             'labels' => array(
                 'name'                  => esc_html__( 'Services',          'essential-content-types' ),
@@ -140,7 +140,14 @@ class Essential_Content_Service {
             'has_archive'     => true,
             'query_var'       => 'service',
             'show_in_rest'    => true,
-        ) );
+        );
+
+        $description = get_option( 'ect_service_content' );
+		if ( '' !== $description ) {
+			$args['description'] = $description;
+		}
+
+        register_post_type( self::CUSTOM_POST_TYPE, $args );
 
         register_taxonomy( self::CUSTOM_TAXONOMY_TYPE, self::CUSTOM_POST_TYPE, array(
             'hierarchical'      => true,

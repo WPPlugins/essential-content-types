@@ -16,7 +16,7 @@
  * Plugin Name:       Essential Content Types
  * Plugin URI:        https://catchplugins.com/plugins/essential-content-types/
  * Description:       Essential Content Types allows you to feature the impressive content through different content/post types on your website just the way you want it. These content/post types are missed by the themes in WordPress Theme Directory as the feature falls more towards the plugins’ territory.
- * Version:           1.8.3
+ * Version:           1.8.4
  * Author:            Catch Plugins
  * Author URI:        https://catchplugins.com
  * License:           GPL-3.0+
@@ -31,7 +31,7 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 // Define Version
-define( 'ESSENTIAL_CONTENT_TYPES_VERSION', '1.8.3' );
+define( 'ESSENTIAL_CONTENT_TYPES_VERSION', '1.8.4' );
 
 /**
  * The code that runs during plugin activation.
@@ -197,4 +197,50 @@ if ( 1 == $ctp_options['theme_plugin_tabs'] ) {
 	if ( ! class_exists( 'CatchThemesThemePlugin' ) && ! function_exists( 'add_our_plugins_tab' ) ) {
 		require plugin_dir_path( __FILE__ ) . '/includes/CatchThemesThemePlugin.php';
 	}
+}
+
+add_filter( 'get_the_archive_title', 'ect_modify_archive_title', 10, 1 );
+
+function ect_modify_archive_title( $title ) {
+	$title_label = '<span class="some-class">%1$s</span>%2$s';
+	$type        = ect_get_archive_post_type();
+
+	$archive_title = get_option( $type );
+
+	if ( '' !== $archive_title ) {
+		return trim(
+			sprintf(
+				$title_label,
+				esc_html_x( 'Archives: ', 'Archive title label.', 'archive-title' ),
+				$archive_title
+			)
+		);
+	} else {
+		return trim(
+			sprintf(
+				$title_label,
+				esc_html_x( 'Archives: ', 'Archive title label.', 'archive-title' ),
+				post_type_archive_title( '', false )
+			)
+		);
+	}
+
+}
+
+function ect_get_archive_post_type() {
+	$post_type = false;
+
+	global $wp_query;
+	if ( isset( $wp_query->query['post_type'] ) ) {
+		$post_type = $wp_query->query['post_type'];
+	}
+
+	$type = array(
+		'featured-content'    => 'featured_content_title',
+		'jetpack-portfolio'   => 'jetpack_portfolio_title',
+		'jetpack-testimonial' => 'jetpack_testimonial_title',
+		'ect-service'         => 'ect_service_title',
+	);
+
+	return $type[ $post_type ];
 }
