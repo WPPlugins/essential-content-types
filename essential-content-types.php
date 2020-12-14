@@ -16,7 +16,7 @@
  * Plugin Name:       Essential Content Types
  * Plugin URI:        https://catchplugins.com/plugins/essential-content-types/
  * Description:       Essential Content Types allows you to feature the impressive content through different content/post types on your website just the way you want it. These content/post types are missed by the themes in WordPress Theme Directory as the feature falls more towards the plugins’ territory.
- * Version:           1.8.4
+ * Version:           1.8.5
  * Author:            Catch Plugins
  * Author URI:        https://catchplugins.com
  * License:           GPL-3.0+
@@ -31,7 +31,7 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 // Define Version
-define( 'ESSENTIAL_CONTENT_TYPES_VERSION', '1.8.4' );
+define( 'ESSENTIAL_CONTENT_TYPES_VERSION', '1.8.5' );
 
 /**
  * The code that runs during plugin activation.
@@ -199,13 +199,41 @@ if ( 1 == $ctp_options['theme_plugin_tabs'] ) {
 	}
 }
 
-add_filter( 'get_the_archive_title', 'ect_modify_archive_title', 10, 1 );
+/* Modify ECT Post type archive title for default values */
+function ect_check_archive_title(){
+	global $wp_query;
+	$post_type = false;
+	if ( isset( $wp_query->query['post_type'] ) ) {
+		$post_type = $wp_query->query['post_type'];
+	}
 
+	$ect_post_types = array(
+		'featured-content',
+		'jetpack-portfolio',
+		'jetpack-testimonial',
+		'ect-service',
+	);
+
+	if( $post_type !== false || in_array($post_type, $ect_post_types, true)) {
+		add_filter( 'get_the_archive_title', 'ect_modify_archive_title', 10, 1 );
+	}
+}
+
+add_action('init', 'ect_check_archive_title');
+
+/* set default title if options not found */
 function ect_modify_archive_title( $title ) {
 	$title_label = '<span class="some-class">%1$s</span>%2$s';
 	$type        = ect_get_archive_post_type();
 
-	$archive_title = get_option( $type );
+	$default_title = array(
+		'ect_service_title'         => esc_html( 'Services', 'essential-content-types' ),
+		'jetpack_testimonial_title' => esc_html( 'Testimonial', 'essential-content-types' ),
+		'jetpack_portfolio_title'   => esc_html( 'Portfolio', 'essential-content-types' ),
+		'featured_content_title'    => esc_html( 'Featured Content', 'essential-content-types' ),
+	);
+
+	$archive_title = get_option( $type, $default_title[ $type ] );
 
 	if ( '' !== $archive_title ) {
 		return trim(
@@ -228,7 +256,6 @@ function ect_modify_archive_title( $title ) {
 }
 
 function ect_get_archive_post_type() {
-	$post_type = false;
 
 	global $wp_query;
 	if ( isset( $wp_query->query['post_type'] ) ) {

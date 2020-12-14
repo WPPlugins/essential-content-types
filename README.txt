@@ -201,6 +201,9 @@ Not so easy way (via FTP) :
 
 == Changelog ==
 
+= 1.8.5 (Released: December 14, 2020) =
+* Bug Fixed: ECT archive title messing with other NON-ECT archive title
+
 = 1.8.4 (Released: December 07, 2020) =
 * Bug Fixed: ECT archive title and description via customizer
 * Compatibility check up to version 5.6
