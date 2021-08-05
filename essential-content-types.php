@@ -16,7 +16,7 @@
  * Plugin Name:       Essential Content Types
  * Plugin URI:        https://catchplugins.com/plugins/essential-content-types/
  * Description:       Essential Content Types allows you to feature the impressive content through different content/post types on your website just the way you want it. These content/post types are missed by the themes in WordPress Theme Directory as the feature falls more towards the plugins’ territory.
- * Version:           1.8.5
+ * Version:           1.8.6
  * Author:            Catch Plugins
  * Author URI:        https://catchplugins.com
  * License:           GPL-3.0+
@@ -31,7 +31,7 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 // Define Version
-define( 'ESSENTIAL_CONTENT_TYPES_VERSION', '1.8.5' );
+define( 'ESSENTIAL_CONTENT_TYPES_VERSION', '1.8.6' );
 
 /**
  * The code that runs during plugin activation.
@@ -154,7 +154,7 @@ if ( ! function_exists( 'ect_get_template_part' ) ) :
 	 * @param string $name Template name (default: '').
 	 * @param array $atts Options to pass into template.
 	 */
-	function ect_get_template_part( $slug, $name = '', $atts ) {
+	function ect_get_template_part( $slug, $name = '', $atts = '' ) {
 
 		$template = '';
 		set_query_var( 'atts', $atts );
@@ -200,7 +200,7 @@ if ( 1 == $ctp_options['theme_plugin_tabs'] ) {
 }
 
 /* Modify ECT Post type archive title for default values */
-function ect_check_archive_title(){
+function ect_check_archive_title() {
 	global $wp_query;
 	$post_type = false;
 	if ( isset( $wp_query->query['post_type'] ) ) {
@@ -214,12 +214,12 @@ function ect_check_archive_title(){
 		'ect-service',
 	);
 
-	if( $post_type !== false || in_array($post_type, $ect_post_types, true)) {
+	if ( $post_type !== false || in_array( $post_type, $ect_post_types, true ) ) {
 		add_filter( 'get_the_archive_title', 'ect_modify_archive_title', 10, 1 );
 	}
 }
 
-add_action('init', 'ect_check_archive_title');
+add_action( 'wp_head', 'ect_check_archive_title' );
 
 /* set default title if options not found */
 function ect_modify_archive_title( $title ) {

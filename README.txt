@@ -3,7 +3,7 @@ Contributors: catchplugins, catchthemes, sakinshrestha, pratikshrestha, maheshma
 Donate link: https://catchplugins.com/plugins/essential-content-types-pro/
 Tags: custom post types, CPT, CMS, post, types, post type, taxonomy, tax, custom, content types, post types, custom content types, testimonial, portfolio, featured content, service
 Requires at least: 4.8
-Tested up to: 5.6
+Tested up to: 5.8
 Stable tag: trunk
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -200,6 +200,10 @@ Not so easy way (via FTP) :
 5. Customizer: Services Archive Options
 
 == Changelog ==
+
+= 1.8.6 (Released: August 05, 2021) =
+* Bug Fixed: Deprecated - Required parameter $atts follows optional parameter
+* Compatibility check up to version 5.8
 
 = 1.8.5 (Released: December 14, 2020) =
 * Bug Fixed: ECT archive title messing with other NON-ECT archive title
