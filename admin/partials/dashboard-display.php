@@ -29,6 +29,7 @@
                         <div class="module-header <?php echo $portfolio_options['status'] ? 'active' : 'inactive'; ?>">
                             <h3 class="module-title"><?php esc_html_e( 'Portfolios/Projects', 'essential-content-types' ); ?></h3>
                             <div class="switch">
+                                <input type="hidden" name="ect_nonce" id="ect_nonce" value="<?php echo esc_attr( wp_create_nonce( 'ect_nonce' ) ); ?>" />
                                 <input type="checkbox" id="ect_portfolio" class="input-switch" rel="ect_portfolio" <?php checked( true, $portfolio_options['status'] ); ?>  >
                                 <label for="ect_portfolio"></label>
                             </div>
@@ -56,6 +57,7 @@
                         <div class="module-header <?php echo $options['status'] ? 'active' : 'inactive'; ?>">
                             <h3 class="module-title"><?php esc_html_e( 'Testimonials', 'essential-content-types' ); ?></h3>
                             <div class="switch">
+                                <input type="hidden" name="ect_nonce" id="ect_nonce" value="<?php echo esc_attr( wp_create_nonce( 'ect_nonce' ) ); ?>" />
                                 <input type="checkbox" id="ect_testimonial" class="input-switch" rel="ect_testimonial" <?php checked( true, $options['status'] ); ?>  >
                                 <label for="ect_testimonial"></label>
                             </div>
@@ -84,6 +86,7 @@
                             <h3 class="module-title"><?php esc_html_e( 'Featured Content', 'essential-content-types' ); ?></h3>
 
                             <div class="switch">
+                                <input type="hidden" name="ect_nonce" id="ect_nonce" value="<?php echo esc_attr( wp_create_nonce( 'ect_nonce' ) ); ?>" />
                                 <input type="checkbox" id="ect_featured_content" class="input-switch" rel="ect_featured_content" <?php checked( true, $featured_content_options['status'] ); ?>  >
                                 <label for="ect_featured_content"></label>
                             </div>
@@ -112,6 +115,7 @@
                             <h3 class="module-title"><?php esc_html_e( 'Services', 'essential-content-types' ); ?></h3>
 
                             <div class="switch">
+                                <input type="hidden" name="ect_nonce" id="ect_nonce" value="<?php echo esc_attr( wp_create_nonce( 'ect_nonce' ) ); ?>" />
                                 <input type="checkbox" id="ect_service" class="input-switch" rel="ect_service" <?php checked( true, $service_options['status'] ); ?>  >
                                 <label for="ect_service"></label>
                             </div>
@@ -137,11 +141,12 @@
                 <?php if( $food_menu_options['status'] ) : ?>
                     <div class="module-wrap">
                         <div id="module-food-menu" class="catch-modules">
-                            
+
                             <div class="module-header <?php echo $food_menu_options['status'] ? 'active' : 'inactive'; ?>">
                                 <h3 class="module-title"><?php esc_html_e( 'Food Menu', 'essential-content-types' ); ?></h3>
 
                                 <div class="switch">
+                                    <input type="hidden" name="ect_nonce" id="ect_nonce" value="<?php echo esc_attr( wp_create_nonce( 'ect_nonce' ) ); ?>" />
                                     <input type="checkbox" id="ect_food_menu" class="input-switch" rel="ect_food_menu" <?php checked( true, $food_menu_options['status'] ); ?>  >
                                     <label for="ect_food_menu"></label>
                                 </div>

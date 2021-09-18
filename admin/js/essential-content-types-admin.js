@@ -1,100 +1,104 @@
-(function( $ ) {
+(function ($) {
 	'use strict';
 
-	$(function() {
-		$( document ).on( 'scroll', function() {
-			if ( $( this ).scrollTop() > 1 ) {
-				$( 'nav#main-nav' ).addClass( 'sticky' );
+	$(function () {
+		$(document).on('scroll', function () {
+			if ($(this).scrollTop() > 1) {
+				$('nav#main-nav').addClass('sticky');
 			} else {
-				$( 'nav#main-nav' ).removeClass( 'sticky' );
+				$('nav#main-nav').removeClass('sticky');
 			}
 		});
 
 		/* For Input Switch */
-		$( '.input-switch' ).on( 'click', function() {
-			var loader = $( this ).parent().next();
-			
+		$('.input-switch').on('click', function () {
+			var loader = $(this).parent().next();
+
 			loader.show();
-			
-			var main_control = $( this );
+
+			var main_control = $(this);
 			var data = {
-				'action'      : 'ect_dashboard_switch',
-				'value'       : this.checked,
-				'option_name' : main_control.attr( 'rel' )
+				action: 'ect_dashboard_switch',
+				value: this.checked,
+				security: main_control.prev('#ect_nonce').val(),
+				option_name: main_control.attr('rel'),
 			};
 
-			$.post( ajaxurl, data, function( response ) {
-				response = $.trim( response );
+			$.post(ajaxurl, data, function (response) {
+				response = $.trim(response);
 
-				if ( '1' == response ) {
-					main_control.parent().parent().addClass( 'active' );
-					main_control.parent().parent().removeClass( 'inactive' );
-				} else if( '0' == response ) {
-					main_control.parent().parent().addClass( 'inactive' );
-					main_control.parent().parent().removeClass( 'active' );
+				if ('1' == response) {
+					main_control.parent().parent().addClass('active');
+					main_control.parent().parent().removeClass('inactive');
+				} else if ('0' == response) {
+					main_control.parent().parent().addClass('inactive');
+					main_control.parent().parent().removeClass('active');
 				} else {
-					alert( response );
+					alert(response);
 				}
-				
+
 				loader.hide();
 			});
 		});
 		/* For Input Switch End */
 	});
 
-	$(function() {
-		
-    /* CPT switch */
-    $( '.ctp-switch' ).on( 'click', function() {
-        var loader = $( this ).parent().next();
-        
-        loader.show();
-            
-        var main_control = $( this );
-        var data = {
-            'action'      : 'ctp_switch',
-            'value'       : this.checked,
-            'option_name' : main_control.attr( 'rel' )
-        };
+	$(function () {
+		/* CPT switch */
+		$('.ctp-switch').on('click', function () {
+			var loader = $(this).parent().next();
 
-        $.post( ajaxurl, data, function( response ) {
-            response = $.trim( response );
+			loader.show();
 
-            if ( '1' == response ) {
-                main_control.parent().parent().addClass( 'active' );
-                main_control.parent().parent().removeClass( 'inactive' );
-            } else if( '0' == response ) {
-                main_control.parent().parent().addClass( 'inactive' );
-                main_control.parent().parent().removeClass( 'active' );
-            } else {
-                alert( response );
-            }
-            loader.hide();
-        });
-    });
-    /* CPT switch End */
+			var main_control = $(this);
+			var data = {
+				action: 'ctp_switch',
+				value: this.checked,
+				security: main_control.prev('#ctp_tabs_nonce').val(),
+				option_name: main_control.attr('rel'),
+			};
 
-        // Tabs
-        $('.catchp_widget_settings .nav-tab-wrapper a').on('click', function(e){
-            e.preventDefault();
+			$.post(ajaxurl, data, function (response) {
+				response = $.trim(response);
 
-            if( !$(this).hasClass('ui-state-active') ){
-                $('.nav-tab').removeClass('nav-tab-active');
-                $('.wpcatchtab').removeClass('active').fadeOut(0);
+				if ('1' == response) {
+					main_control.parent().parent().addClass('active');
+					main_control.parent().parent().removeClass('inactive');
+				} else if ('0' == response) {
+					main_control.parent().parent().addClass('inactive');
+					main_control.parent().parent().removeClass('active');
+				} else {
+					alert(response);
+				}
+				loader.hide();
+			});
+		});
+		/* CPT switch End */
 
-                $(this).addClass('nav-tab-active');
+		// Tabs
+		$('.catchp_widget_settings .nav-tab-wrapper a').on(
+			'click',
+			function (e) {
+				e.preventDefault();
 
-                var anchorAttr = $(this).attr('href');
+				if (!$(this).hasClass('ui-state-active')) {
+					$('.nav-tab').removeClass('nav-tab-active');
+					$('.wpcatchtab').removeClass('active').fadeOut(0);
 
-                $(anchorAttr).addClass('active').fadeOut(0).fadeIn(500);
-            }
+					$(this).addClass('nav-tab-active');
 
-        });
-    });
+					var anchorAttr = $(this).attr('href');
 
-    // jQuery Match Height init for sidebar spots
-    $(document).ready(function() {
-        $('.catchp-sidebar-spot .sidebar-spot-inner, .col-2 .catchp-lists li, .col-3 .catchp-lists li, .module-content').matchHeight();
-    });
+					$(anchorAttr).addClass('active').fadeOut(0).fadeIn(500);
+				}
+			}
+		);
+	});
 
-})( jQuery );
+	// jQuery Match Height init for sidebar spots
+	$(document).ready(function () {
+		$(
+			'.catchp-sidebar-spot .sidebar-spot-inner, .col-2 .catchp-lists li, .col-3 .catchp-lists li, .module-content'
+		).matchHeight();
+	});
+})(jQuery);

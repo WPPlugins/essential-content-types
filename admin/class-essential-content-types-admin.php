@@ -50,7 +50,7 @@ class Essential_Content_Types_Admin {
 	public function __construct( $plugin_name, $version ) {
 
 		$this->plugin_name = $plugin_name;
-		$this->version = $version;
+		$this->version     = $version;
 
 		$this->load_dependencies();
 
@@ -75,7 +75,7 @@ class Essential_Content_Types_Admin {
 	private function load_dependencies() {
 
 		$portfolio_options = get_option( 'ect_portfolio' );
-		if ( isset($portfolio_options['status']) && $portfolio_options['status'] ) {
+		if ( isset( $portfolio_options['status'] ) && $portfolio_options['status'] ) {
 			/**
 			 * Load Portfolio Content Type
 			 */
@@ -83,7 +83,7 @@ class Essential_Content_Types_Admin {
 		}
 
 		$testimonial_options = get_option( 'ect_testimonial' );
-		if ( isset($testimonial_options['status']) && $testimonial_options['status'] ) {
+		if ( isset( $testimonial_options['status'] ) && $testimonial_options['status'] ) {
 			/**
 			 * Load Testimonial Content Type
 			 */
@@ -91,7 +91,7 @@ class Essential_Content_Types_Admin {
 		}
 
 		$featured_content_options = get_option( 'ect_featured_content' );
-		if ( isset($featured_content_options['status']) && $featured_content_options['status'] ) {
+		if ( isset( $featured_content_options['status'] ) && $featured_content_options['status'] ) {
 			/**
 			 * Load Featured Content Type
 			 */
@@ -99,7 +99,7 @@ class Essential_Content_Types_Admin {
 		}
 
 		$service_options = get_option( 'ect_service' );
-		if ( isset($service_options['status']) && $service_options['status'] ) {
+		if ( isset( $service_options['status'] ) && $service_options['status'] ) {
 			/**
 			 * Load Service Type
 			 */
@@ -107,7 +107,7 @@ class Essential_Content_Types_Admin {
 		}
 
 		$food_menu_options = get_option( 'ect_food_menu' );
-		if ( isset($food_menu_options['status']) && $food_menu_options['status'] ) {
+		if ( isset( $food_menu_options['status'] ) && $food_menu_options['status'] ) {
 			/**
 			 * Load Food Menu Type
 			 */
@@ -124,21 +124,21 @@ class Essential_Content_Types_Admin {
 	 */
 	public function enqueue_styles( $hook_suffix ) {
 		$allowed_pages = array(
-			'toplevel_page_essential-content-types'             => 1,
-			'essential-content-types_page_ect-portfolio'        => 1,
-			'essential-content-types_page_ect-testimonial'      => 1,
+			'toplevel_page_essential-content-types'        => 1,
+			'essential-content-types_page_ect-portfolio'   => 1,
+			'essential-content-types_page_ect-testimonial' => 1,
 			'essential-content-types_page_ect-featured-content' => 1,
-			'essential-content-types_page_ect-service'          => 1,
-			'essential-content-types_page_ect-food-menu'        => 1,
+			'essential-content-types_page_ect-service'     => 1,
+			'essential-content-types_page_ect-food-menu'   => 1,
 		);
 
-		if ( ! isset( $allowed_pages[ $hook_suffix ] ) ){
+		if ( ! isset( $allowed_pages[ $hook_suffix ] ) ) {
 			return;
 		}
 
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/essential-content-types-admin.css', array(), $this->version, 'all' );
 
-		wp_enqueue_style( $this->plugin_name.'-tabs', plugin_dir_url( __FILE__ ) . 'css/admin-dashboard.css', array(), $this->version, 'all' );
+		wp_enqueue_style( $this->plugin_name . '-tabs', plugin_dir_url( __FILE__ ) . 'css/admin-dashboard.css', array(), $this->version, 'all' );
 
 	}
 
@@ -149,21 +149,20 @@ class Essential_Content_Types_Admin {
 	 */
 	public function enqueue_scripts( $hook_suffix ) {
 		$allowed_pages = array(
-			'toplevel_page_essential-content-types'             => 1,
-			'essential-content-types_page_ect-portfolio'        => 1,
-			'essential-content-types_page_ect-testimonial'      => 1,
+			'toplevel_page_essential-content-types'        => 1,
+			'essential-content-types_page_ect-portfolio'   => 1,
+			'essential-content-types_page_ect-testimonial' => 1,
 			'essential-content-types_page_ect-featured-content' => 1,
-			'essential-content-types_page_ect-service'          => 1,
-			'essential-content-types_page_ect-food-menu'        => 1,
+			'essential-content-types_page_ect-service'     => 1,
+			'essential-content-types_page_ect-food-menu'   => 1,
 		);
 
-		if ( ! isset( $allowed_pages[ $hook_suffix ] ) ){
+		if ( ! isset( $allowed_pages[ $hook_suffix ] ) ) {
 			return;
 		}
 
 		wp_enqueue_script( 'minHeight', plugin_dir_url( __FILE__ ) . 'js/jquery.matchHeight.min.js', array( 'jquery' ), $this->version, false );
 		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/essential-content-types-admin.js', array( 'minHeight', 'jquery' ), $this->version, false );
-
 
 	}
 
@@ -204,7 +203,7 @@ class Essential_Content_Types_Admin {
 	 * Dashboard Page include
 	 */
 	function settings_page() {
-		if ( !current_user_can( 'manage_options' ) )  {
+		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
 		}
 
@@ -213,25 +212,32 @@ class Essential_Content_Types_Admin {
 	}
 
 	function dashboard_switch() {
-		$value = ( 'true' == $_POST['value'] ) ? 1 : 0;
+		// Check nonce before doing and changes.
+		if ( ! check_ajax_referer( 'ect_nonce', 'security', false ) ) {
+			wp_die( esc_html__( 'Invalid Nonce', 'essential-content-types' ) );
+		} else {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_die( esc_html__( 'Permission denied!', 'essential-content-types' ) );
+			}
+			$value = ( 'true' == $_POST['value'] ) ? 1 : 0;
 
-		$option_name = $_POST['option_name'];
+			$option_name = $_POST['option_name'];
 
-		$option_value = get_option( $option_name );
+			$option_value = get_option( $option_name );
 
-		$option_value['status'] = $value;
+			$option_value['status'] = $value;
 
-		if( update_option( $option_name, $option_value ) ) {
-	    	echo $value;
-	    } else {
-	    	esc_html_e( 'Connection Error. Please try again.', 'essential-content-types' );
-	    }
-
+			if ( update_option( $option_name, $option_value ) ) {
+				echo $value;
+			} else {
+				esc_html_e( 'Connection Error. Please try again.', 'essential-content-types' );
+			}
+		}
 		wp_die(); // this is required to terminate immediately and return a proper response
 	}
-	function add_plugin_meta_links( $meta_fields, $file ){
+	function add_plugin_meta_links( $meta_fields, $file ) {
 
-		if( ESSENTIAL_CONTENT_TYPES_BASENAME == $file ) {
+		if ( ESSENTIAL_CONTENT_TYPES_BASENAME == $file ) {
 
 			$meta_fields[] = "<a href='https://catchplugins.com/support-forum/forum/essential-content-type/' target='_blank'>Support Forum</a>";
 			$meta_fields[] = "<a href='https://wordpress.org/support/plugin/essential-content-types/#reviews' target='_blank' title='Rate'>
@@ -241,16 +247,16 @@ class Essential_Content_Types_Admin {
 			  . "<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-star'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>"
 			  . "<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-star'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>"
 			  . "<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-star'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>"
-			  . "</i></a>";
+			  . '</i></a>';
 
-			$stars_color = "#ffb900";
+			$stars_color = '#ffb900';
 
-			echo "<style>"
-				. ".ct-rate-stars{display:inline-block;color:" . $stars_color . ";position:relative;top:3px;}"
-				. ".ct-rate-stars svg{fill:" . $stars_color . ";}"
-				. ".ct-rate-stars svg:hover{fill:" . $stars_color . "}"
-				. ".ct-rate-stars svg:hover ~ svg{fill:none;}"
-				. "</style>";
+			echo '<style>'
+				. '.ct-rate-stars{display:inline-block;color:' . $stars_color . ';position:relative;top:3px;}'
+				. '.ct-rate-stars svg{fill:' . $stars_color . ';}'
+				. '.ct-rate-stars svg:hover{fill:' . $stars_color . '}'
+				. '.ct-rate-stars svg:hover ~ svg{fill:none;}'
+				. '</style>';
 		}
 
 		return $meta_fields;

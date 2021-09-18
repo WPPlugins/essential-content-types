@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Essential Content Types\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/tags/_s\n"
-"POT-Creation-Date: 2021-08-05 10:15-0700\n"
-"PO-Revision-Date: 2021-08-05 10:15-0700\n"
+"POT-Creation-Date: 2021-09-18 00:25-0700\n"
+"PO-Revision-Date: 2021-09-18 00:25-0700\n"
 "Last-Translator: Charles Girardin <girardin.charles.57@gmail.com>\n"
 "Language-Team: Catch Plugins <info@catchplugins.com>\n"
 "Language: fr_FR\n"
@@ -21,23 +21,33 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: ..\n"
 
-#: ../admin/class-essential-content-types-admin.php:180
+#: ../admin/class-essential-content-types-admin.php:179
 #: ../admin/partials/dashboard-display.php:19
 msgid "Settings"
 msgstr "Paramètres"
 
+#: ../admin/class-essential-content-types-admin.php:192
 #: ../admin/class-essential-content-types-admin.php:193
-#: ../admin/class-essential-content-types-admin.php:194
 #: ../admin/partials/essential-content-types-admin-display.php:17
 msgid "Essential Content Types"
 msgstr "Types de contenus essentiels"
 
-#: ../admin/class-essential-content-types-admin.php:208
+#: ../admin/class-essential-content-types-admin.php:207
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Vous n'avez pas les permissions suffisantes pour accéder à cette page."
 
-#: ../admin/class-essential-content-types-admin.php:227
-#: ../includes/ctp-tabs-removal.php:69
+#: ../admin/class-essential-content-types-admin.php:217
+#: ../includes/ctp-tabs-removal.php:59
+msgid "Invalid Nonce"
+msgstr ""
+
+#: ../admin/class-essential-content-types-admin.php:220
+#: ../includes/ctp-tabs-removal.php:62
+msgid "Permission denied!"
+msgstr ""
+
+#: ../admin/class-essential-content-types-admin.php:233
+#: ../includes/ctp-tabs-removal.php:75
 msgid "Connection Error. Please try again."
 msgstr "Erreur de connexion. Veuillez réessayer."
 
@@ -52,9 +62,9 @@ msgstr "Contenus en vedette"
 #: ../admin/class-featured-content.php:104
 #: ../admin/class-featured-content.php:105
 #: ../admin/class-featured-content.php:303
-#: ../admin/partials/dashboard-display.php:84
-#: ../admin/partials/essential-content-types-admin-display.php:113
-#: ../admin/partials/essential-content-types-admin-display.php:289
+#: ../admin/partials/dashboard-display.php:86
+#: ../admin/partials/essential-content-types-admin-display.php:114
+#: ../admin/partials/essential-content-types-admin-display.php:290
 msgid "Featured Content"
 msgstr "Contenu en vedette"
 
@@ -600,8 +610,8 @@ msgid "Price"
 msgstr "Prix"
 
 #: ../admin/class-food-menu.php:504
-#: ../admin/partials/essential-content-types-admin-display.php:133
-#: ../admin/partials/essential-content-types-admin-display.php:241
+#: ../admin/partials/essential-content-types-admin-display.php:134
+#: ../admin/partials/essential-content-types-admin-display.php:242
 msgid "Order"
 msgstr "Commander"
 
@@ -723,8 +733,8 @@ msgid "Project"
 msgstr "Projet"
 
 #: ../admin/class-portfolio.php:232 ../admin/class-portfolio.php:418
-#: ../admin/partials/essential-content-types-admin-display.php:103
-#: ../admin/partials/essential-content-types-admin-display.php:281
+#: ../admin/partials/essential-content-types-admin-display.php:104
+#: ../admin/partials/essential-content-types-admin-display.php:282
 msgid "Portfolio"
 msgstr "Portfolio"
 
@@ -943,9 +953,9 @@ msgid "Service Items"
 msgstr "Eléments de service"
 
 #: ../admin/class-service.php:103 ../admin/class-service.php:284
-#: ../admin/class-service.php:290 ../admin/partials/dashboard-display.php:112
-#: ../admin/partials/essential-content-types-admin-display.php:118
-#: ../admin/partials/essential-content-types-admin-display.php:297
+#: ../admin/class-service.php:290 ../admin/partials/dashboard-display.php:115
+#: ../admin/partials/essential-content-types-admin-display.php:119
+#: ../admin/partials/essential-content-types-admin-display.php:298
 msgid "Services"
 msgstr "Services"
 
@@ -1165,8 +1175,8 @@ msgstr ""
 #: ../admin/class-testimonial.php:118 ../admin/class-testimonial.php:269
 #: ../admin/class-testimonial.php:271 ../admin/class-testimonial.php:461
 #: ../admin/class-testimonial.php:471
-#: ../admin/partials/dashboard-display.php:57
-#: ../admin/partials/essential-content-types-admin-display.php:108
+#: ../admin/partials/dashboard-display.php:58
+#: ../admin/partials/essential-content-types-admin-display.php:109
 msgid "Testimonials"
 msgstr "Témoignages"
 
@@ -1188,7 +1198,7 @@ msgid "Customer Testimonials"
 msgstr "Témoignages clients"
 
 #: ../admin/class-testimonial.php:270
-#: ../admin/partials/essential-content-types-admin-display.php:305
+#: ../admin/partials/essential-content-types-admin-display.php:306
 msgid "Testimonial"
 msgstr "Témoignage"
 
@@ -1350,38 +1360,38 @@ msgstr "Veuillez définir un nom pour l’icône SVG."
 msgid "Portfolios/Projects"
 msgstr "Portfolios/Projets"
 
-#: ../admin/partials/dashboard-display.php:40
+#: ../admin/partials/dashboard-display.php:41
 msgid "Portfolio – Create and display your portfolio on your website."
 msgstr "Portfolio - Créez et affichez votre portfolio sur votre site web."
 
-#: ../admin/partials/dashboard-display.php:42
+#: ../admin/partials/dashboard-display.php:43
 msgid "Once enabled, Portfolio Post Type options will appear on Dashboard Menu"
 msgstr ""
 "Une fois activées, les options de publication du Portfolio apparaîtront dans "
 "le menu du tableau de bord"
 
-#: ../admin/partials/dashboard-display.php:44
+#: ../admin/partials/dashboard-display.php:45
 #, php-format
 msgid "%1$sClick here%2$s to view Portfolio Archive Options."
 msgstr "%1$sCliquez ici%2$s pour voir les options d'archivage du Portfolio."
 
-#: ../admin/partials/dashboard-display.php:67
+#: ../admin/partials/dashboard-display.php:69
 msgid "Testimonials – Add customer testimonials to your website."
 msgstr "Témoignages - Ajoutez des témoignages de clients à votre site web."
 
-#: ../admin/partials/dashboard-display.php:69
+#: ../admin/partials/dashboard-display.php:71
 msgid ""
 "Once enabled, Testimonials Post Type options will appear on Dashboard Menu"
 msgstr ""
 "Une fois activées, les options de publication des témoignages apparaîtront "
 "dans le menu du tableau de bord"
 
-#: ../admin/partials/dashboard-display.php:71
+#: ../admin/partials/dashboard-display.php:73
 #, php-format
 msgid "%1$sClick here%2$s to view Testimonial Archive Options."
 msgstr "%1$sCliquez ici%2$s pour voir les options d'archivage des témoignages."
 
-#: ../admin/partials/dashboard-display.php:95
+#: ../admin/partials/dashboard-display.php:98
 msgid ""
 "Featured Content – Display the content you want as featured content to "
 "attract visitors' attention."
@@ -1389,7 +1399,7 @@ msgstr ""
 "Contenu vedette - Affichez le contenu que vous souhaitez comme contenu "
 "vedette pour attirer l'attention des visiteurs."
 
-#: ../admin/partials/dashboard-display.php:97
+#: ../admin/partials/dashboard-display.php:100
 msgid ""
 "Once enabled, Featured Content Post Type options will appear on Dashboard "
 "Menu"
@@ -1397,41 +1407,41 @@ msgstr ""
 "Une fois activées, les options de publication du contenu vedette "
 "apparaîtront dans le menu du tableau de bord"
 
-#: ../admin/partials/dashboard-display.php:99
+#: ../admin/partials/dashboard-display.php:102
 #, php-format
 msgid "%1$sClick here%2$s to view Featured Content Archive Options."
 msgstr ""
 "%1$sCliquez ici%2$s pour voir les options d'archivage du contenu vedette."
 
-#: ../admin/partials/dashboard-display.php:123
+#: ../admin/partials/dashboard-display.php:127
 msgid "Service – Create and display your service on your website."
 msgstr "Service - Créez et affichez votre service sur votre site web."
 
-#: ../admin/partials/dashboard-display.php:125
+#: ../admin/partials/dashboard-display.php:129
 msgid "Once enabled, Service Post Type options will appear on Dashboard Menu"
 msgstr ""
 "Une fois activées, les options de publication de service apparaîtront dans "
 "le menu du tableau de bord"
 
-#: ../admin/partials/dashboard-display.php:127
+#: ../admin/partials/dashboard-display.php:131
 #, php-format
 msgid "%1$sClick here%2$s to view Service Archive Options."
 msgstr "%1$sCliquez ici%2$s pour voir les options d'archivage du service."
 
-#: ../admin/partials/dashboard-display.php:142
-#: ../admin/partials/essential-content-types-admin-display.php:86
-#: ../admin/partials/essential-content-types-admin-display.php:313
+#: ../admin/partials/dashboard-display.php:146
+#: ../admin/partials/essential-content-types-admin-display.php:87
+#: ../admin/partials/essential-content-types-admin-display.php:314
 #: ../admin/partials/sidebar.php:19
 msgid "Food Menu"
 msgstr "Menu (Alimentation)"
 
-#: ../admin/partials/dashboard-display.php:153
+#: ../admin/partials/dashboard-display.php:158
 msgid "Food Menu – Create and display your Food Menu items on your website."
 msgstr ""
 "Menu alimentaire - Créez et affichez les articles de votre menu alimentaire "
 "sur votre site web."
 
-#: ../admin/partials/dashboard-display.php:155
+#: ../admin/partials/dashboard-display.php:160
 msgid ""
 "Once enabled, Food Menu Items Post Type options will appear on Dashboard Menu"
 msgstr ""
@@ -1456,13 +1466,13 @@ msgid "Dashboard"
 msgstr "Tableau de bord"
 
 #: ../admin/partials/essential-content-types-admin-display.php:27
-#: ../admin/partials/essential-content-types-admin-display.php:97
-#: ../admin/partials/essential-content-types-admin-display.php:200
+#: ../admin/partials/essential-content-types-admin-display.php:98
+#: ../admin/partials/essential-content-types-admin-display.php:201
 msgid "Features"
 msgstr "Caractéristiques"
 
 #: ../admin/partials/essential-content-types-admin-display.php:28
-#: ../admin/partials/essential-content-types-admin-display.php:192
+#: ../admin/partials/essential-content-types-admin-display.php:193
 msgid "Compare Table"
 msgstr "Tableau comparatif"
 
@@ -1483,72 +1493,72 @@ msgstr ""
 msgid "Turn On Catch Themes & Catch Plugin tabs"
 msgstr "Activer les onglets Catch Themes & Catch Plugins"
 
-#: ../admin/partials/essential-content-types-admin-display.php:67
+#: ../admin/partials/essential-content-types-admin-display.php:68
 msgid "Go Premium!"
 msgstr "Prenez Premium !"
 
-#: ../admin/partials/essential-content-types-admin-display.php:72
+#: ../admin/partials/essential-content-types-admin-display.php:73
 msgid "Dismiss this item."
 msgstr "Rejeter ce point."
 
-#: ../admin/partials/essential-content-types-admin-display.php:76
+#: ../admin/partials/essential-content-types-admin-display.php:77
 #: ../admin/partials/sidebar.php:9
 msgid "Featured Content Widget"
 msgstr "Widget de contenu vedette"
 
-#: ../admin/partials/essential-content-types-admin-display.php:77
-#: ../admin/partials/essential-content-types-admin-display.php:345
+#: ../admin/partials/essential-content-types-admin-display.php:78
+#: ../admin/partials/essential-content-types-admin-display.php:346
 #: ../admin/partials/sidebar.php:10
 msgid "Portfolio Widget"
 msgstr "Portfolio Widget"
 
-#: ../admin/partials/essential-content-types-admin-display.php:78
+#: ../admin/partials/essential-content-types-admin-display.php:79
 #: ../admin/partials/sidebar.php:11
 msgid "Testomonials Widget"
 msgstr "Widget Témoignages"
 
-#: ../admin/partials/essential-content-types-admin-display.php:79
+#: ../admin/partials/essential-content-types-admin-display.php:80
 #: ../admin/partials/sidebar.php:12
 msgid "Services Widget"
 msgstr "Widget des services"
 
-#: ../admin/partials/essential-content-types-admin-display.php:80
+#: ../admin/partials/essential-content-types-admin-display.php:81
 #: ../admin/partials/sidebar.php:13
 msgid "Ability to add shortcodes via button"
 msgstr "Possibilité d'ajouter des codes courts via un bouton"
 
-#: ../admin/partials/essential-content-types-admin-display.php:81
-#: ../admin/partials/essential-content-types-admin-display.php:321
+#: ../admin/partials/essential-content-types-admin-display.php:82
+#: ../admin/partials/essential-content-types-admin-display.php:322
 #: ../admin/partials/sidebar.php:14
 msgid "Flexible Image Size"
 msgstr "Taille d'image flexible"
 
-#: ../admin/partials/essential-content-types-admin-display.php:82
+#: ../admin/partials/essential-content-types-admin-display.php:83
 #: ../admin/partials/sidebar.php:15
 msgid "Events Widget"
 msgstr "Widget des événements"
 
-#: ../admin/partials/essential-content-types-admin-display.php:83
+#: ../admin/partials/essential-content-types-admin-display.php:84
 #: ../admin/partials/sidebar.php:16
 msgid "Team Widget"
 msgstr "Widget Équipe"
 
-#: ../admin/partials/essential-content-types-admin-display.php:84
+#: ../admin/partials/essential-content-types-admin-display.php:85
 #: ../admin/partials/sidebar.php:17
 msgid "Events Custom Post Type"
 msgstr "Contenu personnalisé pour les événements"
 
-#: ../admin/partials/essential-content-types-admin-display.php:85
+#: ../admin/partials/essential-content-types-admin-display.php:86
 #: ../admin/partials/sidebar.php:18
 msgid "Team Custom Post Type"
 msgstr "Contenu personnalisé pour l'équipe"
 
-#: ../admin/partials/essential-content-types-admin-display.php:88
+#: ../admin/partials/essential-content-types-admin-display.php:89
 msgid "Find out why you should upgrade to Essential Content Types Premium »"
 msgstr ""
 "Découvrez pourquoi vous devriez passer à Essential Content Types Premium »"
 
-#: ../admin/partials/essential-content-types-admin-display.php:104
+#: ../admin/partials/essential-content-types-admin-display.php:105
 msgid ""
 "Portfolio enables you to showcase your professional accomplishments to the "
 "world at large. Display your most impressive Portfolios in the way you like. "
@@ -1561,7 +1571,7 @@ msgstr ""
 "votre Portfolio jusqu'à 6 colonnes. Une merveilleuse façon d'afficher "
 "facilement votre expérience et votre expertise."
 
-#: ../admin/partials/essential-content-types-admin-display.php:109
+#: ../admin/partials/essential-content-types-admin-display.php:110
 msgid ""
 "People are always after authenticity. They are always looking for ways to "
 "know what your goods or services are really like. Customer testimonials "
@@ -1574,7 +1584,7 @@ msgstr ""
 "personnaliser les témoignages comme vous le souhaitez et sélectionner votre "
 "type de présentation jusqu'à 6 colonnes."
 
-#: ../admin/partials/essential-content-types-admin-display.php:114
+#: ../admin/partials/essential-content-types-admin-display.php:115
 msgid ""
 "Featured Content allows you to showcase your recent and popular posts on "
 "your website. Your Featured Content can be displayed up to 1 to 6 columns. "
@@ -1585,7 +1595,7 @@ msgstr ""
 "à 6 colonnes. Activez l'option Contenu vedette et affichez vos messages les "
 "plus impressionnants."
 
-#: ../admin/partials/essential-content-types-admin-display.php:119
+#: ../admin/partials/essential-content-types-admin-display.php:120
 msgid ""
 "Every website owner wants people to know about eh services they provide. You "
 "can place the services you provide right on the spotlight. Choose to display "
@@ -1598,11 +1608,11 @@ msgstr ""
 "Affichez vos services et faites savoir au monde entier ce que vous pouvez "
 "leur fournir."
 
-#: ../admin/partials/essential-content-types-admin-display.php:123
+#: ../admin/partials/essential-content-types-admin-display.php:124
 msgid "Supports all themes on WordPress"
 msgstr "Prise en charge de tous les thèmes sur WordPress"
 
-#: ../admin/partials/essential-content-types-admin-display.php:124
+#: ../admin/partials/essential-content-types-admin-display.php:125
 msgid ""
 "You don’t have to worry if you have a slightly different or complicated "
 "theme installed on your website. It supports all the themes on WordPress and "
@@ -1612,12 +1622,12 @@ msgstr ""
 "ou compliqué installé sur votre site web. Il prend en charge tous les thèmes "
 "de WordPress et rend votre site web plus percutant et plus ludique."
 
-#: ../admin/partials/essential-content-types-admin-display.php:128
-#: ../admin/partials/essential-content-types-admin-display.php:225
+#: ../admin/partials/essential-content-types-admin-display.php:129
+#: ../admin/partials/essential-content-types-admin-display.php:226
 msgid "Lightweight"
 msgstr "Léger"
 
-#: ../admin/partials/essential-content-types-admin-display.php:129
+#: ../admin/partials/essential-content-types-admin-display.php:130
 msgid ""
 "It is extremely lightweight. You do not need to worry about it affecting the "
 "space and speed of your website."
@@ -1625,7 +1635,7 @@ msgstr ""
 "Il est extrêmement léger. Vous n'avez pas à vous soucier de l'impact sur "
 "l'espace et la vitesse de votre site web."
 
-#: ../admin/partials/essential-content-types-admin-display.php:134
+#: ../admin/partials/essential-content-types-admin-display.php:135
 msgid ""
 "You have the freedom to choose how your content would be displayed—whether "
 "in ascending or descending alphabetical order by author name, title, date, "
@@ -1635,11 +1645,11 @@ msgstr ""
 "que ce soit par ordre alphabétique croissant ou décroissant par nom "
 "d'auteur, titre, date ou dans un ordre aléatoire."
 
-#: ../admin/partials/essential-content-types-admin-display.php:138
+#: ../admin/partials/essential-content-types-admin-display.php:139
 msgid "Enable/Disable any content/post type as needed"
 msgstr "Activer/désactiver tout type de contenu/article selon les besoins"
 
-#: ../admin/partials/essential-content-types-admin-display.php:139
+#: ../admin/partials/essential-content-types-admin-display.php:140
 msgid ""
 "With this option, you can choose whether you want to display your content/"
 "post type or not. You can enable or disable any content or post type as per "
@@ -1649,11 +1659,11 @@ msgstr ""
 "article. Vous pouvez activer ou désactiver n'importe quel type de contenu ou "
 "de message selon vos besoins."
 
-#: ../admin/partials/essential-content-types-admin-display.php:143
+#: ../admin/partials/essential-content-types-admin-display.php:144
 msgid "Super Simple to Set Up"
 msgstr "Super simple à mettre en place"
 
-#: ../admin/partials/essential-content-types-admin-display.php:144
+#: ../admin/partials/essential-content-types-admin-display.php:145
 msgid ""
 "It is super easy to set up. Even the beginners can set it up easily and "
 "also, you do not need to have any coding knowledge. Just install, activate, "
@@ -1664,12 +1674,12 @@ msgstr ""
 "codage. Il suffit de l'installer, de l'activer, de le personnaliser à votre "
 "façon et de profiter du plugin."
 
-#: ../admin/partials/essential-content-types-admin-display.php:148
-#: ../admin/partials/essential-content-types-admin-display.php:209
+#: ../admin/partials/essential-content-types-admin-display.php:149
+#: ../admin/partials/essential-content-types-admin-display.php:210
 msgid "Responsive Design"
 msgstr "Design adaptatif (responsive)"
 
-#: ../admin/partials/essential-content-types-admin-display.php:149
+#: ../admin/partials/essential-content-types-admin-display.php:150
 msgid ""
 "One of the key features of our plugins is that your website will magically "
 "respond and adapt to different screen sizes delivering an optimized design "
@@ -1682,11 +1692,11 @@ msgstr ""
 "mobiles. Vous n'aurez plus besoin de zoomer et de faire défiler les pages "
 "lorsque vous naviguez sur votre téléphone portable."
 
-#: ../admin/partials/essential-content-types-admin-display.php:153
+#: ../admin/partials/essential-content-types-admin-display.php:154
 msgid "Incredible Support"
 msgstr "Une assistance incroyable"
 
-#: ../admin/partials/essential-content-types-admin-display.php:154
+#: ../admin/partials/essential-content-types-admin-display.php:155
 msgid ""
 "We have a great line of support team and support documentation. You do not "
 "need to worry about how to use the plugins we provide, just refer to our "
@@ -1700,11 +1710,11 @@ msgstr ""
 "avancée de votre site web, vous pouvez toujours faire appel à notre "
 "personnalisateur de thèmes !"
 
-#: ../admin/partials/essential-content-types-admin-display.php:158
+#: ../admin/partials/essential-content-types-admin-display.php:159
 msgid "Widgets"
 msgstr "Widgets"
 
-#: ../admin/partials/essential-content-types-admin-display.php:159
+#: ../admin/partials/essential-content-types-admin-display.php:160
 msgid ""
 "Multitude of widget options provide you with the option to choose the "
 "widgets that you want to display. You can have full control over each "
@@ -1717,11 +1727,11 @@ msgstr ""
 "contenus à vos widgets dans les barres latérales, dans le pied de page et "
 "dans toute autre barre latérale."
 
-#: ../admin/partials/essential-content-types-admin-display.php:163
+#: ../admin/partials/essential-content-types-admin-display.php:164
 msgid "Shortcodes"
 msgstr "Codes courts (Shortcodes)"
 
-#: ../admin/partials/essential-content-types-admin-display.php:164
+#: ../admin/partials/essential-content-types-admin-display.php:165
 msgid ""
 "With Shortcodes, you have the option to use the powerful shortcode options "
 "to style multiple contents in completely different ways."
@@ -1730,12 +1740,12 @@ msgstr ""
 "options de codes courts pour styliser plusieurs contenus de manière "
 "totalement différente."
 
-#: ../admin/partials/essential-content-types-admin-display.php:168
-#: ../admin/partials/essential-content-types-admin-display.php:233
+#: ../admin/partials/essential-content-types-admin-display.php:169
+#: ../admin/partials/essential-content-types-admin-display.php:234
 msgid "Number of Posts"
 msgstr "Nombre d’articles"
 
-#: ../admin/partials/essential-content-types-admin-display.php:169
+#: ../admin/partials/essential-content-types-admin-display.php:170
 msgid ""
 "You have the option to choose the number of posts you want to display on "
 "your website. Pick the number of posts that suits the best on your website."
@@ -1744,12 +1754,12 @@ msgstr ""
 "afficher sur votre site web. Choisissez le nombre d'articles qui convient le "
 "mieux à votre site web."
 
-#: ../admin/partials/essential-content-types-admin-display.php:173
-#: ../admin/partials/essential-content-types-admin-display.php:265
+#: ../admin/partials/essential-content-types-admin-display.php:174
+#: ../admin/partials/essential-content-types-admin-display.php:266
 msgid "Column Option"
 msgstr "Option de colonne"
 
-#: ../admin/partials/essential-content-types-admin-display.php:174
+#: ../admin/partials/essential-content-types-admin-display.php:175
 msgid ""
 "Column Option allows you to choose from multiple column options. Several "
 "options are available for all column types in general to edit the default "
@@ -1759,24 +1769,24 @@ msgstr ""
 "colonne. Plusieurs options sont disponibles pour tous les types de colonnes "
 "en général afin de modifier le comportement par défaut."
 
-#: ../admin/partials/essential-content-types-admin-display.php:177
+#: ../admin/partials/essential-content-types-admin-display.php:178
 msgid "Upgrade to Essential Content Types Premium »"
 msgstr "Mise à niveau vers Essential Content Types Premium »"
 
-#: ../admin/partials/essential-content-types-admin-display.php:185
+#: ../admin/partials/essential-content-types-admin-display.php:186
 msgid "Get Essential Content Types Pro -"
 msgstr "Obtenir Essential Content Types Pro -"
 
-#: ../admin/partials/essential-content-types-admin-display.php:185
+#: ../admin/partials/essential-content-types-admin-display.php:186
 msgid "Get It Here!"
 msgstr "Obtenez-le ici !"
 
-#: ../admin/partials/essential-content-types-admin-display.php:186
+#: ../admin/partials/essential-content-types-admin-display.php:187
 msgid "You are currently using the free version of Essential Content Types."
 msgstr ""
 "Vous utilisez actuellement la version gratuite de Essential Content Types."
 
-#: ../admin/partials/essential-content-types-admin-display.php:187
+#: ../admin/partials/essential-content-types-admin-display.php:188
 msgid ""
 "If you have purchased from catchplugins.com, then follow this link to the "
 "installation instructions (particularly step 1)."
@@ -1784,55 +1794,55 @@ msgstr ""
 "Si vous avez acheté sur catchplugins.com, suivez ce lien vers les "
 "instructions d'installation (en particulier l'étape 1)."
 
-#: ../admin/partials/essential-content-types-admin-display.php:201
+#: ../admin/partials/essential-content-types-admin-display.php:202
 msgid "Free"
 msgstr "Gratuit"
 
-#: ../admin/partials/essential-content-types-admin-display.php:202
+#: ../admin/partials/essential-content-types-admin-display.php:203
 msgid "Pro"
 msgstr "Pro"
 
-#: ../admin/partials/essential-content-types-admin-display.php:217
+#: ../admin/partials/essential-content-types-admin-display.php:218
 msgid "Super Easy Setup"
 msgstr "Une installation super facile"
 
-#: ../admin/partials/essential-content-types-admin-display.php:249
+#: ../admin/partials/essential-content-types-admin-display.php:250
 msgid "Shortcode"
 msgstr "Shortcode"
 
-#: ../admin/partials/essential-content-types-admin-display.php:257
+#: ../admin/partials/essential-content-types-admin-display.php:258
 msgid "Custom Post Types"
 msgstr "Types d'Articles personnalisés"
 
-#: ../admin/partials/essential-content-types-admin-display.php:273
+#: ../admin/partials/essential-content-types-admin-display.php:274
 msgid "Fixed Image Size"
 msgstr "Taille d'image fixe"
 
-#: ../admin/partials/essential-content-types-admin-display.php:329
+#: ../admin/partials/essential-content-types-admin-display.php:330
 msgid "Testimonial Slider Option"
 msgstr "Option du diaporama de témoignage"
 
-#: ../admin/partials/essential-content-types-admin-display.php:337
+#: ../admin/partials/essential-content-types-admin-display.php:338
 msgid "Menu Title Font Size"
 msgstr "Taille de la police du titre du menu"
 
-#: ../admin/partials/essential-content-types-admin-display.php:353
+#: ../admin/partials/essential-content-types-admin-display.php:354
 msgid "Featured Image Widget"
 msgstr "Widget d'images en vedette"
 
-#: ../admin/partials/essential-content-types-admin-display.php:361
+#: ../admin/partials/essential-content-types-admin-display.php:362
 msgid "Testimonials  Widget"
 msgstr "Widget de témoignages"
 
-#: ../admin/partials/essential-content-types-admin-display.php:369
+#: ../admin/partials/essential-content-types-admin-display.php:370
 msgid "Services  Widget"
 msgstr "Widget des services"
 
-#: ../admin/partials/essential-content-types-admin-display.php:377
+#: ../admin/partials/essential-content-types-admin-display.php:378
 msgid "Add Shortcode Button"
 msgstr "Bouton d'ajout de code court (shortcode)"
 
-#: ../admin/partials/essential-content-types-admin-display.php:385
+#: ../admin/partials/essential-content-types-admin-display.php:386
 msgid "Ads-free Dashboard"
 msgstr "Tableau de bord sans publicité"
 

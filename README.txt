@@ -201,6 +201,9 @@ Not so easy way (via FTP) :
 
 == Changelog ==
 
+= 1.9 (Released: September 18, 2021) =
+* Bug Fixed: Security issue on ajax calls
+
 = 1.8.6 (Released: August 05, 2021) =
 * Bug Fixed: Deprecated - Required parameter $atts follows optional parameter
 * Compatibility check up to version 5.8
