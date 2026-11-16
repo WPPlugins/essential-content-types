@@ -16,56 +16,60 @@
  * Plugin Name:       Essential Content Types
  * Plugin URI:        https://catchplugins.com/plugins/essential-content-types/
  * Description:       Essential Content Types allows you to feature the impressive content through different content/post types on your website just the way you want it. These content/post types are missed by the themes in WordPress Theme Directory as the feature falls more towards the plugins’ territory.
- * Version:           1.9
+ * Version:           2.7
  * Author:            Catch Plugins
  * Author URI:        https://catchplugins.com
  * License:           GPL-3.0+
- * License URI:       http://www.gnu.org/licenses/gpl-3.0.txt
+ * License URI:       https://www.gnu.org/licenses/gpl-3.0.txt
+ * Requires at least: 5.9
+ * Requires PHP:      7.4
  * Text Domain:       essential-content-types
  * Domain Path:       /languages
  */
 
 // If this file is called directly, abort.
-if ( ! defined( 'WPINC' ) ) {
+if (! defined('WPINC')) {
 	die;
 }
 
 // Define Version
-define( 'ESSENTIAL_CONTENT_TYPES_VERSION', '1.9' );
+if (! defined('ESSENTIAL_CONTENT_TYPES_VERSION')) {
+	define('ESSENTIAL_CONTENT_TYPES_VERSION', '2.7');
+}
 
 /**
  * The code that runs during plugin activation.
  * This action is documented in includes/class-essential-content-types-activator.php
  */
 // The URL of the directory that contains the plugin
-if ( ! defined( 'ESSENTIAL_CONTENT_TYPES_URL' ) ) {
-	define( 'ESSENTIAL_CONTENT_TYPES_URL', plugin_dir_url( __FILE__ ) );
+if (! defined('ESSENTIAL_CONTENT_TYPES_URL')) {
+	define('ESSENTIAL_CONTENT_TYPES_URL', plugin_dir_url(__FILE__));
 }
-
 
 // The absolute path of the directory that contains the file
-if ( ! defined( 'ESSENTIAL_CONTENT_TYPES_PATH' ) ) {
-	define( 'ESSENTIAL_CONTENT_TYPES_PATH', plugin_dir_path( __FILE__ ) );
+if (! defined('ESSENTIAL_CONTENT_TYPES_PATH')) {
+	define('ESSENTIAL_CONTENT_TYPES_PATH', plugin_dir_path(__FILE__));
 }
 
-
 // Gets the path to a plugin file or directory, relative to the plugins directory, without the leading and trailing slashes.
-if ( ! defined( 'ESSENTIAL_CONTENT_TYPES_BASENAME' ) ) {
-	define( 'ESSENTIAL_CONTENT_TYPES_BASENAME', plugin_basename( __FILE__ ) );
+if (! defined('ESSENTIAL_CONTENT_TYPES_BASENAME')) {
+	define('ESSENTIAL_CONTENT_TYPES_BASENAME', plugin_basename(__FILE__));
 }
 
 /**
  * Make plugin available for translation
  * Translations can be filed in the /languages/ directory
  */
-function activate_essential_content_types() {
+function essential_content_types_activate()
+{
 	$required = 'essential-content-types-pro/essential-content-types-pro.php';
-	if ( is_plugin_active( $required ) ) {
-		$message = esc_html__( 'Sorry, Pro plugin is already active. No need to activate Free version. %1$s&laquo; Return to Plugins%2$s.', 'essential-content-types' );
-		$message = sprintf( $message, '<br><a href="' . esc_url( admin_url( 'plugins.php' ) ) . '">', '</a>' );
-		wp_die( $message );
+	if (is_plugin_active($required)) {
+		// Translators: %1$s and %2$s wrap the "Return to Plugins" link. The message informs the user that the Pro version is active.
+		$message = esc_html__('Sorry, Pro plugin is already active. No need to activate Free version. %1$s&laquo; Return to Plugins%2$s.', 'essential-content-types');
+		$message = sprintf($message, '<br><a href="' . esc_url(admin_url('plugins.php')) . '">', '</a>');
+		wp_die(wp_kses_post($message));
 	}
-	require_once plugin_dir_path( __FILE__ ) . 'includes/class-essential-content-types-activator.php';
+	require_once plugin_dir_path(__FILE__) . 'includes/class-essential-content-types-activator.php';
 	Essential_Content_Types_Activator::activate();
 }
 
@@ -73,19 +77,20 @@ function activate_essential_content_types() {
  * The code that runs during plugin deactivation.
  * This action is documented in includes/class-essential-content-types-deactivator.php
  */
-function deactivate_essential_content_types() {
-	require_once plugin_dir_path( __FILE__ ) . 'includes/class-essential-content-types-deactivator.php';
+function essential_content_types_deactivate()
+{
+	require_once plugin_dir_path(__FILE__) . 'includes/class-essential-content-types-deactivator.php';
 	Essential_Content_Types_Deactivator::deactivate();
 }
 
-register_activation_hook( __FILE__, 'activate_essential_content_types' );
-register_deactivation_hook( __FILE__, 'deactivate_essential_content_types' );
+register_activation_hook(__FILE__, 'essential_content_types_activate');
+register_deactivation_hook(__FILE__, 'essential_content_types_deactivate');
 
 /**
  * The core plugin class that is used to define internationalization,
  * admin-specific hooks, and public-facing site hooks.
  */
-require plugin_dir_path( __FILE__ ) . 'includes/class-essential-content-types.php';
+require plugin_dir_path(__FILE__) . 'includes/class-essential-content-types.php';
 
 /**
  * Begins execution of the plugin.
@@ -96,17 +101,17 @@ require plugin_dir_path( __FILE__ ) . 'includes/class-essential-content-types.ph
  *
  * @since    1.0.0
  */
-function run_essential_content_types() {
+function essential_content_types_run()
+{
 
 	$plugin = new Essential_Content_Types();
 	$plugin->run();
-
 }
-run_essential_content_types();
+essential_content_types_run();
 
-
-if ( ! function_exists( 'ect_get_layout' ) ) :
-	function ect_get_layout() {
+if (! function_exists('ect_get_layout')) :
+	function ect_get_layout() // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- ect_ is the established short prefix for this plugin.
+	{
 		$layout = array(
 			'1' => 'layout-one',
 			'2' => 'layout-two',
@@ -119,32 +124,31 @@ if ( ! function_exists( 'ect_get_layout' ) ) :
 	}
 endif;
 
-
-if ( ! function_exists( 'ect_plugin_path' ) ) :
+if (! function_exists('ect_plugin_path')) :
 	/**
 	 * Get the plugin path.
 	 *
 	 * @return string
 	 */
-	function ect_plugin_path() {
-		return untrailingslashit( plugin_dir_path( __FILE__ ) );
+	function ect_plugin_path() // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- ect_ is the established short prefix.
+	{
+		return untrailingslashit(plugin_dir_path(__FILE__));
 	}
 endif;
 
-
-if ( ! function_exists( 'ect_template_path' ) ) :
+if (! function_exists('ect_template_path')) :
 	/**
 	 * Get the template path.
 	 *
 	 * @return string
 	 */
-	function ect_template_path() {
-		return apply_filters( 'ect_template_path', 'ect-templates/' );
+	function ect_template_path() // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- ect_ is the established short prefix.
+	{
+		return apply_filters('ect_template_path', 'ect-templates/'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- ect_ is the established short prefix.
 	}
 endif;
 
-
-if ( ! function_exists( 'ect_get_template_part' ) ) :
+if (! function_exists('ect_get_template_part')) :
 	/**
 	 * Get template part (for templates like the shop-loop).
 	 *
@@ -154,56 +158,62 @@ if ( ! function_exists( 'ect_get_template_part' ) ) :
 	 * @param string $name Template name (default: '').
 	 * @param array $atts Options to pass into template.
 	 */
-	function ect_get_template_part( $slug, $name = '', $atts = '' ) {
+	function ect_get_template_part($slug, $name = '', $atts = '') // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- ect_ is the established short prefix.
+	{
 
 		$template = '';
-		set_query_var( 'atts', $atts );
+		set_query_var('atts', $atts);
 
 		// Look in yourtheme/slug-name.php and yourtheme/ect-templates/slug-name.php.
-		if ( $name ) {
-			$template = locate_template( array( "{$slug}-{$name}.php", ect_template_path() . "{$slug}-{$name}.php" ) );
+		if ($name) {
+			$template = locate_template(array("{$slug}-{$name}.php", ect_template_path() . "{$slug}-{$name}.php"));
 		}
 
 		// Get default slug-name.php.
-		if ( empty( $template ) && $name && file_exists( ect_plugin_path() . '/' . ect_template_path() . "{$slug}-{$name}.php" ) ) {
+		if (empty($template) && $name && file_exists(ect_plugin_path() . '/' . ect_template_path() . "{$slug}-{$name}.php")) {
 			$template = ect_plugin_path() . '/' . ect_template_path() . "{$slug}-{$name}.php";
 		}
 
 		// If template file doesn't exist, look in yourtheme/slug.php and yourtheme/ect-templates/slug.php.
-		if ( ! $template ) {
-			$template = locate_template( array( "{$slug}.php", ect_template_path() . "{$slug}.php" ) );
+		if (! $template) {
+			$template = locate_template(array("{$slug}.php", ect_template_path() . "{$slug}.php"));
 		}
 
 		// Allow 3rd party plugins to filter template file from their plugin.
-		$template = apply_filters( 'ect_get_template_part', $template, $slug, $name );
+		$template = apply_filters('ect_get_template_part', $template, $slug, $name); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- ect_ is the established short prefix.
 
-		if ( $template ) {
-			load_template( $template, false, 'atts' );
+		if ($template) {
+			load_template($template, false, 'atts');
 		}
 	}
 endif;
 
-function ect_body_classes( $classes ) {
-	$classes[] = 'ect-post';
+function ect_body_classes($classes) // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- ect_ is the established short prefix.
+{
+	if ('featured-content' == get_post_type() || 'ect-service' == get_post_type() || 'jetpack-portfolio' == get_post_type() || 'jetpack-testimonial' == get_post_type()) {
+		$classes[] = 'ect-post';
+	}
+
 	return $classes;
 }
-add_filter( 'body_class', 'ect_body_classes' );
+add_filter('body_class', 'ect_body_classes');
 /* CTP tabs removal options */
-require plugin_dir_path( __FILE__ ) . '/includes/ctp-tabs-removal.php';
+require plugin_dir_path(__FILE__) . '/includes/ctp-tabs-removal.php';
 
- $ctp_options = ctp_get_options();
-if ( 1 == $ctp_options['theme_plugin_tabs'] ) {
+$essential_content_types_ctp_options = ctp_get_options();
+if ( is_admin() && 1 == $essential_content_types_ctp_options['theme_plugin_tabs'] ) {
 	/* Adds Catch Themes tab in Add theme page and Themes by Catch Themes in Customizer's change theme option. */
-	if ( ! class_exists( 'CatchThemesThemePlugin' ) && ! function_exists( 'add_our_plugins_tab' ) ) {
-		require plugin_dir_path( __FILE__ ) . '/includes/CatchThemesThemePlugin.php';
+	if (! class_exists('CatchThemesThemePlugin') && ! function_exists('add_our_plugins_tab')) {
+		require plugin_dir_path(__FILE__) . '/includes/CatchThemesThemePlugin.php';
 	}
 }
 
 /* Modify ECT Post type archive title for default values */
-function ect_check_archive_title() {
+function ect_check_archive_title() // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- ect_ is the established short prefix.
+{
 	global $wp_query;
 	$post_type = false;
-	if ( isset( $wp_query->query['post_type'] ) ) {
+	if (isset($wp_query->query['post_type'])) {
 		$post_type = $wp_query->query['post_type'];
 	}
 
@@ -214,32 +224,46 @@ function ect_check_archive_title() {
 		'ect-service',
 	);
 
-	if ( $post_type !== false || in_array( $post_type, $ect_post_types, true ) ) {
-		add_filter( 'get_the_archive_title', 'ect_modify_archive_title', 10, 1 );
+	if ($post_type !== false && in_array($post_type, $ect_post_types, true)) {
+		add_filter('get_the_archive_title', 'ect_modify_archive_title', 10, 1);
 	}
 }
 
-add_action( 'wp_head', 'ect_check_archive_title' );
+add_action('wp_head', 'ect_check_archive_title');
 
 /* set default title if options not found */
-function ect_modify_archive_title( $title ) {
+function ect_modify_archive_title($title) // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- ect_ is the established short prefix.
+{
 	$title_label = '<span class="some-class">%1$s</span>%2$s';
 	$type        = ect_get_archive_post_type();
 
+	if (! $type) {
+		return $title;
+	}
+
 	$default_title = array(
-		'ect_service_title'         => esc_html( 'Services', 'essential-content-types' ),
-		'jetpack_testimonial_title' => esc_html( 'Testimonial', 'essential-content-types' ),
-		'jetpack_portfolio_title'   => esc_html( 'Portfolio', 'essential-content-types' ),
-		'featured_content_title'    => esc_html( 'Featured Content', 'essential-content-types' ),
+		'ect_service_title'         => esc_html__('Services', 'essential-content-types'),
+		'jetpack_testimonial_title' => esc_html__('Testimonial', 'essential-content-types'),
+		'jetpack_portfolio_title'   => esc_html__('Portfolio', 'essential-content-types'),
+		'featured_content_title'    => esc_html__('Featured Content', 'essential-content-types'),
 	);
 
-	$archive_title = get_option( $type, $default_title[ $type ] );
+	// Testimonial archive title is stored as a theme_mod (Jetpack-compatible format).
+	// Fall back to the old flat option for sites that haven't run the one-time migration.
+	if ( 'jetpack_testimonial_title' === $type ) {
+		$jetpack_mods  = (array) get_theme_mod( 'jetpack_testimonials', array() );
+		$archive_title = ! empty( $jetpack_mods['page-title'] )
+			? $jetpack_mods['page-title']
+			: get_option( 'jetpack_testimonial_title', $default_title['jetpack_testimonial_title'] );
+	} else {
+		$archive_title = get_option( $type, $default_title[ $type ] );
+	}
 
-	if ( '' !== $archive_title ) {
+	if ('' !== $archive_title) {
 		return trim(
 			sprintf(
 				$title_label,
-				esc_html_x( 'Archives: ', 'Archive title label.', 'archive-title' ),
+				esc_html_x('Archives: ', 'Archive title label.', 'essential-content-types'),
 				$archive_title
 			)
 		);
@@ -247,20 +271,18 @@ function ect_modify_archive_title( $title ) {
 		return trim(
 			sprintf(
 				$title_label,
-				esc_html_x( 'Archives: ', 'Archive title label.', 'archive-title' ),
-				post_type_archive_title( '', false )
+				esc_html_x('Archives: ', 'Archive title label.', 'essential-content-types'),
+				post_type_archive_title('', false)
 			)
 		);
 	}
-
 }
 
-function ect_get_archive_post_type() {
+function ect_get_archive_post_type() // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- ect_ is the established short prefix.
+{
 
 	global $wp_query;
-	if ( isset( $wp_query->query['post_type'] ) ) {
-		$post_type = $wp_query->query['post_type'];
-	}
+	$post_type = isset($wp_query->query['post_type']) ? $wp_query->query['post_type'] : '';
 
 	$type = array(
 		'featured-content'    => 'featured_content_title',
@@ -269,5 +291,7 @@ function ect_get_archive_post_type() {
 		'ect-service'         => 'ect_service_title',
 	);
 
-	return $type[ $post_type ];
+	if (isset($type[$post_type])) {
+		return $type[$post_type];
+	}
 }

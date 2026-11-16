@@ -1,14 +1,15 @@
 === Essential Content Types ===
 Contributors: catchplugins, catchthemes, sakinshrestha, pratikshrestha, maheshmaharjan, dreamsapana
 Donate link: https://catchplugins.com/plugins/essential-content-types-pro/
-Tags: custom post types, CPT, CMS, post, types, post type, taxonomy, tax, custom, content types, post types, custom content types, testimonial, portfolio, featured content, service
-Requires at least: 4.8
-Tested up to: 5.8
-Stable tag: trunk
+Tags: custom post types, custom content types, post types, taxonomy, content types
+Requires at least: 5.9
+Requires PHP: 7.4
+Tested up to: 7.1
+Stable tag: 2.7
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Essential Content Types allows you to feature the impressive content through different content/post types on your website just the way you want it. These content/post types are missed by the themes in WordPress Theme Directory as the feature falls more towards the plugins’ territory.
+Essential Content Types allows you to feature the impressive content through different content/post types on your website just the way you want it.
 
 == Description ==
 
@@ -167,7 +168,7 @@ The example will display up to ten menu items. It will only display menu items i
 
 To translate the plugin, use translate.wordpress.org (GlotPress). You only need your WordPress.org account to join the collaborative translation project.
 
-You can translate Essential Widgets on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/essential-content-types/).
+You can translate Essential Content Types on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/essential-content-types/).
 
 == Installation ==
 
@@ -200,6 +201,83 @@ Not so easy way (via FTP) :
 5. Customizer: Services Archive Options
 
 == Changelog ==
+
+= 2.7 (Released: November 16, 2026) =
+* Security Fix: Food Menu prices and Testimonial positions are no longer shown for password-protected items until the correct password is entered (reported by Respect)
+* Bug Fixed: Uninstalling the plugin now removes all of its settings on every site of a multisite network, including the Service, Food Menu, and tab options that were left behind before
+* Improved: Hardened the theme/plugin browser screen by fully sanitizing form input
+* Improved: Food Menu price and drag-and-drop reordering now check user permissions before saving
+* Improved: Added the minimum WordPress and PHP versions to the plugin details
+* Improved: Minor code cleanup and removal of unused code
+* Compatibility check up to WordPress 7.1
+
+= 2.6 (Released: June 16, 2026) =
+* Bug Fixed: Settings page no longer shows PHP warnings when a content type's options haven't been saved yet
+* Bug Fixed: Saving content-type settings no longer triggers a PHP warning if the option had never been saved before
+* Bug Fixed: Food Menu drag-and-drop reordering no longer triggers a warning when an item has no menu assigned
+* Bug Fixed: Testimonial position text no longer triggers a warning when a testimonial has no position set
+* Bug Fixed: Settings link on the Plugins page no longer appears on unrelated plugins
+* Improved: License links now use secure HTTPS
+* Improved: Tag links for Portfolio, Featured Content, and Service items now reference the correct taxonomy
+
+= 2.5 (Released: May 24, 2026) =
+* Security Fix: All admin form submissions, AJAX handlers, and meta boxes now properly validate and sanitize user input before saving
+* Security Fix: Admin access checks now use WordPress capability checks instead of role checks, which works correctly with custom user roles
+* Bug Fixed: Food menu price field now has its own security check before saving
+* Bug Fixed: Testimonial Customizer settings (title, description, featured image) now save and display correctly whether or not Jetpack is active
+* Restored: Testimonials section is again visible under Appearance > Customize when Jetpack is not active
+* Bug Fixed: Portfolio section now works correctly when WooCommerce is active alongside Jetpack
+* Bug Fixed: Archive page titles for non-ECT post types (e.g. blog posts) were sometimes blank or incorrect
+* Bug Fixed: PHP 8 compatibility — resolved an undefined variable error on archive pages
+* Bug Fixed: Uninstalling on a multisite network now correctly removes plugin data from all sites
+* Bug Fixed: Several admin labels and help text that were not available for translation can now be translated
+* Bug Fixed: Food menu category filtering updated to use the current WordPress API
+* Improved: Admin and shortcode scripts now load in the footer for better page performance
+* Compatibility check up to version 7.0
+
+= 2.4 (Released: April 05, 2026) =
+* Bug Fixed: WordPress.WP.I18n.TextDomainMismatch
+* Bug Fixed: missing_direct_file_access_protection
+* Bug Fixed: WordPress.WP.I18n.MissingTranslatorsComment
+* Bug Fixed:WordPress.Security.EscapeOutput.OutputNotEscaped
+* Compatibility check up to version 7.0
+
+= 2.3 (Released: May 13, 2025) =
+* Bug Fixed: Translation loading
+* Compatibility check up to version 6.8
+
+= 2.2.6 (Released: September 05, 2024) =
+* Compatibility check up to version 6.6
+
+= 2.2.5 (Released: July 05, 2024) =
+* Bug Fixed: Localization issue (Reported by itapress)
+* Bug Fixed: Text domain issue (Reported by itapress)
+
+= 2.2.4 (Released: April 10, 2024) =
+* Compatibility check up to version 6.5
+
+= 2.2.3 (Released: November 15, 2023) =
+* Compatibility check up to version 6.4
+
+= 2.2.2 (Released: May 06, 2023) =
+* Compatibility check up to version 6.2
+* Added: Upgrade to Premium link
+
+= 2.2.1 (Released: December 14, 2022) =
+* Compatibility check up to version 6.1
+
+= 2.2 (Released: June 22, 2022) =
+* Bug Fixed: Undefined index notice in the archive when other CPT is registered. (Prop: deb)
+
+= 2.1 (Released: May 20, 2022) =
+* Bug Fixed: Body class issue
+* Compatibility check up to version 6.0
+
+= 2.0 (Released: February 24, 2022) =
+* Compatibility check up to version 5.9
+
+= 1.9.1 (Released: October 06, 2021) =
+* Bug Fixed: Uniform default layout adjusted for Portfolio
 
 = 1.9 (Released: September 18, 2021) =
 * Bug Fixed: Security issue on ajax calls
